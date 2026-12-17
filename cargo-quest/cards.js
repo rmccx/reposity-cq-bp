@@ -1,0 +1,32 @@
+/* Command Cards: shared by the hub (deck builder) and the arena (match play) */
+window.CARDS={
+ steam:{n:'Full Steam',cost:2,r:0,type:'Tactic',col:'#18b6c9',d:'Your boats sail 40% faster for 10 s'},
+ quick:{n:'Quick Hands',cost:3,r:0,type:'Logistics',col:'#2fbf7f',d:'Your boats load crates twice as fast for 15 s'},
+ repair:{n:'Repair Crew',cost:2,r:0,type:'Support',col:'#2fbf7f',d:'Every boat you own heals 40% of its hull'},
+ heave:{n:'Heave Ho',cost:3,r:0,type:'Logistics',col:'#ffb21e',d:'Every boat that is loading a crate finishes it at once'},
+ supply:{n:'Supply Drop',cost:4,r:1,type:'Air',col:'#e0a21b',d:'A plane drops 5 crates on a circle you tap',target:'zone'},
+ express:{n:'Express Freighter',cost:3,r:1,type:'Logistics',col:'#ffb21e',d:'A freighter arrives now and pays 20% more'},
+ barrage:{n:'Barrage',cost:4,r:1,type:'Tactic',col:'#ff6b4a',d:'Your guns deal 50% more damage for 12 s'},
+ tower:{n:'Instant Tower',cost:3,r:1,type:'Structure',col:'#6f8796',d:'Place a free, fully built Buoy Tower',target:'tower'},
+ smoke:{n:'Smoke Screen',cost:3,r:2,type:'Tactic',col:'#7f8c99',d:'Enemies in a circle you tap cannot fire for 10 s',target:'zone'},
+ nets:{n:'Torn Nets',cost:2,r:2,type:'Sabotage',col:'#9b52ff',d:'Enemies load half as fast in a circle you tap for 20 s',target:'zone'},
+ jam:{n:'Jammed Radio',cost:4,r:2,type:'Sabotage',col:'#9b52ff',d:'Enemy boats stop following orders for 8 s'},
+ bounty:{n:'Bounty',cost:2,r:3,type:'Support',col:'#ff9f0f',d:'The next enemy boat you sink pays $300'},
+ tail:{n:'Tailwind',cost:1,r:0,type:'Tactic',col:'#18b6c9',d:'Your boats sail 20% faster for 20 s'},
+ grease:{n:'Greased Winches',cost:2,r:0,type:'Logistics',col:'#2fbf7f',d:'Your boats load crates 50% faster for 20 s'},
+ patch:{n:'Patch Kit',cost:1,r:0,type:'Support',col:'#2fbf7f',d:'Your most damaged boat is fully repaired'},
+ cash:{n:'Cash Run',cost:2,r:0,type:'Logistics',col:'#ffb21e',d:'A courier drops off $250'},
+ ram:{n:'Ramming Speed',cost:2,r:0,type:'Tactic',col:'#ff6b4a',d:'Your Flagship sails 80% faster for 8 s'},
+ armor:{n:'Steel Plating',cost:3,r:1,type:'Support',col:'#6f8796',d:'Your boats and buildings take half damage for 12 s'},
+ airlift:{n:'Airlift',cost:4,r:1,type:'Air',col:'#e0a21b',d:'A plane lands 4 crates straight into your Storage'},
+ surge:{n:'Price Surge',cost:3,r:1,type:'Logistics',col:'#ffb21e',d:'Your next freighter pays 40% more'},
+ mines:{n:'Sea Mines',cost:3,r:1,type:'Sabotage',col:'#9b52ff',d:'Enemy boats in a circle you tap take damage for 20 s',target:'zone'},
+ drydock:{n:'Dry Dock',cost:2,r:1,type:'Structure',col:'#6f8796',d:'Your buildings and the boats at your base are fully repaired'},
+ claim:{n:'Plant the Flag',cost:4,r:2,type:'Tactic',col:'#ff6b4a',d:'Take control of a circle you tap, right now',target:'zone'},
+ slow:{n:'Blackout',cost:4,r:2,type:'Sabotage',col:'#9b52ff',d:'Enemy boats sail 40% slower for 10 s'},
+ bribe:{n:'Harbor Bribe',cost:3,r:2,type:'Sabotage',col:'#9b52ff',d:"Rivals' next freighters pay 30% less"},
+ convoy:{n:'Convoy',cost:5,r:3,type:'Logistics',col:'#ffb21e',d:'Two free Moneymakers join your fleet'},
+ over:{n:'Overdrive',cost:6,r:3,type:'Tactic',col:'#ff6b4a',d:'For 8 s your boats are faster, load twice as fast and hit 50% harder'},
+ kingpin:{n:"Kingpin's Favor",cost:6,r:3,type:'Support',col:'#ff9f0f',d:'+$1,000 and every boat heals half its hull'}};
+window.CARD_IDS=Object.keys(window.CARDS);
+window.cardPow=l=>1+.15*((l||1)-1);
