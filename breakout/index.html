@@ -3273,6 +3273,166 @@ function storyAfter(id,res){const c=stCh(id),s=ensureStory(),ms=(M&&M.story)||{}
 <script>
 'use strict';
 // =====================================================================
+// BETA FEEDBACK (Unity: FeedbackButton + AdminFeedbackPanel)
+// A note button on every screen. Testers write a note, it saves to their own
+// doc in feedback/{theirId}; only the owner can read every tester's notes, in Admin.
+// Notes are kept on the device first and synced when the backend answers.
+// =====================================================================
+const FB={owner:false,ready:false,status:{},notes:null,filter:'open',tag:''};
+const FB_TAGS=['Bug','Idea','Balance','Art','Sound','Story'];
+const FB_KEY='bk_fbq';
+const fbLocal=()=>{try{return JSON.parse(localStorage.getItem(FB_KEY)||'[]')}catch(e){return[]}};
+const fbSaveLocal=a=>{try{localStorage.setItem(FB_KEY,JSON.stringify(a.slice(-80)))}catch(e){}};
+
+// ---------- styles + elements
+(function(){const st=document.createElement('style');st.textContent=`
+#fbBtn{position:fixed;left:calc(env(safe-area-inset-left) + 10px);bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:35;width:40px;height:40px;border-radius:50%;background:#0b1a1c;border:2px solid #20e3c8;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.45);opacity:.9;padding:0;cursor:pointer;transition:top .2s,left .2s,bottom .2s}
+#fbBtn svg{width:20px;height:20px}#fbBtn[hidden]{display:none}#fbBtn:active{transform:scale(.92)}
+#fbPanel{position:fixed;inset:0;z-index:40;background:rgba(2,8,10,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px;font-family:"Chakra Petch",system-ui,sans-serif}
+#fbPanel[hidden],#fbAdmin[hidden]{display:none}
+#fbPanel .fbbox{width:100%;max-width:520px;background:#0b1214;border:1px solid rgba(32,227,200,.35);border-radius:18px;padding:14px;color:#fff;margin-bottom:env(safe-area-inset-bottom);box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#fbPanel .fbhd{display:flex;justify-content:space-between;align-items:center}#fbPanel .fbhd b{font-size:17px}
+#fbPanel .fbx{background:none;border:1px solid rgba(255,255,255,.2);border-radius:99px;color:#fff;width:32px;height:32px;font-size:14px}
+#fbPanel .fbctx{display:block;margin:8px 0;font-size:12px;color:rgba(255,255,255,.6)}
+.fbtags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.fbtags button{border:1px solid rgba(255,255,255,.22);background:none;color:rgba(255,255,255,.85);border-radius:99px;padding:5px 11px;font:700 12px "Chakra Petch",sans-serif}
+.fbtags button.on{background:#20e3c8;border-color:#20e3c8;color:#000}
+#fbIn{width:100%;min-height:110px;box-sizing:border-box;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;padding:10px;font:600 15px "Chakra Petch",sans-serif;resize:vertical}
+#fbIn:focus{outline:none;border-color:#20e3c8}
+#fbPanel .fbft{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}#fbPanel .fbft small{color:rgba(255,255,255,.5);font-size:11px}
+#fbPanel .fbgo{background:#ff3fa4;color:#000;border:0;border-radius:12px;padding:10px 18px;font:700 15px "Chakra Petch",sans-serif}
+#fbPanel .fbadm{margin-top:10px;width:100%;background:none;border:1px dashed rgba(255,224,46,.6);color:#ffe02e;border-radius:10px;padding:8px;font:700 12px "Chakra Petch",sans-serif}
+#fbAdmin{position:fixed;inset:0;z-index:42;background:#050a0b;color:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:"Chakra Petch",system-ui,sans-serif}
+#fbAdmin .ahd{position:sticky;top:0;background:rgba(5,10,11,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:calc(env(safe-area-inset-top) + 12px) 16px 10px;border-bottom:1px solid rgba(255,255,255,.08);z-index:1}
+#fbAdmin .arow{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:640px;margin:0 auto}
+#fbAdmin h2{margin:0;font-size:24px}#fbAdmin .asub{font-size:12px;color:rgba(255,255,255,.55)}
+#fbAdmin .abtn{background:none;border:1px solid rgba(255,255,255,.22);border-radius:99px;color:#fff;padding:6px 12px;font:700 12px "Chakra Petch",sans-serif}
+#fbAdmin .awrap{max-width:640px;margin:0 auto;padding:12px 16px 40px}
+#fbAdmin .afl{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;max-width:640px;margin-left:auto;margin-right:auto}
+#fbAdmin .afl button{border:1px solid rgba(255,255,255,.2);background:none;color:rgba(255,255,255,.8);border-radius:99px;padding:5px 11px;font:700 12px "Chakra Petch",sans-serif}
+#fbAdmin .afl button.on{background:#fff;color:#000;border-color:#fff}
+#fbAdmin .anote{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);border-radius:14px;padding:12px;margin-bottom:10px}
+#fbAdmin .anote.done{opacity:.5}
+#fbAdmin .ameta{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:rgba(255,255,255,.5);font-weight:600}
+#fbAdmin .atag{display:inline-block;border-radius:99px;padding:1px 8px;font-size:10px;font-weight:700;background:#20e3c8;color:#000;margin-right:6px}
+#fbAdmin .atxt{margin:6px 0;font-size:15px;line-height:1.4;white-space:pre-wrap;word-wrap:break-word}
+#fbAdmin .actx{font-size:11.5px;color:rgba(255,255,255,.55)}
+#fbAdmin .aact{display:flex;gap:8px;margin-top:8px}#fbAdmin .aact button{background:none;border:1px solid rgba(255,255,255,.2);border-radius:8px;color:#fff;padding:5px 10px;font:700 12px "Chakra Petch",sans-serif}
+#fbAdmin .aact button.del{border-color:rgba(255,63,164,.5);color:#ff3fa4}
+#fbAdmin .aempty{text-align:center;color:rgba(255,255,255,.5);padding:40px 10px}
+.card.fbadmc{border-color:rgba(255,224,46,.5)}
+`;document.head.appendChild(st);
+  const b=document.createElement('button');b.id='fbBtn';b.setAttribute('aria-label','Send feedback');
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="15" rx="4" fill="#20e3c8"/><path d="M8 18l-2 4 6-4" fill="#20e3c8"/><path d="M10 8.2a2.2 2.2 0 1 1 3 2c-.7.3-1 .8-1 1.5v.3" stroke="#04110f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="15" r="1.2" fill="#04110f"/></svg>';
+  document.body.appendChild(b);
+  const p=document.createElement('div');p.id='fbPanel';p.hidden=true;document.body.appendChild(p);
+  const a=document.createElement('div');a.id='fbAdmin';a.hidden=true;document.body.appendChild(a);
+  b.onclick=e=>{e.stopPropagation();try{initAudio()}catch(err){}$('fbPanel').hidden?fbOpen():fbClose()};
+})();
+
+// ---------- keep the button clear of anything on screen
+// anything you can tap, plus fixed bars and the cutscene dialogue box; scrolling text and the 3D field are fine to sit over
+const FB_SOLID='button,a,input,textarea,select,[role=button],.btn,#hqTabs,#bottom,#top,#rail,#cps,.cBox,.fbavoid';
+function fbHits(x,y,w,h){const btn=$('fbBtn');const pts=[[x+w/2,y+h/2],[x+4,y+4],[x+w-4,y+4],[x+4,y+h-4],[x+w-4,y+h-4]];
+  for(const [px,py] of pts){if(px<0||py<0||px>innerWidth||py>innerHeight)return true;
+    for(const el of document.elementsFromPoint(px,py)){if(el===btn||btn.contains(el))continue;if(el.closest('#fbPanel,#fbAdmin'))continue;
+      if(el.matches&&el.matches(FB_SOLID)){const cs=getComputedStyle(el);if(cs.visibility!=='hidden'&&cs.opacity!=='0'&&cs.pointerEvents!=='none')return true}}}
+  return false}
+let fbPlaceT=0;
+function fbPlace(){const btn=$('fbBtn');if(!btn)return;
+  // hide during the intro splashes and while the note panel / admin is open
+  const intro=['gate','nbg','gsplash'].some(i=>{const e=document.getElementById(i);return e&&!e.hidden&&getComputedStyle(e).display!=='none'});
+  btn.hidden=intro||!$('fbAdmin').hidden;if(btn.hidden)return;
+  const W=40,H=40,sl=10,sb=10;const prev=btn.style.cssText;btn.style.visibility='hidden';
+  let spot=null;
+  for(let up=sb;up<innerHeight*.72&&!spot;up+=10){const y=innerHeight-up-H;if(!fbHits(sl,y,W,H))spot={left:sl,top:y}}
+  if(!spot)for(let x=56;x<innerWidth*.5&&!spot;x+=12){const y=innerHeight-sb-H;if(!fbHits(x,y,W,H))spot={left:x,top:y}}
+  btn.style.cssText=prev;btn.style.visibility='';
+  if(spot){btn.style.left=spot.left+'px';btn.style.top=spot.top+'px';btn.style.bottom='auto';btn.style.opacity=''}
+  else{const bar=$('hqTabs'),r=bar&&bar.offsetParent?bar.getBoundingClientRect():null;btn.style.left=sl+'px';btn.style.bottom='auto';btn.style.top=((r?r.top:innerHeight)-H-sb)+'px';btn.style.opacity='.7'}}
+setInterval(()=>{if(document.hidden)return;fbPlace()},700);addEventListener('resize',()=>{clearTimeout(fbPlaceT);fbPlaceT=setTimeout(fbPlace,120)});
+
+// ---------- what the tester was looking at
+function fbCtx(){const c={build:'proto-'+(document.lastModified||'').slice(0,10),w:innerWidth,h:innerHeight,dev:/iPhone|iPad/.test(navigator.userAgent)?'iOS':/Android/.test(navigator.userAgent)?'Android':'Desktop',ts:Date.now()};
+  try{if(M&&(state==='plan'||state==='exec'||state==='pointover'||state==='countdown'||state==='brkwait')){const F=FIELDS.find(f=>f.id===M.field);c.screen='Match';c.vs=M.teams&&M.teams[1]&&M.teams[1].name;c.score=(M.score||[]).join('-');c.point=M.point;c.turn=turn;c.field=F?F.name:M.field;c.wx=M.wx||WX;if(M.story)c.story=`Ch ${M.story.id}${M.story.stage?' stage '+(M.story.stage+1):''}`;if(M.vs)c.mode='Online'}
+    else if($('cut')&&!$('cut').hidden)c.screen='Story cutscene';
+    else if($('story')&&!$('story').hidden){c.screen='Story';const k=$('story').querySelector('.stBrief .stK');if(k)c.story=k.textContent}
+    else if($('stage')&&!$('stage').hidden)c.screen='Staging area';
+    else if(state==='hq')c.screen='HQ · '+hqTab;else c.screen=String(state||'');
+    if(!$('modal').hidden){const h1=$('modalBox').querySelector('h1');if(h1)c.popup=h1.textContent.slice(0,60)}
+    c.team=S&&S.team?S.team.name:'';c.div=S&&S.rp!=null?S.rp:undefined}catch(e){}
+  return c}
+const fbCtxTxt=c=>[c.screen,c.story,c.vs&&('vs '+c.vs),c.score&&('score '+c.score),c.turn&&('turn '+c.turn),c.field,c.wx,c.popup&&('popup: '+c.popup)].filter(Boolean).join(' · ');
+
+// ---------- the note panel
+function fbOpen(){const c=fbCtx(),p=$('fbPanel');p.hidden=false;let tag='';
+  p.innerHTML=`<div class="fbbox"><div class="fbhd"><b>Send feedback</b><button class="fbx" id="fbX" aria-label="Close">✕</button></div>
+    <span class="fbctx">📍 ${esc(fbCtxTxt(c))}</span>
+    <div class="fbtags">${FB_TAGS.map(t=>`<button data-fbt="${t}">${t}</button>`).join('')}</div>
+    <textarea id="fbIn" maxlength="2000" placeholder="A bug, an idea, a change you'd make… what did you notice?"></textarea>
+    <div class="fbft"><small>${FB.ready?'Goes straight to the dev team':'Saved on this device, sent when you\'re online'}</small><button class="fbgo" id="fbGo">Save</button></div>
+    ${FB.owner?`<button class="fbadm" id="fbAdm">Open the admin feedback panel</button>`:''}</div>`;
+  const i=$('fbIn');setTimeout(()=>i.focus(),60);
+  p.querySelectorAll('[data-fbt]').forEach(b=>b.onclick=()=>{tag=tag===b.dataset.fbt?'':b.dataset.fbt;p.querySelectorAll('[data-fbt]').forEach(x=>x.classList.toggle('on',x.dataset.fbt===tag))});
+  p.onclick=e=>{if(e.target===p)fbClose()};
+  $('fbX').onclick=fbClose;const ad=$('fbAdm');if(ad)ad.onclick=()=>{fbClose();fbAdminOpen()};
+  $('fbGo').onclick=async()=>{const t=i.value.trim();if(!t){i.focus();return}
+    const n={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:t.slice(0,2000),ts:Date.now(),tag,ctx:c};
+    const all=fbLocal();all.push(n);fbSaveLocal(all);fbClose();toast('Thanks! Feedback saved','g');sfx('cash');await fbFlush()}}
+function fbClose(){$('fbPanel').hidden=true;$('fbPanel').innerHTML=''}
+
+// ---------- sync: each tester writes only their own doc, feedback/{theirId}
+let fbBusy=false;
+async function fbFlush(){if(!FB.ready||fbBusy)return;const q=fbLocal().filter(n=>!n.synced);if(!q.length)return;fbBusy=true;
+  try{const ref=NET.db.collection('feedback').doc(NET.me);const snap=await ref.get();if(snap.metadata&&snap.metadata.fromCache&&!snap.exists)throw new Error('offline');
+    const cur=snap.exists?(snap.data().notes||[]).slice():[];const have=new Set(cur.map(x=>x.id));
+    for(const n of q)if(!have.has(n.id))cur.push({id:n.id,t:n.t,ts:n.ts,tag:n.tag||'',ctx:n.ctx||{}});
+    await ref.set({notes:cur.slice(-150),team:(S.team&&S.team.name)||'',updated:Date.now()});
+    const all=fbLocal();all.forEach(x=>{if(q.some(y=>y.id===x.id))x.synced=1});fbSaveLocal(all)}catch(e){}finally{fbBusy=false}}
+(function fbInit(){let tries=0;const t=setInterval(async()=>{tries++;if(NET&&NET.db&&NET.me){clearInterval(t);FB.ready=true;
+      try{FB.owner=!!(NET.user&&await NET.user.isOwner())}catch(e){FB.owner=false}
+      fbFlush();if(FB.owner&&state==='hq'&&hqTab==='play')renderHQ()}
+    else if(tries>120)clearInterval(t)},1000);
+  addEventListener('online',()=>fbFlush())})();
+
+// ---------- admin panel (owner only)
+async function fbAdminLoad(){FB.notes=null;fbAdminRender();
+  try{const [col,st]=await Promise.all([NET.db.collection('feedback').get(),NET.db.collection('feedbackAdmin').doc('status').get()]);
+    FB.status=st.exists?{...(st.data().s||{})}:{};const out=[];
+    col.docs.forEach(d=>{const x=d.data();(x.notes||[]).forEach(n=>out.push({...n,uid:d.id,team:x.team||''}))});
+    out.sort((a,b)=>b.ts-a.ts);FB.notes=out}catch(e){FB.notes=[];FB.err=String(e&&e.message||e)}
+  fbAdminRender()}
+function fbAdminOpen(){if(!FB.owner)return;$('fbAdmin').hidden=false;$('fbBtn').hidden=true;fbAdminLoad()}
+function fbAdminClose(){$('fbAdmin').hidden=true;fbPlace()}
+let fbStatT=0;
+function fbSetStatus(id,v){if(v)FB.status[id]=v;else delete FB.status[id];clearTimeout(fbStatT);
+  fbStatT=setTimeout(()=>NET.db.collection('feedbackAdmin').doc('status').set({s:FB.status,updated:Date.now()}).catch(()=>toast('Could not save that change','r')),400);fbAdminRender()}
+function fbAdminRender(){const el=$('fbAdmin');if(el.hidden)return;const N=FB.notes;
+  const live=(N||[]).filter(n=>FB.status[n.id]!=='del');const open=live.filter(n=>FB.status[n.id]!=='done');
+  const list=live.filter(n=>FB.filter==='all'||(FB.filter==='done')===(FB.status[n.id]==='done')).filter(n=>!FB.tag||n.tag===FB.tag);
+  const testers=new Set(live.map(n=>n.uid)).size;
+  el.innerHTML=`<div class="ahd"><div class="arow"><div><h2>Feedback</h2><div class="asub">Only you see this · ${N?`${open.length} open · ${live.length} total · ${testers} tester${testers===1?'':'s'}`:'loading…'}</div></div>
+      <div style="display:flex;gap:6px"><button class="abtn" id="faCopy">Copy</button><button class="abtn" id="faRe">↻</button><button class="abtn" id="faX">✕</button></div></div>
+    <div class="afl">${[['open','Open'],['done','Done'],['all','All']].map(([k,l])=>`<button data-f="${k}" class="${FB.filter===k?'on':''}">${l}</button>`).join('')}
+      <span style="width:8px"></span>${['',...FB_TAGS].map(t=>`<button data-tg="${t}" class="${FB.tag===t?'on':''}">${t||'Any tag'}</button>`).join('')}</div></div>
+    <div class="awrap">${!N?'<div class="aempty">Loading notes…</div>':FB.err?`<div class="aempty">Couldn't load notes: ${esc(FB.err)}</div>`:!list.length?'<div class="aempty">Nothing here yet. Notes from testers show up as soon as they save them.</div>':
+      list.map(n=>{const c=n.ctx||{},d=new Date(n.ts);return`<div class="anote ${FB.status[n.id]==='done'?'done':''}"><div class="ameta"><span>${n.tag?`<span class="atag">${esc(n.tag)}</span>`:''}${esc(n.team||'Tester')} · ${esc(String(n.uid).slice(0,6))}</span><span>${d.toLocaleDateString()} ${d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</span></div>
+        <div class="atxt">${esc(n.t)}</div><div class="actx">📍 ${esc(fbCtxTxt(c))}${c.dev?` · ${esc(c.dev)} ${c.w|0}×${c.h|0}`:''}</div>
+        <div class="aact"><button data-done="${esc(n.id)}">${FB.status[n.id]==='done'?'Reopen':'Mark done'}</button><button class="del" data-del="${esc(n.id)}">Delete</button></div></div>`}).join('')}</div>`;
+  $('faX').onclick=fbAdminClose;$('faRe').onclick=fbAdminLoad;
+  $('faCopy').onclick=()=>{const txt=list.map(n=>`[${new Date(n.ts).toLocaleString()}] ${n.tag?'['+n.tag+'] ':''}${n.t}\n   ${fbCtxTxt(n.ctx||{})}`).join('\n\n');try{navigator.clipboard.writeText(txt).then(()=>toast(`Copied ${list.length} notes`,'g'),()=>toast('Copy failed','r'))}catch(e){toast('Copy failed','r')}};
+  el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{FB.filter=b.dataset.f;fbAdminRender()});
+  el.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>{FB.tag=b.dataset.tg;fbAdminRender()});
+  el.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>fbSetStatus(b.dataset.done,FB.status[b.dataset.done]==='done'?null:'done'));
+  el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.arm){fbSetStatus(b.dataset.del,'del');return}b.dataset.arm=1;b.textContent='Tap again to delete'})}
+
+// admin card on the PLAY tab, owner only
+(function(){const _play=hqPlay;hqPlay=function(B){_play(B);if(!FB.owner)return;try{const n=(FB.notes||[]).length;
+  const card=h(`<div class="card mode fbadmc"><div><span class="pill y">ADMIN · ONLY YOU</span><h3>Beta feedback</h3><p>Every note your testers save, with the screen they were on.</p><div class="rowx" style="margin-top:10px"><button class="btn" id="fbAdmOpen">OPEN FEEDBACK</button></div></div></div>`).firstChild;
+  B.insertBefore(card,B.firstChild);card.querySelector('#fbAdmOpen').onclick=fbAdminOpen}catch(e){}}})();
+</script>
+<script>
+'use strict';
+// =====================================================================
 // MAIN LOOP + BOOT  (Unity: GameManager.Update)
 // =====================================================================
 let last=performance.now(),lastUI=0;
