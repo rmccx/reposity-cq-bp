@@ -103,10 +103,15 @@ h1,h2,h3,p{margin:0}
 .cs5{background:#4b4f5c;border:2px solid #6c7285}.cs5:after{content:'';position:absolute;inset:25%;background:linear-gradient(45deg,transparent 42%,#9aa 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#9aa 42% 58%,transparent 58%)}
 .mini{display:grid;gap:1px;padding:3px;border-radius:8px;background:#12082b;width:84px}.mini i{aspect-ratio:1;border-radius:2px;display:block}
 </style>
+<style>.hand,.cards3,.tg,#bMask{display:none!important}
+#goal{margin:0 14px 4px;padding:8px 12px;border-radius:12px;background:rgba(25,227,227,.12);border:1px solid rgba(25,227,227,.4);color:#c9fbfb;font:800 13px Nunito,sans-serif;text-align:center;line-height:1.3}#goal b{color:#ffc23d}
+#helpBtn{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff44;background:#ffffff14;color:#fff;font:800 18px 'Baloo 2';cursor:pointer}
+.gd{position:fixed;inset:0;z-index:50;background:rgba(10,4,28,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:14px}
+.gd .ge{font-size:78px;line-height:1}.gd h2{font:800 28px 'Baloo 2';margin:0;color:#ff4fa3}.gd p{font:700 17px/1.4 Nunito;color:#efe6ff;margin:0;max-width:320px}.gd .dots{display:flex;gap:8px}.gd .dots i{width:9px;height:9px;border-radius:50%;background:#ffffff44}.gd .dots i.on{background:#19e3e3}.gd .btn{min-width:200px}</style>
 </head>
 <body>
 <div id="app">
- <header id="hd"><button id="back" aria-label="Leave">&larr;</button><div id="hTitle">DUELS</div></header>
+ <header id="hd"><button id="back" aria-label="Leave">&larr;</button><div id="hTitle">DUELS</div><button id="helpBtn" aria-label="How to play">?</button></header><div id="goal" hidden></div>
  <main id="stage"></main>
 </div>
 <script>
@@ -120,21 +125,32 @@ let timers=[];const T=(f,ms)=>{const id=setTimeout(f,ms);timers.push(id);return 
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1600)};
 const AIS=[['Rita Rush','Gold II'],['Capt. Sprinkle','Silver I'],['Don Gumdrop','Gold I'],['Lola Licorice','Platinum III'],['The Toffee Kid','Silver III'],['Admiral Mint','Gold III']];
 const MODES={};let cur=null,opp=null,inGame=false;
+const GUIDE={
+dock:{goal:'<b>GOAL:</b> Put MORE crew on a lot than your rival to win its money.',steps:[['⚓','Your goal','Each round has 3 lots with money on them. Win a lot by sending more crew there than your rival.'],['👆','What you do','You have 6 crew. Tap + and − to place them on the lots, then tap Lock in. Your rival does the same in secret.'],['🏆','Who wins','Both sides reveal at the same time. Biggest crew takes the lot. After 7 rounds, the most money wins.']]},
+contra:{goal:'<b>GOAL:</b> End with more cash than your rival after 10 rounds.',steps:[['📦','Your goal','Make more cash than your rival over 10 rounds. You swap jobs every round.'],['🚢','When you ship','Pick Clean crate (safe, small money) or Hot crate (big money, but you lose cash if the inspector checks it).'],['🔍','When you inspect','Check the crate (costs $100) or wave it through. A nervous-looking rival may be hiding a hot crate.']]},
+market:{goal:'<b>GOAL:</b> Buy low, sell high. Reach $3,000 net worth first.',steps:[['🍬','Your goal','You and a rival trade candy on the same price board for 3 minutes. Whoever has more money (cash plus candy) wins.'],['👆','What you do','Tap Buy on a candy when its price is low. Tap Sell when it is high. Watch the little price line and the news at the bottom.'],['🏆','Who wins','First to $3,000 net worth wins right away. Otherwise the bigger net worth when the 3 minutes end.']]},
+clash:{goal:'<b>GOAL:</b> Match 3 or more. Most points in 3 minutes wins.',steps:[['🧩','Your goal','Match 3 or more of the same crate in a row. Earn the most points before the 3 minutes end.'],['👆','What you do','Tap one crate, then tap the crate next to it to swap them. Only swaps that make a match are allowed.'],['💥','Junk','Big combos send gray junk crates to your rival, and theirs land on you. Match next to junk to clear it. 16 junk on your board loses the game.']]}};
+function showGuide(id,done){
+ const g=GUIDE[id];if(!g){done&&done();return}let i=0;const m=document.createElement('div');m.className='gd';document.body.appendChild(m);
+ const draw=()=>{const s=g.steps[i],last=i===g.steps.length-1;m.innerHTML=`<div class="ge">${s[0]}</div><h2>${s[1]}</h2><p>${s[2]}</p><div class="dots">${g.steps.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><button class="btn" id="gN">${last?'Got it!':'Next'}</button>`;
+  $('#gN').onclick=()=>{if(last){m.remove();try{localStorage.setItem('duelseen_'+id,'1')}catch(e){}done&&done()}else{i++;draw()}}};draw()}
+function guideSeen(id){try{return localStorage.getItem('duelseen_'+id)==='1'}catch(e){return false}}
+$('#helpBtn').onclick=()=>{if(cur)showGuide(cur)};
 function setTitle(t){$('#hTitle').textContent=t}
 function showMatch(id){
- clearAll();cur=id;inGame=false;const M=MODES[id];setTitle('DUEL');
+ $('#goal').hidden=true;clearAll();cur=id;inGame=false;const M=MODES[id];setTitle('DUEL');
  stage.innerHTML=`<div class="kick">${CFG.story?'STORY FINALE':'RANKED DUEL · PROTOTYPE'}</div>
  <h1 class="neon" style="font-size:44px">${M.n}</h1><p class="tag">${M.tag}</p>
  <div class="panel vs"><div class="pl"><div class="av">YOU</div><div class="nm">Captain</div><div class="rk">Rank: Deckhand</div></div><div class="vsT">VS</div><div class="pl" id="oppBox"><div class="av o q">?</div><div class="nm">&nbsp;</div><div class="rk">&nbsp;</div></div></div>
  <div class="panel" id="mmBody"><ul class="how">${M.how.map(x=>`<li>${x}</li>`).join('')}</ul></div>
  <button class="btn" id="bFind">Find match</button>
  <p class="rk" style="text-align:center" id="mmNote">Live opponents are coming soon. For now you are matched with an AI captain.</p>`;
- $('#bFind').onclick=search}
+ $('#bFind').onclick=()=>{if(guideSeen(id))search();else showGuide(id,search)};const hb=document.createElement('button');hb.className='btn ghost';hb.id='bHow';hb.textContent='How to play';hb.onclick=()=>showGuide(id);$('#bFind').after(hb)}
 function search(){
  let t=0;const wait=RI(3,5);
  $('#bFind').outerHTML='<button class="btn ghost" id="bCancel">Cancel</button>';
  $('#mmBody').innerHTML='<div class="radar"><i></i><i></i><i></i><b></b></div><div class="clock" id="clk">0:00</div><p class="tag" id="mmTxt">Searching for a captain…</p>';
- $('#bCancel').onclick=()=>showMatch(cur);
+ $('#bCancel').onclick=()=>showMatch(cur);const hw=$('#bHow');if(hw)hw.remove();
  const iv=I(()=>{t++;const c=$('#clk');if(c)c.textContent='0:0'+t;if(t>=wait){clearInterval(iv);found()}},1000)}
 function found(){
  const o=pick(AIS);opp={name:o[0],rank:o[1]};
@@ -144,14 +160,14 @@ function found(){
 function countdown(){
  let n=3;setTitle(MODES[cur].n.toUpperCase());stage.innerHTML=`<div class="cd" id="cdn">3</div>`;
  const iv=I(()=>{n--;if(n<=0){clearInterval(iv);startGame();return}stage.innerHTML=`<div class="cd">${n}</div>`},900)}
-function startGame(){inGame=true;stage.innerHTML="";stage.onclick=null;MODES[cur].run(stage,finish,opp)}
+function startGame(){inGame=true;const gl=$('#goal');gl.hidden=false;gl.innerHTML=GUIDE[cur].goal;stage.innerHTML="";stage.onclick=null;MODES[cur].run(stage,finish,opp)}
 function finish(r){
- inGame=false;clearAll();const win=r.you>r.opp,f=r.f||fmt,margin=r.opp>0?(r.you-r.opp)/r.opp:1;
+ inGame=false;$('#goal').hidden=true;clearAll();const win=r.you>r.opp,f=r.f||fmt,margin=r.opp>0?(r.you-r.opp)/r.opp:1;
  const stars=win?(margin>=.35?3:margin>=.12?2:1):0;
  window.__last={win,you:r.you,opp:r.opp};
  stage.innerHTML=`<div class="res ${win?'win':'lose'}"><div class="kick">${MODES[cur].n.toUpperCase()}</div><div class="big">${win?'You win':'You lose'}</div>
  <div class="score"><div class="me"><small>You</small><b>${f(r.you)}</b></div><div class="op"><small>${opp.name}</small><b>${f(r.opp)}</b></div></div>
- <div class="lines">${(r.lines||[]).map(l=>`<div>${l}</div>`).join('')}</div>
+ <div class="lines"><div style="color:#ffc23d">${win?'Why you won: you finished with more '+(cur==='clash'?'points':cur==='dock'||cur==='contra'?'cash':'net worth')+' than your rival.':'Why you lost: your rival finished with more '+(cur==='clash'?'points':cur==='dock'||cur==='contra'?'cash':'net worth')+'.'}</div>${(r.lines||[]).map(l=>`<div>${l}</div>`).join('')}</div>
  <button class="btn" id="bDone">${CFG.story?'Continue':'Collect and leave'}</button>
  ${CFG.story?'':'<button class="btn alt" id="bAgain">Rematch</button>'}</div>`;
  $('#bDone').onclick=()=>{post({kind:'duel',mode:cur,win,place:win?1:2,earned:Math.round(r.you),stars,score:r.you,oppScore:r.opp});if(!EMB)showMatch(cur)};
@@ -163,7 +179,7 @@ function leave(){
 const EMB=window.parent!==window;
 $('#back').onclick=leave;
 MODES.dock={n:'Dock Wars',tag:'Split your crew across three docks. The bigger crew takes the lot.',
- how:['7 rounds. Each round you get 6 crew to place on 3 lots.','Play each card once: Napalm, Reinforce, Raid, Jackpot.','Both sides reveal together. Most sales wins.'],
+ how:['7 rounds. Each round, split 6 crew across 3 lots.','Both sides reveal at once. More crew on a lot wins its candy money.','Most money after 7 rounds wins.'],
  run(root,end,opp){
  const ROUNDS=7,CREW=6,AICREW=CFG.hard?7:6,RN=['Common','Uncommon','Rare','Epic'];
  const CARDS=[{id:'nap',n:'Napalm',d:'Halves their crew at 1 dock'},{id:'boost',n:'Reinforce',d:'+3 crew at 1 dock'},{id:'raid',n:'Patrol Raid',d:'Halves BOTH crews at 1 dock'},{id:'jack',n:'Jackpot',d:'Your lot pays double if you win it'}];
@@ -197,7 +213,7 @@ MODES.dock={n:'Dock Wars',tag:'Split your crew across three docks. The bigger cr
   const sum=w.reduce((a,b)=>a+b,0),raw=w.map(x=>x/sum*AICREW),crew=raw.map(Math.floor);let rem=AICREW-crew.reduce((a,b)=>a+b,0);
   raw.map((x,i)=>[x-Math.floor(x),i]).sort((a,b)=>b[0]-a[0]).slice(0,rem).forEach(x=>crew[x[1]]++);
   const p={crew,card:null,target:null},avail=CARDS.filter(c=>!used[1][c.id]);
-  if(avail.length&&Math.random()<.55){const c=pick(avail),hi=lots.indexOf(Math.max(...lots)),mx=crew.indexOf(Math.max(...crew));p.card=c.id;p.target=c.id==='boost'||c.id==='jack'?mx:c.id==='raid'?hi:hi}
+  if(avail.length&&false){const c=pick(avail),hi=lots.indexOf(Math.max(...lots)),mx=crew.indexOf(Math.max(...crew));p.card=c.id;p.target=c.id==='boost'||c.id==='jack'?mx:c.id==='raid'?hi:hi}
   return p}
  function lock(){
   if(phase!=='plan')return;phase='rev';clearInterval(iv);
@@ -261,7 +277,7 @@ MODES.contra={n:'Contraband',tag:'A bluffing duel. Smuggle sugar past the inspec
  window.__contra={get phase(){return phase},get smug(){return smug},get cr(){return cr}};
  newRound()}};
 MODES.market={n:'Night Market Duel',tag:'One shared price board. Buy low, sell high, and wreck your rival\'s plans.',
- how:['3 minutes on a live price board. Start with $1,000.','Every trade moves the price for both of you.','Use Rumor, Flood and Raid cards on a candy (tap a card, then a candy).','First to $3,000 net worth wins. Otherwise the biggest net worth at the bell.'],
+ how:['3 minutes on a live price board. Start with $1,000.','Every trade moves the price for both of you.','Tap Buy and Sell on a candy. Buy when the price is low, sell when it is high.','First to $3,000 net worth wins. Otherwise the biggest net worth at the bell.'],
  run(root,end,opp){
  const DUR=180,GOAL=3000,CAP=40;
  const C=[{id:'g',n:'Gummies',base:60},{id:'t',n:'Taffy',base:110},{id:'l',n:'Lollies',base:170},{id:'r',n:'Truffles',base:260}].map(c=>({...c,price:c.base,ema:c.base,mod:0,hist:Array(14).fill(c.base)}));
@@ -307,7 +323,7 @@ MODES.market={n:'Night Market Duel',tag:'One shared price board. Buy low, sell h
    if(own>0&&dev>.07&&Math.random()<.8){trade(1,i,Math.min(own,RI(2,5)),false);acted=true}
    else if(dev<-.05&&tot(stash[1])<CAP&&Math.random()<.8){trade(1,i,RI(2,5),true);acted=true}});
   if(!acted&&Math.random()<.4){const i=RI(0,3);if(stash[1][i]>3&&C[i].price>C[i].base)trade(1,i,2,false);else if(cash[1]>C[i].price*2&&C[i].price<C[i].base*.95)trade(1,i,2,true)}
-  if(t>=aiNext){aiNext=t+RI(18,28);const mine=stash[0].indexOf(Math.max(...stash[0])),mineN=stash[0][mine];
+  if(false&&t>=aiNext){aiNext=t+RI(18,28);const mine=stash[0].indexOf(Math.max(...stash[0])),mineN=stash[0][mine];
    if(mineN>=4&&Math.random()<.6){const p=0;void p;const k=Math.min(4,stash[0][mine]);stash[0][mine]-=k;log=`${opp.name.split(' ')[0]} raided ${k} of your ${C[mine].n}!`;toast(log)}
    else{const own=stash[1].indexOf(Math.max(...stash[1]));if(Math.random()<.5){C[own].price*=1.25;log=`${opp.name.split(' ')[0]} spread a rumor: ${C[own].n} up`}else{C[mine].price=Math.max(C[mine].base*.35,C[mine].price*.75);log=`${opp.name.split(' ')[0]} flooded ${C[mine].n}`}toast(log)}}
   T(ai,RI(1400,2300))}
