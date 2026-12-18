@@ -124,7 +124,7 @@ const post=d=>{try{parent.postMessage(Object.assign({type:'cd-end'},d),'*')}catc
 let timers=[];const T=(f,ms)=>{const id=setTimeout(f,ms);timers.push(id);return id},I=(f,ms)=>{const id=setInterval(f,ms);timers.push(id);return id},clearAll=()=>{timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[]};
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1600)};
 const AIS=[['Rita Rush','Gold II'],['Capt. Sprinkle','Silver I'],['Don Gumdrop','Gold I'],['Lola Licorice','Platinum III'],['The Toffee Kid','Silver III'],['Admiral Mint','Gold III']];
-const MODES={};let cur=null,opp=null,inGame=false;
+const SN=n=>{let w=String(n).split(' ');if(/^(the|mr\.|capt\.)$/i.test(w[0])&&w[1])w=w.slice(1);return w.length<=2?w.join(' '):w[0]};const LV=Math.max(0,Math.min(4,CFG.lvl|0)),QM=!!(CFG.story||CFG.qd);const MODES={};let cur=null,opp=null,inGame=false;
 const GUIDE={
 dock:{goal:'<b>GOAL:</b> Put MORE crew on a lot than your rival to win its money.',steps:[['⚓','Your goal','Each round has 3 lots with money on them. Win a lot by sending more crew there than your rival.'],['👆','What you do','You have 6 crew. Tap + and − to place them on the lots, then tap Lock in. Your rival does the same in secret.'],['🏆','Who wins','Both sides reveal at the same time. Biggest crew takes the lot. After 7 rounds, the most money wins.']]},
 contra:{goal:'<b>GOAL:</b> End with more cash than your rival after 10 rounds.',steps:[['📦','Your goal','Make more cash than your rival over 10 rounds. You swap jobs every round.'],['🚢','When you ship','Pick Clean crate (safe, small money) or Hot crate (big money, but you lose cash if the inspector checks it).'],['🔍','When you inspect','Check the crate (costs $100) or wave it through. A nervous-looking rival may be hiding a hot crate.']]},
@@ -139,7 +139,7 @@ $('#helpBtn').onclick=()=>{if(cur)showGuide(cur)};
 function setTitle(t){$('#hTitle').textContent=t}
 function showMatch(id){
  $('#goal').hidden=true;clearAll();cur=id;inGame=false;const M=MODES[id];setTitle('DUEL');
- stage.innerHTML=`<div class="kick">${CFG.story?'STORY FINALE':'RANKED DUEL · PROTOTYPE'}</div>
+ stage.innerHTML=`<div class="kick">${CFG.kick||(CFG.story?'STORY MISSION':CFG.qd?'QUEST DUEL':'RANKED DUEL · PROTOTYPE')}</div>
  <h1 class="neon" style="font-size:44px">${M.n}</h1><p class="tag">${M.tag}</p>
  <div class="panel vs"><div class="pl"><div class="av">YOU</div><div class="nm">Captain</div><div class="rk">Rank: Deckhand</div></div><div class="vsT">VS</div><div class="pl" id="oppBox"><div class="av o q">?</div><div class="nm">&nbsp;</div><div class="rk">&nbsp;</div></div></div>
  <div class="panel" id="mmBody"><ul class="how">${M.how.map(x=>`<li>${x}</li>`).join('')}</ul></div>
@@ -153,7 +153,7 @@ function search(){
  $('#bCancel').onclick=()=>showMatch(cur);const hw=$('#bHow');if(hw)hw.remove();
  const iv=I(()=>{t++;const c=$('#clk');if(c)c.textContent='0:0'+t;if(t>=wait){clearInterval(iv);found()}},1000)}
 function found(){
- const o=pick(AIS);opp={name:o[0],rank:o[1]};
+ const o=pick(AIS);opp=CFG.opp?{name:CFG.opp,rank:CFG.story?'Story rival':o[1]}:{name:o[0],rank:o[1]};
  $('#oppBox').innerHTML=`<div class="av o">${opp.name[0]}</div><div class="nm">${opp.name}</div><div class="rk">${opp.rank}</div>`;
  const m=$('#mmTxt');if(m)m.textContent='Match found!';const c=$('#bCancel');if(c)c.remove();
  T(countdown,1500)}
@@ -168,9 +168,9 @@ function finish(r){
  stage.innerHTML=`<div class="res ${win?'win':'lose'}"><div class="kick">${MODES[cur].n.toUpperCase()}</div><div class="big">${win?'You win':'You lose'}</div>
  <div class="score"><div class="me"><small>You</small><b>${f(r.you)}</b></div><div class="op"><small>${opp.name}</small><b>${f(r.opp)}</b></div></div>
  <div class="lines"><div style="color:#ffc23d">${win?'Why you won: you finished with more '+(cur==='clash'?'points':cur==='dock'||cur==='contra'?'cash':'net worth')+' than your rival.':'Why you lost: your rival finished with more '+(cur==='clash'?'points':cur==='dock'||cur==='contra'?'cash':'net worth')+'.'}</div>${(r.lines||[]).map(l=>`<div>${l}</div>`).join('')}</div>
- <button class="btn" id="bDone">${CFG.story?'Continue':'Collect and leave'}</button>
- ${CFG.story?'':'<button class="btn alt" id="bAgain">Rematch</button>'}</div>`;
- $('#bDone').onclick=()=>{post({kind:'duel',mode:cur,win,place:win?1:2,earned:Math.round(r.you),stars,score:r.you,oppScore:r.opp});if(!EMB)showMatch(cur)};
+ <button class="btn" id="bDone">${QM?'Continue':'Collect and leave'}</button>
+ ${QM?'':'<button class="btn alt" id="bAgain">Rematch</button>'}</div>`;
+ $('#bDone').onclick=()=>{post({kind:'duel',mode:cur,win,place:win?1:2,earned:Math.round(r.you),stars,score:r.you,oppScore:r.opp,lines:(r.lines||[]).map(String)});if(!EMB)showMatch(cur)};
  const a=$('#bAgain');if(a)a.onclick=countdown}
 function leave(){
  if(!inGame){post({quit:true,kind:'duel'});if(!EMB)location.reload();return}
@@ -181,7 +181,7 @@ $('#back').onclick=leave;
 MODES.dock={n:'Dock Wars',tag:'Split your crew across three docks. The bigger crew takes the lot.',
  how:['7 rounds. Each round, split 6 crew across 3 lots.','Both sides reveal at once. More crew on a lot wins its candy money.','Most money after 7 rounds wins.'],
  run(root,end,opp){
- const ROUNDS=7,CREW=6,AICREW=CFG.hard?7:6,RN=['Common','Uncommon','Rare','Epic'];
+ const ROUNDS=7,CREW=6,AICREW=6+(CFG.hard||LV>=3?1:0),RN=['Common','Uncommon','Rare','Epic'];
  const CARDS=[{id:'nap',n:'Napalm',d:'Halves their crew at 1 dock'},{id:'boost',n:'Reinforce',d:'+3 crew at 1 dock'},{id:'raid',n:'Patrol Raid',d:'Halves BOTH crews at 1 dock'},{id:'jack',n:'Jackpot',d:'Your lot pays double if you win it'}];
  let rd=0,sc=[0,0],used=[{},{}],lots,plan,tleft,sel,phase,sweeps=0,wonDocks=0,cardsPlayed=0,iv=null;
  const rar=v=>v>=1000?3:v>=600?2:v>=350?1:0;
@@ -191,7 +191,7 @@ MODES.dock={n:'Dock Wars',tag:'Split your crew across three docks. The bigger cr
   render();clearInterval(iv);iv=I(()=>{if(phase!=='plan')return;tleft-=.1;const b=$('#tb');if(b)b.style.width=Math.max(0,tleft/15*100)+'%';if(tleft<=0){tleft=0;lock()}},100)}
  const left=()=>CREW-plan.crew.reduce((a,b)=>a+b,0);
  function render(rev){
-  root.innerHTML=`<div class="score"><div class="me"><small>You</small><b>${fmt(sc[0])}</b></div><div class="panel" style="flex:.7;text-align:center;padding:4px"><small style="font:800 11px Nunito;color:#bfa8e8">ROUND</small><b style="display:block;font:800 22px 'Baloo 2'">${rd}/${ROUNDS}</b></div><div class="op"><small>${opp.name.split(' ')[0]}</small><b>${fmt(sc[1])}</b></div></div>
+  root.innerHTML=`<div class="score"><div class="me"><small>You</small><b>${fmt(sc[0])}</b></div><div class="panel" style="flex:.7;text-align:center;padding:4px"><small style="font:800 11px Nunito;color:#bfa8e8">ROUND</small><b style="display:block;font:800 22px 'Baloo 2'">${rd}/${ROUNDS}</b></div><div class="op"><small>${SN(opp.name)}</small><b>${fmt(sc[1])}</b></div></div>
   <div class="bar"><i id="tb" style="width:${tleft/15*100}%"></i></div>
   <div class="docks">${lots.map((v,i)=>`<div class="dk${rev&&rev[i]?(rev[i].w>0?' win':rev[i].w<0?' lose':''):''}" data-i="${i}">
    <div class="lot r${rar(v)}"><b>${fmt(v)}</b><small>${rar(v)==3?'Golden':RN[rar(v)]}</small></div>
@@ -209,7 +209,7 @@ MODES.dock={n:'Dock Wars',tag:'Split your crew across three docks. The bigger cr
   else if(a==='tg'){if(plan.target===i){plan.card=plan.target=null;sel=null}else if(sel){plan.card=sel;plan.target=i;sel=null}}
   render()};
  function aiPlan(){
-  const w=lots.map(v=>Math.pow(v,1.4)*R(.6,1.4));if(Math.random()<.3){const lo=w.indexOf(Math.min(...w));w[lo]*=.15}
+  const w=lots.map(v=>Math.pow(v,1.4)*R(.6,1.4));if(Math.random()<.3-.05*LV){const lo=w.indexOf(Math.min(...w));w[lo]*=.15}
   const sum=w.reduce((a,b)=>a+b,0),raw=w.map(x=>x/sum*AICREW),crew=raw.map(Math.floor);let rem=AICREW-crew.reduce((a,b)=>a+b,0);
   raw.map((x,i)=>[x-Math.floor(x),i]).sort((a,b)=>b[0]-a[0]).slice(0,rem).forEach(x=>crew[x[1]]++);
   const p={crew,card:null,target:null},avail=CARDS.filter(c=>!used[1][c.id]);
@@ -248,9 +248,9 @@ MODES.contra={n:'Contraband',tag:'A bluffing duel. Smuggle sugar past the inspec
   }
  const bars=v=>[0,1,2,3,4].map(i=>`<i class="${i<Math.round(v*5)?'on':''}"></i>`).join('');
  const crateSvg=`<svg class="crate" viewBox="0 0 150 110" aria-hidden="true"><rect x="12" y="24" width="126" height="76" rx="8" fill="#8a5a2b" stroke="#3b230e" stroke-width="4"/><path d="M12 48h126M12 76h126" stroke="#3b230e" stroke-width="3"/><rect x="58" y="40" width="34" height="22" rx="4" fill="#ffd1e6"/><text x="75" y="56" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="14" fill="#7a1747">?</text></svg>`;
- function head(){return `<div class="score"><div class="me"><small>You</small><b>${fmt(cash[0])}</b></div><div class="panel" style="flex:.7;text-align:center;padding:4px"><small style="font:800 11px Nunito;color:#bfa8e8">ROUND</small><b style="display:block;font:800 22px 'Baloo 2'">${rd}/${ROUNDS}</b></div><div class="op"><small>${opp.name.split(' ')[0]}</small><b>${fmt(cash[1])}</b></div></div><div class="bar"><i id="tb" style="width:${tleft/12*100}%"></i></div>`}
+ function head(){return `<div class="score"><div class="me"><small>You</small><b>${fmt(cash[0])}</b></div><div class="panel" style="flex:.7;text-align:center;padding:4px"><small style="font:800 11px Nunito;color:#bfa8e8">ROUND</small><b style="display:block;font:800 22px 'Baloo 2'">${rd}/${ROUNDS}</b></div><div class="op"><small>${SN(opp.name)}</small><b>${fmt(cash[1])}</b></div></div><div class="bar"><i id="tb" style="width:${tleft/12*100}%"></i></div>`}
  function render(msg){
-  if(smug===0){root.innerHTML=`${head()}<div class="panel" style="text-align:center"><div class="kick">YOU ARE THE SMUGGLER</div>${crateSvg}<p class="tag">${opp.name.split(' ')[0]} is the inspector. Choose what goes in the crate.</p></div>
+  if(smug===0){root.innerHTML=`${head()}<div class="panel" style="text-align:center"><div class="kick">YOU ARE THE SMUGGLER</div>${crateSvg}<p class="tag">${SN(opp.name)} is the inspector. Choose what goes in the crate.</p></div>
    ${msg?`<div class="ledger">${msg}</div>`:`<div class="two"><button class="btn alt opt" id="bClean">Clean crate<small>Candy. +$200 safe</small></button><button class="btn opt" id="bHot">Hot crate<small>Sugar. +$600 if missed, −$400 if caught</small></button></div>
    <button class="btn ghost" id="bMask" ${masks?'':'disabled'}>Hide my nerves (${masks} left)</button>`}`;
    if(!msg){let masked=false;const mk=$('#bMask');mk.onclick=()=>{masked=!masked;mk.textContent=masked?'Nerves hidden ✓':`Hide my nerves (${masks} left)`;mk.classList.toggle('alt',masked)};
@@ -266,9 +266,9 @@ MODES.contra={n:'Contraband',tag:'A bluffing duel. Smuggle sugar past the inspec
   return t}
  function ship(hot,masked){
   if(phase!=='pick'||smug!==0)return;phase='res';if(masked&&masks>0)masks--;
-  const tell=nerve(hot,masked),insRate=hist.n?hist.hot/hist.n:.4,p=clamp(.22+.55*(insRate-.4)+.9*(tell-.5),.08,.9),insp=Math.random()<p;
+  const tell=nerve(hot,masked),insRate=hist.n?hist.hot/hist.n:.4,p=clamp(.22+.55*(insRate-.4)+(.9+.1*LV)*(tell-.5),.08,.9),insp=Math.random()<p;
   hist.n++;hist.hot+=hot?1:0;const t=settle(hot,insp,true);if(hot&&!insp)slipped++;if(hot&&insp)caught++;
-  render(`${hot?'You shipped sugar.':'You shipped candy.'} ${opp.name.split(' ')[0]} ${insp?'inspected':'waved it through'}. ${t}`);after()}
+  render(`${hot?'You shipped sugar.':'You shipped candy.'} ${SN(opp.name)} ${insp?'inspected':'waved it through'}. ${t}`);after()}
  function inspect(doIt){
   if(phase!=='pick'||smug!==1)return;phase='res';hist.insN++;hist.insp+=doIt?1:0;
   const t=settle(cr.hot,doIt,false);if(cr.hot&&doIt)foiled++;
@@ -294,7 +294,7 @@ MODES.market={n:'Night Market Duel',tag:'One shared price board. Buy low, sell h
   if(t>0&&t%22===0){const c=pick(C),up=Math.random()<.5;c.mod=up?.32:-.32;log=up?`${c.n} are in demand!`:`${c.n} flooded the docks.`;toast(log)}}
  function render(){
   const n0=net(0),n1=net(1);
-  root.innerHTML=`<div class="score"><div class="me"><small>You · net</small><b>${fmt(n0)}</b></div><div class="panel" style="flex:.6;text-align:center;padding:4px"><small style="font:800 11px Nunito;color:#bfa8e8">TIME</small><b style="display:block;font:800 22px 'Baloo 2'" id="tm">${Math.max(0,DUR-t)}s</b></div><div class="op"><small>${opp.name.split(' ')[0]} · net</small><b>${fmt(n1)}</b></div></div>
+  root.innerHTML=`<div class="score"><div class="me"><small>You · net</small><b>${fmt(n0)}</b></div><div class="panel" style="flex:.6;text-align:center;padding:4px"><small style="font:800 11px Nunito;color:#bfa8e8">TIME</small><b style="display:block;font:800 22px 'Baloo 2'" id="tm">${Math.max(0,DUR-t)}s</b></div><div class="op"><small>${SN(opp.name)} · net</small><b>${fmt(n1)}</b></div></div>
   <div class="nw" aria-label="Net worth toward $3000"><i class="y" style="width:${Math.min(100,n0/GOAL*100)}%"></i><i class="o" style="width:${Math.min(100,n1/GOAL*100)}%"></i></div>
   <div class="row" style="justify-content:space-between"><span class="cn" style="font:800 12px Nunito;color:#bfa8e8">Cash ${fmt(cash[0])} · Stash ${tot(stash[0])}/${CAP}</span><span class="cn" style="font:800 12px Nunito;color:#bfa8e8">Rival stash ${tot(stash[1])}</span></div>
   ${C.map((c,i)=>{const d=c.price-c.hist[c.hist.length-2];return `<div class="panel mk" data-i="${i}"><div><b style="font:800 15px 'Baloo 2'">${c.n}</b><div class="cn">You ${stash[0][i]} · Rival ${stash[1][i]}</div></div><div><span class="pr ${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${fmt(c.price)}</span> ${spark(c)}</div><div class="bt"><button class="b" data-a="b">Buy</button><button class="s" data-a="s">Sell</button></div></div>`}).join('')}
@@ -311,9 +311,9 @@ MODES.market={n:'Night Market Duel',tag:'One shared price board. Buy low, sell h
   render();check()};
  function useCard(p,ci,i){const c=C[i];cdUntil[ci]=t+18;
   if(p===1){/* AI cooldowns tracked separately */}
-  if(ci===0){c.price*=1.25;log=`${p?opp.name.split(' ')[0]:'You'} spread a rumor: ${c.n} up`}
-  else if(ci===1){c.price=Math.max(c.base*.35,c.price*.75);log=`${p?opp.name.split(' ')[0]:'You'} flooded ${c.n}`}
-  else{const o=p?0:1,k=Math.min(4,stash[o][i]);stash[o][i]-=k;log=`${p?opp.name.split(' ')[0]:'You'} raided ${k} ${c.n}!`}
+  if(ci===0){c.price*=1.25;log=`${p?SN(opp.name):'You'} spread a rumor: ${c.n} up`}
+  else if(ci===1){c.price=Math.max(c.base*.35,c.price*.75);log=`${p?SN(opp.name):'You'} flooded ${c.n}`}
+  else{const o=p?0:1,k=Math.min(4,stash[o][i]);stash[o][i]-=k;log=`${p?SN(opp.name):'You'} raided ${k} ${c.n}!`}
   toast(log)}
  const aiCd=[0,0,0];
  function ai(){
@@ -324,9 +324,9 @@ MODES.market={n:'Night Market Duel',tag:'One shared price board. Buy low, sell h
    else if(dev<-.05&&tot(stash[1])<CAP&&Math.random()<.8){trade(1,i,RI(2,5),true);acted=true}});
   if(!acted&&Math.random()<.4){const i=RI(0,3);if(stash[1][i]>3&&C[i].price>C[i].base)trade(1,i,2,false);else if(cash[1]>C[i].price*2&&C[i].price<C[i].base*.95)trade(1,i,2,true)}
   if(false&&t>=aiNext){aiNext=t+RI(18,28);const mine=stash[0].indexOf(Math.max(...stash[0])),mineN=stash[0][mine];
-   if(mineN>=4&&Math.random()<.6){const p=0;void p;const k=Math.min(4,stash[0][mine]);stash[0][mine]-=k;log=`${opp.name.split(' ')[0]} raided ${k} of your ${C[mine].n}!`;toast(log)}
-   else{const own=stash[1].indexOf(Math.max(...stash[1]));if(Math.random()<.5){C[own].price*=1.25;log=`${opp.name.split(' ')[0]} spread a rumor: ${C[own].n} up`}else{C[mine].price=Math.max(C[mine].base*.35,C[mine].price*.75);log=`${opp.name.split(' ')[0]} flooded ${C[mine].n}`}toast(log)}}
-  T(ai,RI(1400,2300))}
+   if(mineN>=4&&Math.random()<.6){const p=0;void p;const k=Math.min(4,stash[0][mine]);stash[0][mine]-=k;log=`${SN(opp.name)} raided ${k} of your ${C[mine].n}!`;toast(log)}
+   else{const own=stash[1].indexOf(Math.max(...stash[1]));if(Math.random()<.5){C[own].price*=1.25;log=`${SN(opp.name)} spread a rumor: ${C[own].n} up`}else{C[mine].price=Math.max(C[mine].base*.35,C[mine].price*.75);log=`${SN(opp.name)} flooded ${C[mine].n}`}toast(log)}}
+  T(ai,RI(1400,2300)-LV*150)}
  function check(){if(over)return;const a=net(0),b=net(1);
   if(a>=GOAL||b>=GOAL||t>=DUR){over=true;clearAll();const hit=a>=GOAL||b>=GOAL;
    end({you:a,opp:b,lines:[hit?(a>=b?'You reached $3,000 first.':'They reached $3,000 first.'):'The bell rang.',`Your stash at close: ${tot(stash[0])} candy`,`Cash on hand: ${fmt(cash[0])}`]})}}
@@ -359,9 +359,9 @@ MODES.clash={n:'Crate Clash',tag:'Match crates on your board. Big combos dump Su
  function boardHtml(b,id){return `<div class="bd" id="${id}" style="grid-template-columns:repeat(${W},1fr)">${b.flatMap((row,r)=>row.map((v,c)=>`<div class="cell cs${v}${sel&&sel[0]===r&&sel[1]===c?' sel':''}" data-r="${r}" data-c="${c}">${v<5&&v>=0?'<i></i>':''}</div>`)).join('')}</div>`}
  function miniHtml(b){const col=['#ff4fa3','#ffc23d','#19e3e3','#a56bff','#ff8a3d','#4b4f5c'];return `<div class="mini" style="grid-template-columns:repeat(${W},1fr)">${b.flatMap(row=>row.map(v=>`<i style="background:${col[v]||'#000'}"></i>`)).join('')}</div>`}
  function render(){
-  root.innerHTML=`<div class="row"><div class="score" style="flex:1"><div class="me"><small>You</small><b>${score[0]}</b></div><div class="op"><small>${opp.name.split(' ')[0]}</small><b>${score[1]}</b></div></div></div>
+  root.innerHTML=`<div class="row"><div class="score" style="flex:1"><div class="me"><small>You</small><b>${score[0]}</b></div><div class="op"><small>${SN(opp.name)}</small><b>${score[1]}</b></div></div></div>
   <div class="row" style="align-items:flex-start;gap:10px"><div style="flex:1"><div class="row" style="justify-content:space-between;margin-bottom:4px"><span class="cn" style="font:800 12px Nunito;color:#9ff5f5">Time ${Math.max(0,DUR-t)}s</span><span class="cn" style="font:800 12px Nunito;color:#bfa8e8">Junk ${junkN(B[0])}/${JMAX}${pend[0]?` (+${pend[0]} incoming)`:''}</span></div><div class="bar"><i style="width:${Math.min(100,junkN(B[0])/JMAX*100)}%;background:#ff4fa3"></i></div></div>
-  <div><div class="cn" style="font:800 11px Nunito;color:#bfa8e8;text-align:center;margin-bottom:3px">${opp.name.split(' ')[0]} · junk ${junkN(B[1])}</div>${miniHtml(B[1])}</div></div>
+  <div><div class="cn" style="font:800 11px Nunito;color:#bfa8e8;text-align:center;margin-bottom:3px">${SN(opp.name)} · junk ${junkN(B[1])}</div>${miniHtml(B[1])}</div></div>
   ${boardHtml(B[0],'b0')}<div class="log" id="lg">${pw||'Tap a crate, then a neighbor.'}</div>`;
   bind()}
  function bind(){const bd=$('#b0');if(!bd)return;
@@ -383,13 +383,13 @@ MODES.clash={n:'Crate Clash',tag:'Match crates on your board. Big combos dump Su
  function aiMove(){
   if(over)return;const m=moves(B[1]);
   if(!m.length)shuffle(B[1]);
-  else{let best=null,bs=-1;const pool=Math.random()<.78?m:[pick(m)];
+  else{let best=null,bs=-1;const pool=Math.random()<.74+.05*LV?m:[pick(m)];
    pool.forEach(mv=>{const c=B[1].map(r=>r.slice());[c[mv[0]][mv[1]],c[mv[2]][mv[3]]]=[c[mv[2]][mv[3]],c[mv[0]][mv[1]]];const r=resolve(c),sc=r.pts+r.send*40+Math.random()*15;if(sc>bs){bs=sc;best=mv}});
    doMove(1,...best)}
-  T(aiMove,RI(1300,2000))}
+  T(aiMove,RI(1300,2000)-LV*120)}
  function check(){if(over)return;const j0=junkN(B[0]),j1=junkN(B[1]);
   if(j0>=JMAX||j1>=JMAX||t>=DUR){over=true;clearAll();let you=score[0],op=score[1],lines=[];
-   if(j0>=JMAX){you=Math.min(you,op-1);lines.push('Your board was buried in junk.')}else if(j1>=JMAX){you=Math.max(you,op+1);lines.push(`${opp.name.split(' ')[0]}'s board was buried in junk!`)}else lines.push('Time!');
+   if(j0>=JMAX){you=Math.min(you,op-1);lines.push('Your board was buried in junk.')}else if(j1>=JMAX){you=Math.max(you,op+1);lines.push(`${SN(opp.name)}'s board was buried in junk!`)}else lines.push('Time!');
    lines.push(`Junk sent: ${sent}`,`Best chain: ${bestChain}x`);end({you,opp:op,f:n=>Math.round(n)+' pts',lines})}}
  I(()=>{t++;if(t%4===0)drop();else{const b=$('#lg');check()}if(!over){const tm=document.querySelector('.cn');if(tm&&tm.textContent.startsWith('Time'))tm.textContent='Time '+Math.max(0,DUR-t)+'s'}},1000);
  T(aiMove,2000);render();

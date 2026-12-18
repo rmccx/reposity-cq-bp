@@ -869,6 +869,10 @@ const I={
  ship:'<svg viewBox="0 0 26 26"><path d="M3 16h20l-3 6H6z" fill="currentColor"/><path d="M13 3v12M13 4l7 9h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>',
  star:'<svg viewBox="0 0 26 26"><path d="M13 3l3 6.6 7.2.8-5.4 4.9 1.5 7.1L13 18.8l-6.3 3.6 1.5-7.1L2.8 10.4 10 9.6z" fill="currentColor" opacity=".25" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'};
 const QI={
+ dockw:'<svg viewBox="0 0 34 34"><rect x="3" y="20" width="8" height="10" rx="2" fill="#7b2fd6"/><rect x="13" y="14" width="8" height="16" rx="2" fill="#19c3c3"/><rect x="23" y="17" width="8" height="13" rx="2" fill="#ff4fa3"/><circle cx="17" cy="7" r="3.5" fill="#ffc23d"/></svg>',
+ contra:'<svg viewBox="0 0 34 34"><rect x="5" y="10" width="24" height="18" rx="3" fill="#c98a45"/><path d="M5 16h24" stroke="#8a5a26" stroke-width="2.4"/><circle cx="24" cy="9" r="7" fill="#11324a"/><text x="24" y="13" font-size="10" text-anchor="middle" fill="#ffc23d" font-weight="900">?</text></svg>',
+ nmkt:'<svg viewBox="0 0 34 34"><path d="M4 26l8-8 6 5 11-12" stroke="#19c3c3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 9h7v7" stroke="#19c3c3" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="9" cy="9" r="4" fill="#ff4fa3"/></svg>',
+ clash:'<svg viewBox="0 0 34 34"><rect x="4" y="4" width="12" height="12" rx="3" fill="#ff4fa3"/><rect x="18" y="4" width="12" height="12" rx="3" fill="#ffc23d"/><rect x="4" y="18" width="12" height="12" rx="3" fill="#19c3c3"/><rect x="18" y="18" width="12" height="12" rx="3" fill="#6b7280"/></svg>',
  haul:'<svg viewBox="0 0 34 34"><rect x="6" y="9" width="22" height="18" rx="3" fill="#c98a45"/><path d="M6 9l22 18M28 9L6 27" stroke="#8a5a26" stroke-width="2.4"/><rect x="6" y="9" width="22" height="18" rx="3" fill="none" stroke="#8a5a26" stroke-width="2.4"/></svg>',
  find:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="none" stroke="#18b6c9" stroke-width="2.4"/><circle cx="17" cy="17" r="8" fill="none" stroke="#18b6c9" stroke-width="2.4"/><circle cx="17" cy="17" r="3" fill="#ff6b4a"/><path d="M17 17L27 8" stroke="#18b6c9" stroke-width="2.4"/></svg>',
  race:'<svg viewBox="0 0 34 34"><path d="M8 30V5" stroke="#11324a" stroke-width="2.6" stroke-linecap="round"/><path d="M8 6h18l-4 5 4 5H8z" fill="#ff6b4a"/><path d="M12 6h4v5h-4zM20 11h4v5h-4zM16 11h4v5h-4z" fill="#fff" opacity=".85"/></svg>',
@@ -933,8 +937,12 @@ const QT={
  getaway:{n:'Getaway',c:'#e0f7ff',goal:p=>`Outrun the patrol for ${Math.round(p.len/6)} m of canals`,stars:['Lose them','Grab 40% of the cash','Grab 70% of the cash']},
  fakes:{n:'Spot the Fakes',c:'#fff1d6',goal:p=>`Catch the counterfeit wrappers among ${p.n} on the belt`,stars:['Catch 70% of fakes','Catch 85%','Catch every fake, no mistakes']},
  cards:{n:'Hi-Lo Hustle',c:'#dff6ec',goal:p=>`Call ${p.need||6} cards right: will the next card be higher or lower? Three wrong calls and you're out`,stars:['Win with 1 chance left','Win with 2 chances left','Win without a wrong call']},
+ dockw:{n:'Dock Wars',c:'#e3e9ff',duel:'dock',unit:v=>'$'+fmt(Math.round(v)),goal:p=>`Duel${p.opp?' '+p.opp:' a rival captain'}: split 6 crew across 3 docks for 7 rounds. Bigger crew takes the lot`,stars:['Win the duel','Win by 12% or more','Win by 35% or more']},
+ contra:{n:'Contraband',c:'#fff0e0',duel:'contra',unit:v=>'$'+fmt(Math.round(v)),goal:p=>`Duel${p.opp?' '+p.opp:' a rival captain'}: smuggle and inspect crates for 10 rounds. Most cash wins`,stars:['Win the duel','Win by 12% or more','Win by 35% or more']},
+ nmkt:{n:'Night Market',c:'#ffe6f6',duel:'market',unit:v=>'$'+fmt(Math.round(v)),goal:p=>`Duel${p.opp?' '+p.opp:' a rival trader'}: buy low and sell high for 3 minutes. Biggest net worth wins`,stars:['Win the duel','Win by 12% or more','Win by 35% or more']},
+ clash:{n:'Crate Clash',c:'#e2fbf4',duel:'clash',unit:v=>fmt(Math.round(v))+' pts',goal:p=>`Duel${p.opp?' '+p.opp:' a rival captain'}: match 3 crates for 3 minutes. Combos bury your rival in junk`,stars:['Win the duel','Win by 12% or more','Win by 35% or more']},
  market:{n:'Trade Run',c:'#e6f7ec',goal:p=>`Turn ${p.purse} coins into ${p.target}+ profit in ${p.days} days`,stars:['Hit the profit target','1.5× the target','2× the target']}};
-const QTYPES=Object.keys(QT).filter(t=>t!=='market');
+const QTYPES=Object.keys(QT).filter(t=>t!=='market');const DUEL_T=QTYPES.filter(t=>QT[t].duel);
 const AMAPS=[{id:'keys',n:'The Keys',d:'Open water and sandbars',c:['#16234a','#e9d29a']},{id:'glades',n:'Everglades',d:'Mangrove mazes, sawgrass slows boats',c:['#173a30','#2e6a3a']},{id:'canyon',n:'Red Canyon',d:'Rivers between towering mesas',c:['#1d3f57','#c46a3a']},{id:'flood',n:'Flooded City',d:'Sail the streets between towers',c:['#232f4c','#ff4fa3']},{id:'ice',n:'Frozen Harbor',d:'Ice floes and slush',c:['#2a4a66','#e8f4fb']}];
 const LIVE_DEF={maps:['keys','glades','canyon','flood','ice'],mode:'rotation',always:['haul','race','battle','deal','cards'],weeks:[['find','stack','chop','ndrop'],['shoot','kitchen','glades','find'],['heist','getaway','fakes','stack'],['chop','shoot','ndrop','heist']],manual:QTYPES.slice()};
 let LIVE=(()=>{try{return Object.assign({},LIVE_DEF,JSON.parse(localStorage.getItem('cq_liveops'))||{})}catch(e){return {...LIVE_DEF}}})();
@@ -982,7 +990,7 @@ function tuneSheet(){if(!FBK.owner&&!window.__cqAdmin){toast('Only the owner can
 const saveLive=()=>{try{localStorage.setItem('cq_liveops',JSON.stringify(LIVE))}catch(e){}if(typeof FBK!=='undefined'&&FBK.owner){TUNE.live=JSON.parse(JSON.stringify(LIVE));clearTimeout(saveLive.t);saveLive.t=setTimeout(()=>tuneSave(),1500)}};
 const liveWeek=()=>((weekNum()%LIVE.weeks.length)+LIVE.weeks.length)%LIVE.weeks.length;
 const rankedMap=()=>{const m=(LIVE.maps&&LIVE.maps.length?LIVE.maps:['keys']);return m[((weekNum()%m.length)+m.length)%m.length]};
-function liveTypes(){const a=LIVE.mode==='manual'?LIVE.manual:[...LIVE.always,...(LIVE.weeks[liveWeek()]||[])];const out=[...new Set(a)].filter(t=>QTYPES.includes(t));return out.length?out:['haul']}
+function liveTypes(){const a=LIVE.mode==='manual'?LIVE.manual:[...LIVE.always,...(LIVE.weeks[liveWeek()]||[]),...DUEL_T];const out=[...new Set(a)].filter(t=>QTYPES.includes(t));return out.length?out:['haul']}
 const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'],mst=t=>(S.qm&&S.qm[t])||0,romN=m=>ROM[Math.min(m,ROM.length-1)];
 
 /* ───────── save ───────── */
@@ -1024,6 +1032,7 @@ function genQuest(reg,ft){const LT=liveTypes(),t=ft||LT[Math.floor(Math.random()
  else if(t==='getaway')p={len:(1500+m*300+st*150)*6,dens:Math.min(5,m),pol:1+.1*m};
  else if(t==='fakes')p={n:14+m*4+st*2,spd:70+m*12,subtle:m>=2};
  else if(t==='battle')p={waves:Math.min(5,1+Math.ceil(st/2)+(reg>1?1:0)+Math.floor(m/2)),ehp:Math.round((60+reg*55+st*15)*4.2*(1+.2*m)),eatk:Math.round((2.2+reg*3+st*.8)*(1+.12*m)*10)/10};
+ else if(QT[t].duel)p={lvl:Math.min(4,m+(st>2?1:0)+(reg>2?1:0))};
  else p={days:5+Math.min(2,reg),purse:150+reg*120,target:80+reg*90+st*50};
  p=tuneP(t,m,p);p.m=m;const mk=1+.3*m;return tuneQ({id:S.nid++,t,reg,st,p,rec:Math.round((190+reg*110+st*25)*(1+.15*m)),xp:Math.round((30+reg*35)*(.8+st*.35)*mk),coins:Math.round((25+reg*30)*(.8+st*.35)*mk),loot:Math.min(.95,.3+st*.15)})}
 function board(reg){if(!S.boards[reg]||!S.boards[reg].length){S.boards[reg]=[0,1,2,3].map(()=>genQuest(reg));save()}return S.boards[reg]}
@@ -1208,6 +1217,7 @@ function startQuest(q,picks){
    start:pk=>startQuest(q,pk),cancel:()=>{if(q.story)storyBack(q.story)},skip:q.story&&!stDone(q.story)?()=>cheatSkip(q.story,ok=>{if(!ok)storyBack(q.story)}):null});return}
   picks=own}
  const orig=q;curPicks=picks;
+ if(QT[q.t].duel){duelQ={...q,orig};launchDuel({duel:QT[q.t].duel,qd:1,story:q.story||null,kick:q.story?'STORY MISSION':'QUEST DUEL',opp:q.p.opp||null,lvl:Math.min(4,(q.p.lvl||0)+(q.ramp||0)),hard:(q.ramp||0)>=3});return}
  if(q.base){if(picks.includes('coach')&&bUse('coach')){q={...q.base};save();setTimeout(()=>toast('Crew Coach: normal difficulty this time'),500)}else setTimeout(()=>toast(`${QT[q.t].n} · Level ${q.ramp+1}: tougher than last time`),500)}
  au();$('#play').hidden=false;$('#pTitle').textContent=QT[q.t].n;$('#pGoal').textContent=QT[q.t].goal(q.p);$('#pTime').textContent='';$('#pBar').textContent='';$('#pBtns').innerHTML='';
  {const b2=QBOOST2[q.t];if(b2&&picks.includes(b2)&&bUse(b2)){q={...q,p:{...q.p}};const P=q.p;
@@ -2085,11 +2095,9 @@ function leaderHTML(){const R=mulberry(weekNum()*7919+11);const list=Array.from(
  return `<div class="lb">${top.map(x=>`<div class="${x.me?'me':''}"><span>${list.indexOf(x)+1}</span><span>${x.n} <span class="mut" style="font-size:12px">${rankOf(x.rp).n}</span></span><b>${x.rp}</b></div>`).join('')}</div>`}
 /* Arena: the live RTS arena is parked behind a switch. Open the game with ?arena=live to play it; set ARENA_LIVE=true to bring it back for everyone. */
 const ARENA_LIVE=/[?&]arena=live/.test(location.search);
+let duelQ=null;
 function launchDuel(cfg){au();curCfg=cfg;cfg.mode='duel';const fr=$('#arenaFrame');fr.src='duel.html?r='+Date.now().toString(36)+'#'+encodeURIComponent(JSON.stringify(cfg));$('#arenaHost').hidden=false}
-const DUELS=[{id:'dock',n:'Dock Wars',e:'⚓',d:'Secretly split your crew across 3 docks. Biggest crew takes the lot. 7 rounds.'},{id:'contra',n:'Contraband',e:'📦',d:'Smuggle crates past the inspector, then switch sides. Bluff and read the nerves.'},{id:'market',n:'Night Market Duel',e:'🍬',d:'3 minutes of candy trading. First to $3,000 net worth wins.'},{id:'clash',n:'Crate Clash',e:'🧩',d:'Match-3 puzzle duel. Combos dump junk on your rival.'}];
-function renderArena(){if(ARENA_LIVE)return renderArenaLive();
- $('#arenaBody').innerHTML=`<div style="padding:6px 2px 90px"><div style="font:800 13px Nunito;color:#9ff5f5;letter-spacing:.2em;text-transform:uppercase;text-align:center">Prototype · Live-match preview</div><div style="font:400 30px Monoton,cursive;text-align:center;color:#ff4fa3;margin:4px 0 4px">Arena Duels</div><div style="text-align:center;color:#cbb8f0;font:600 13px Nunito;margin-bottom:14px">Tap a duel to search for a rival. AI stands in until live players arrive.</div>${DUELS.map(m=>`<button class="duelCard" data-duel="${m.id}"><span class="de">${m.e}</span><span><b>${m.n}</b><small>${m.d}</small></span></button>`).join('')}</div>`;
- document.querySelectorAll('#arenaBody .duelCard').forEach(b=>b.onclick=()=>launchDuel({duel:b.dataset.duel}))}
+function renderArena(){renderArenaLive()}
 
 function arenaSplash(){const w='Cleaning the docks.'.split('').map((c,i)=>`<span style="animation-delay:${(i*.07).toFixed(2)}s">${c===' '?'&nbsp;':c}</span>`).join('');
  $('#arenaBody').innerHTML=`<div class="arSp" role="status"><div class="arSun"></div><div class="arGrid"></div><div class="arIn"><div class="arKick">UNDER RENOVATION</div><div class="arT">Arena</div><div class="arMsg" aria-label="Cleaning the docks.">${w}</div><div class="arSub">Come back soon<i>.</i><i>.</i><i>.</i></div><svg class="arMop" viewBox="0 0 120 60" aria-hidden="true"><path d="M8 52h104" stroke="#19e3e3" stroke-width="3" stroke-linecap="round"/><g class="arMopG"><path d="M60 4l-6 40" stroke="#ffd1e6" stroke-width="4" stroke-linecap="round"/><path d="M42 44h24l4 8H38z" fill="#ff2e88"/></g><circle class="arB b1" cx="30" cy="46" r="3"/><circle class="arB b2" cx="86" cy="44" r="2.5"/><circle class="arB b3" cx="96" cy="48" r="2"/></svg><div class="arNote">Something new is being built here. Quests, Operations and the Story are all open.</div></div></div>`}
@@ -2115,7 +2123,6 @@ function arenaCfg(k){const Fm=FMTS[k],rule=ruleNow(),rk=k==='ranked';const cfg=O
 /* the match itself runs in arena.html (the Cargo Drop engine) inside a full-screen frame */
 let curCfg=null;
 function launchArena(cfg){
- if(cfg.story&&cfg.mode!=='plane'&&!ARENA_LIVE&&!cfg.duel){cfg={duel:'dock',story:cfg.story,title:cfg.title,brief:cfg.brief,hard:cfg.story==='finale'};return launchDuel(cfg)}
  if(cfg.mode!=='plane'&&cfg.fmt!=='ranked'&&!cfg.__picked){const R=['head','load','frt','air','yard','smokec'];if(cfg.mode==='op')R.unshift('bxp');if(cfg.story)R.push('polish');const own=R.filter(id=>(S.boost[id]||0)>0);
   if(own.length||cfg.story){const st=cfg.story,can=st&&st!=='finale'&&!stDone(st);addonTray({title:'Add-ons for this match',sub:`${cfg.title||'Arena'}${cfg.goal?` · first to $${fmt(cfg.goal)} in sales`:''}`,R,go:'Set sail',
    start:pk=>{cfg.__on=pk;cfg.__picked=1;launchArena(cfg)},cancel:()=>{if(st==='finale')storyHub(CHAPS.length);else if(st)storyBack(st)},skip:can?()=>cheatSkip(st,ok=>{if(!ok)storyBack(st)}):null});return}
@@ -2123,8 +2130,8 @@ function launchArena(cfg){
  if(cfg.mode!=='plane')curPicks=cfg.__on||null;
  au();curCfg=cfg;if(cfg.mode!=='plane'){if(!cfg.map)cfg.map=cfg.mode==='op'?AMAPS[cfg.op%AMAPS.length].id:cfg.fmt==='ranked'?rankedMap():(S.amap||'keys');cfg.paint=flagshipPaint();cfg.wh=whCfg();cfg.skins={};TYPES4.forEach(t=>{const k=skinOf(t);if(k)cfg.skins[t]={h:k.h,s:k.s,p:k.p}});arenaBoosts(cfg);rigArena(cfg)}const fr=$('#arenaFrame');fr.src='arena.html?r='+Date.now().toString(36)+'#'+encodeURIComponent(JSON.stringify(cfg));$('#arenaHost').hidden=false;setTimeout(()=>{try{fr.focus()}catch(e){}},300)}
 addEventListener('message',e=>{const fr=$('#arenaFrame');if(e.source!==fr.contentWindow||!e.data||e.data.type!=='cd-end')return;$('#arenaHost').hidden=true;fr.src='about:blank';const cfg=curCfg;curCfg=null;if(cfg)arenaDone(cfg,e.data)});
-function arenaDone(cfg,d){if(d.quit){render();toast('Back in the harbor');return}
- if(d.kind==='duel'&&!cfg.story){track('arena');S.stat.arenaPlays++;const w=!!d.win;if(w){track('arenaWin');S.stat.arenaWins++}save();const g=grant(w?{coins:120,xp:90,pass:40}:{xp:40,pass:10});rewardSheet(w?'Duel won!':'Duel lost',w?Math.max(1,d.stars||1):null,[`${cfg.duel==='market'?'Net worth':cfg.duel==='clash'?'Points':'Score'}: ${Math.round(d.score)} vs ${Math.round(d.oppScore)}`],g,()=>launchDuel({duel:cfg.duel}),w);return}
+function arenaDone(cfg,d){if(d.quit){if(cfg.qd){duelQ=null;if(cfg.story){const c=chOf(cfg.story);if(c){storyHub(c.id);return}}}render();toast('Back in the harbor');return}
+ if(cfg.qd){const q=duelQ;duelQ=null;if(!q){render();return}track('duel');MG={q,over:false,t:0,dom:1};const w=!!d.win;finish(w,w?Math.max(1,Math.min(3,d.stars||1)):0,[`${QT[q.t].n}: ${QT[q.t].unit(d.score)} vs ${QT[q.t].unit(d.oppScore)}`,...(d.lines||[]).slice(0,3)]);return}
  if(d.kind==='plane'){track('plane');if(d.bulls)track('bulls',d.bulls);S.stat.bulls+=d.bulls;S.stat.planeBest=Math.max(S.stat.planeBest,d.score);S.pd[cfg.diff]=Math.max(S.pd[cfg.diff]||0,d.score);let extra=0;
   if(cfg.daily){const k=dayKey(),first=!(S.planeDaily&&S.planeDaily.key===k);S.planeDaily={key:k,best:Math.max(first?0:S.planeDaily.best,d.score)};if(first)extra=60}
   const g=grant({coins:Math.round(d.score/4),xp:Math.round(d.score/6)+10,pass:20+d.hits*4+extra});const ok=d.hits>=d.n/2;
@@ -3725,7 +3732,22 @@ function playCut(key,done){const P=CUTS[key]?CUTS[key]():[];if(!P.length){done&&
  el.onclick=e=>{if(P[i].choice)return;if(typ){clearInterval(typ);typ=null;el.querySelector('.cutt').textContent=el.dataset.full;return}i++;if(i>=P.length)end();else show()};show()}
 /* ── the story hub: one tab per chapter ── */
 let stCh=null;
-function storyHub(cid){const T=S.story,c=CHAPS.find(x=>x.id===(cid||stCh)&&chOpen(x))||curCh();stCh=c.id;const doneN=c.M.filter(m=>stDone(m.id)).length,crew=crewList();
+/* ═════════ ARENA DUELS IN THE STORY: one duel per chapter, right before the Arena finale ═════════ */
+const SDUEL=[{t:'dockw',n:'Pier Showdown',opp:'The Taffy Boys',d:'Out-crew the Taffy Boys for the Little River piers in Dock Wars'},
+ {t:'contra',n:'Customs Night',opp:'The Baroness',d:'Smuggle crates past the Baroness’s inspectors, then catch hers, in Contraband'},
+ {t:'nmkt',n:'The Bagman',opp:'Kessler’s bagman',d:'Out-trade Kessler’s bagman at the night candy market'},
+ {t:'clash',n:'Reef Salvage',opp:'The Commodore',d:'Sort the wreck salvage faster than the Commodore’s crew in Crate Clash'},
+ {t:'dockw',n:'Summit Docks',opp:'Los Dulces',d:'Win the summit docks from Los Dulces in Dock Wars'},
+ {t:'contra',n:'Nassau Customs',opp:'Queenie Rolle',d:'Run Queenie’s customs gauntlet in Contraband'},
+ {t:'nmkt',n:'The Baron’s Bazaar',opp:'Mr. Sterling',d:'Beat Mr. Sterling’s traders at the holiday candy bazaar'},
+ {t:'clash',n:'Pit Row Salvage',opp:'Duke Ashford',d:'Out-sort Duke Ashford’s pit crew in Crate Clash'},
+ {t:'dockw',n:'Storm Docks',opp:'The Sugar Patrol',d:'Hold the storm-wrecked docks against the Sugar Patrol in Dock Wars'},
+ {t:'contra',n:'Last Crossing',opp:'Crown Holdings',d:'Get the New Year’s crates past Crown Holdings in Contraband'}];
+CHAPS.forEach((c,i)=>{const d=SDUEL[i];if(!d||c.M.some(m=>m.id==='sd'+c.id))return;const id='sd'+c.id,fi=c.M.findIndex(m=>m.fin);
+ c.M.splice(fi<0?c.M.length:fi,0,{id,n:d.n,d:d.d,ic:d.t,q:()=>STQ(id,d.t,{lvl:Math.min(4,Math.floor(i/2)),opp:d.opp},200+60*i,150+40*i)})});
+/* saves from before the duels: a chapter whose finale is already won counts its duel as done */
+function sdMigrate(){const T=S&&S.story;if(!T||!T.done)return;CHAPS.forEach(c=>{const f=c.M.find(m=>m.fin);if(f&&T.done[f.id]&&!T.done['sd'+c.id])T.done['sd'+c.id]=1})}
+function storyHub(cid){sdMigrate();const T=S.story,c=CHAPS.find(x=>x.id===(cid||stCh)&&chOpen(x))||curCh();stCh=c.id;const doneN=c.M.filter(m=>stDone(m.id)).length,crew=crewList();
  const rel=c.id===1?['El Dulce',T.choice==='ally'?'Ally':T.choice==='rival'?'Rival':'Undecided']:c.id===2?['The Baroness',T.choice2==='partner'?'Partner':T.choice2==='loyal'?'Enemy':'Watching you']:c.id===3?['The ledger',T.choice3==='keep'?'You kept it':T.choice3==='burn'?'Burned':'Missing']:c.id===4?['The Commodore',T.choice4==='truce'?'Partner':T.choice4==='war'?'At war':'Sizing you up']:c.id===5?['The bosses',T.choice5==='tip'?'You sold them out':T.choice5==='warn'?'They owe you':'Watching you']:c.id===6?['Queenie Rolle',T.choice6==='pay'?'Paid in full':T.choice6==='steal'?'Robbed':'Holding the IOU']:c.id===7?['Mr. Sterling',T.choice7==='expose'?'Exposed':T.choice7==='black'?'On your payroll':'Untouchable']:c.id===8?['Duke Ashford',T.choice8==='fix'?'Partner':T.choice8==='clean'?'Enemy':'Taking bets']:c.id===9?['Miami',T.choice9==='give'?'Loves you':T.choice9==='sell'?'Paid storm prices':'Waiting out the storm']:['The sugar ban',T.choice10==='repeal'?'Repealed':T.choice10==='keep'?'Still the law':'Up for a vote'];
  const icoOf=ic=>ic==='choice'?'<svg viewBox="0 0 34 34"><path d="M17 4v10M17 14l-9 8M17 14l9 8" stroke="#11324a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="8" cy="25" r="4" fill="#ff4fa3"/><circle cx="26" cy="25" r="4" fill="#19c3c3"/></svg>':ic==='arena'?'<svg viewBox="0 0 34 34"><path d="M5 22h24l-4 6H9z" fill="#11324a"/><path d="M16 5v15H8z" fill="#ff4fa3"/><path d="M18 9l7 11h-7z" fill="#19c3c3"/></svg>':(QI[ic]||'');
  sheet(`<div class="stchs">${CHAPS.map(x=>`<button class="${x.id===c.id?'on':''}" data-stch="${x.id}" ${chOpen(x)?'':'disabled'}>${chOpen(x)?'':'🔒 '}Ch ${x.id}${T[x.flag]?` · ${starsOf(x)}★`:''}</button>`).join('')}<button disabled>🔒 Ch ${CHAPS.length+1}</button></div>
@@ -3753,7 +3775,7 @@ function storyAfter(id,win,stars,then){if(win&&stars<3&&pickOn('polish')&&bUse('
  if(first&&M.post)playCut(M.post,()=>{storyFin(c,M);back()});else if(win&&!first&&!M.choice){const ca=chapCast(c);CUTS.__rwin=()=>[{bg:cutBg(M.pre,c.bg),who:ca.al.length?stPick(ca.al):'rudy',t:stPick(REPLAY_WIN)}];playCut('__rwin',()=>{storyFin(c,M);back()})}else{if(win)storyFin(c,M);back()}}
 function storyFin(c,M){const T=S.story;if(!M.fin||T[c.flag])return;T[c.flag]=1;const r=c.rew();S.skins.owned[r.skin]=1;if(c.crew)T.crew[c.crew]=1;const g=grant({coins:r.coins,item:r.item,xp:r.xp,pass:r.pass,medals:r.medals});rewToast(g,{coins:r.coins});save();
  if(CHAPS[c.id])setTimeout(()=>toast(`Chapter ${c.id+1}: ${CHAPS[c.id].n} is unlocked`),1800);else{stCh=c.id;setTimeout(()=>toast(`Chapters ${NEXTCH.range} arrive ${launchIn()}. Sign up in Story`),1800)}}
-function storyCard(){const el=$('#storyCard');if(!el||!S.story)return;const c=curCh(),nx=c.M.findIndex(m=>!stDone(m.id)),dn=c.M.filter(m=>stDone(m.id)).length,all=S.story[c.flag];
+function storyCard(){const el=$('#storyCard');if(!el||!S.story)return;sdMigrate();const c=curCh(),nx=c.M.findIndex(m=>!stDone(m.id)),dn=c.M.filter(m=>stDone(m.id)).length,all=S.story[c.flag];
  el.innerHTML=`<div class="card story"><div><span class="stk">STORY · CHAPTER ${c.id}: ${c.n.toUpperCase()}</span><b>${all&&c.id===CHAPS.length?`Chapters ${NEXTCH.range} arrive ${launchIn()}`:all?`${NEXTCH.n} is coming soon`:nx<0?'Finish the chapter':`Next: ${vv(c.M[nx].n)}`}</b><div class="bar"><i style="width:${all&&c.id===CHAPS.length?starTot()/starMax()*100:dn/c.M.length*100}%"></i></div><small>${all&&c.id===CHAPS.length?`${starTot()}/${starMax()} season stars${S.story.prereg?' · Signed up':''}`:`${dn}/${c.M.length} missions`}${S.camp.crowned?' · Kingpin of the Keys':''}</small></div><button class="btn sm" id="bStory">${all&&c.id===CHAPS.length?(S.story.prereg?'Stars':'Sign up'):all?'Story':dn?'Continue':'Start'}</button></div>`;
  $('#bStory').onclick=()=>{SFX.tap();storyHub(c.id)}}
 
@@ -4479,7 +4501,7 @@ const TUT_SCR={
   {k:'Harbor Shop',el:()=>[$('#shopTabs'),$('#shopWallet')],t:'Harbor Shop',d:'Pick a tab, then tap any card. Add-ons open a window showing exactly what they do. Can\'t decide? The blue <b>Randomize</b> card picks one for you; it never buys anything by itself.'}]},
  story:{on:()=>!$('#sheet').hidden&&tutText('#sheet','STORY · CHAPTER'),s:[
   {k:'Story',el:()=>{const e=tutText('#sheet','STORY · CHAPTER');return e&&e.closest('div')},t:'Story',d:'Play missions in order for up to 3 stars each, and replay to raise them. Stuck? <b>Cheat</b> skips a mission with the Cheat on This add-on.'}]}};
-setInterval(()=>{if(TUT.on||!S||!S.intro||!tutS().done||!$('#play').hidden||$('#splash')||$('#gate'))return;for(const k in TUT_SCR){if(tutS().seen[k])continue;let ok=false;try{ok=!!TUT_SCR[k].on()}catch(e){}if(ok){const s=TUT_SCR[k].s;setTimeout(()=>{try{if(!TUT.on&&TUT_SCR[k].on())tutStart(k,s)}catch(e){}},450);tutS().seen[k]=1;break}}},700);
+setInterval(()=>{if(TUT.on||!S||!S.intro||!tutS().done||!$('#play').hidden||!$('#arenaHost').hidden||$('#splash')||$('#gate'))return;for(const k in TUT_SCR){if(tutS().seen[k])continue;let ok=false;try{ok=!!TUT_SCR[k].on()}catch(e){}if(ok){const s=TUT_SCR[k].s;setTimeout(()=>{try{if(!TUT.on&&TUT_SCR[k].on())tutStart(k,s)}catch(e){}},450);tutS().seen[k]=1;break}}},700);
 function tutMain(){tutStart('main',TUT_MAIN,{force:1,end:()=>{go('tQuests')}})}
 function tutReplay(){tutS().seen={};tutS().done=0;closeSheet();if(curTab!=='tHarbor')go('tHarbor');setTimeout(tutMain,200)}
 
