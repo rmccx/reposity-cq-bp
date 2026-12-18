@@ -3305,7 +3305,7 @@ const fbSaveLocal=a=>{try{localStorage.setItem(FB_KEY,JSON.stringify(a.slice(-80
 #fbAdmin .ahd{position:sticky;top:0;background:rgba(5,10,11,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:calc(env(safe-area-inset-top) + 12px) 16px 10px;border-bottom:1px solid rgba(255,255,255,.08);z-index:1}
 #fbAdmin .arow{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:640px;margin:0 auto}
 #fbAdmin h2{margin:0;font-size:24px}#fbAdmin .asub{font-size:12px;color:rgba(255,255,255,.55)}
-#fbAdmin .abtn{background:none;border:1px solid rgba(255,255,255,.22);border-radius:99px;color:#fff;padding:6px 12px;font:700 12px "Chakra Petch",sans-serif}
+#fbAdmin .abtn{white-space:nowrap;background:none;border:1px solid rgba(255,255,255,.22);border-radius:99px;color:#fff;padding:6px 12px;font:700 12px "Chakra Petch",sans-serif}
 #fbAdmin .awrap{max-width:640px;margin:0 auto;padding:12px 16px 40px}
 #fbAdmin .afl{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;max-width:640px;margin-left:auto;margin-right:auto}
 #fbAdmin .afl button{border:1px solid rgba(255,255,255,.2);background:none;color:rgba(255,255,255,.8);border-radius:99px;padding:5px 11px;font:700 12px "Chakra Petch",sans-serif}
@@ -3370,7 +3370,7 @@ function fbOpen(){const c=fbCtx(),p=$('fbPanel');p.hidden=false;let tag='';
     <div class="fbtags">${FB_TAGS.map(t=>`<button data-fbt="${t}">${t}</button>`).join('')}</div>
     <textarea id="fbIn" maxlength="2000" placeholder="A bug, an idea, a change you'd make… what did you notice?"></textarea>
     <div class="fbft"><small>${FB.ready?'Goes straight to the dev team':'Saved on this device, sent when you\'re online'}</small><button class="fbgo" id="fbGo">Save</button></div>
-    ${FB.owner?`<button class="fbadm" id="fbAdm">Open the admin feedback panel</button>`:''}</div>`;
+    <button class="fbadm" id="fbAdm">${FB.owner?'Open the admin feedback panel':'See my notes'}</button></div>`;
   const i=$('fbIn');setTimeout(()=>i.focus(),60);
   p.querySelectorAll('[data-fbt]').forEach(b=>b.onclick=()=>{tag=tag===b.dataset.fbt?'':b.dataset.fbt;p.querySelectorAll('[data-fbt]').forEach(x=>x.classList.toggle('on',x.dataset.fbt===tag))});
   p.onclick=e=>{if(e.target===p)fbClose()};
@@ -3394,41 +3394,62 @@ async function fbFlush(){if(!FB.ready||fbBusy)return;const q=fbLocal().filter(n=
     else if(tries>120)clearInterval(t)},1000);
   addEventListener('online',()=>fbFlush())})();
 
-// ---------- admin panel (owner only)
-async function fbAdminLoad(){FB.notes=null;fbAdminRender();
-  try{const [col,st]=await Promise.all([NET.db.collection('feedback').get(),NET.db.collection('feedbackAdmin').doc('status').get()]);
-    FB.status=st.exists?{...(st.data().s||{})}:{};const out=[];
-    col.docs.forEach(d=>{const x=d.data();(x.notes||[]).forEach(n=>out.push({...n,uid:d.id,team:x.team||''}))});
-    out.sort((a,b)=>b.ts-a.ts);FB.notes=out}catch(e){FB.notes=[];FB.err=String(e&&e.message||e)}
+// ---------- feedback panel (home screen). Works for anyone on their own device notes; owner also sees every tester's synced notes
+const fbLoc=id=>fbLocal().find(x=>x.id===id);
+function fbStat(n){const l=fbLoc(n.id);if(FB.status[n.id]==='del')return'del';return(FB.status[n.id]==='done'||(l&&l.adj))?'done':''}
+async function fbAdminLoad(){FB.notes=null;FB.err='';fbAdminRender();
+  const out=[];
+  if(FB.owner&&NET&&NET.db){
+    try{const [col,st]=await Promise.all([NET.db.collection('feedback').get(),NET.db.collection('feedbackAdmin').doc('status').get()]);
+      FB.status=st.exists?{...(st.data().s||{})}:{};
+      col.docs.forEach(d=>{const x=d.data();(x.notes||[]).forEach(n=>out.push({...n,uid:d.id,team:x.team||'',cloud:1}))})}catch(e){FB.err=String(e&&e.message||e)}}
+  fbLocal().forEach(n=>{const o=out.find(x=>x.id===n.id);if(o){o.local=1;if(n.t!==o.t&&n.ed)o.t=n.t}else out.push({...n,uid:'me',team:(S&&S.team&&S.team.name)||'You',local:1})});
+  out.sort((a,b)=>b.ts-a.ts);FB.notes=out;fbAdminRender()}
+function fbAdminOpen(){$('fbAdmin').hidden=false;$('fbBtn').hidden=true;fbAdminLoad()}
+function fbAdminClose(){$('fbAdmin').hidden=true;fbPlace();try{if(state==='hq'&&hqTab==='play')renderHQ()}catch(e){}}
+let fbStatT=0,fbEditId=null;
+function fbSetStatus(id,v){const all=fbLocal(),l=all.find(x=>x.id===id);
+  if(v==='del'){if(l){fbSaveLocal(all.filter(x=>x.id!==id))}if(FB.notes)FB.notes=FB.notes.filter(x=>x.id!==id)}
+  else if(l){l.adj=v==='done'?Date.now():0;fbSaveLocal(all)}
+  if(v)FB.status[id]=v;else delete FB.status[id];
+  if(FB.owner&&NET&&NET.db){clearTimeout(fbStatT);fbStatT=setTimeout(()=>NET.db.collection('feedbackAdmin').doc('status').set({s:FB.status,updated:Date.now()}).catch(()=>{}),400)}
   fbAdminRender()}
-function fbAdminOpen(){if(!FB.owner)return;$('fbAdmin').hidden=false;$('fbBtn').hidden=true;fbAdminLoad()}
-function fbAdminClose(){$('fbAdmin').hidden=true;fbPlace()}
-let fbStatT=0;
-function fbSetStatus(id,v){if(v)FB.status[id]=v;else delete FB.status[id];clearTimeout(fbStatT);
-  fbStatT=setTimeout(()=>NET.db.collection('feedbackAdmin').doc('status').set({s:FB.status,updated:Date.now()}).catch(()=>toast('Could not save that change','r')),400);fbAdminRender()}
+async function fbSaveEdit(id,t){t=t.trim().slice(0,2000);if(!t)return;
+  const all=fbLocal(),l=all.find(x=>x.id===id);if(l){l.t=t;l.ed=Date.now();fbSaveLocal(all)}
+  const n=(FB.notes||[]).find(x=>x.id===id);if(n){n.t=t;n.ed=Date.now()}
+  fbEditId=null;fbAdminRender();
+  if(FB.ready&&NET&&NET.db&&NET.me&&(!n||n.uid===NET.me||n.uid==='me')){try{const ref=NET.db.collection('feedback').doc(NET.me);const snap=await ref.get();
+    if(snap.exists){const d=snap.data(),ns=(d.notes||[]).map(x=>x.id===id?{...x,t,ed:Date.now()}:x);await ref.set({...d,notes:ns})}}catch(e){}}}
 function fbAdminRender(){const el=$('fbAdmin');if(el.hidden)return;const N=FB.notes;
-  const live=(N||[]).filter(n=>FB.status[n.id]!=='del');const open=live.filter(n=>FB.status[n.id]!=='done');
-  const list=live.filter(n=>FB.filter==='all'||(FB.filter==='done')===(FB.status[n.id]==='done')).filter(n=>!FB.tag||n.tag===FB.tag);
+  const live=(N||[]).filter(n=>fbStat(n)!=='del');const open=live.filter(n=>fbStat(n)!=='done');
+  const list=live.filter(n=>FB.filter==='all'||(FB.filter==='done')===(fbStat(n)==='done')).filter(n=>!FB.tag||n.tag===FB.tag);
   const testers=new Set(live.map(n=>n.uid)).size;
-  el.innerHTML=`<div class="ahd"><div class="arow"><div><h2>Feedback</h2><div class="asub">Only you see this · ${N?`${open.length} open · ${live.length} total · ${testers} tester${testers===1?'':'s'}`:'loading…'}</div></div>
-      <div style="display:flex;gap:6px"><button class="abtn" id="faCopy">Copy</button><button class="abtn" id="faRe">↻</button><button class="abtn" id="faX">✕</button></div></div>
-    <div class="afl">${[['open','Open'],['done','Done'],['all','All']].map(([k,l])=>`<button data-f="${k}" class="${FB.filter===k?'on':''}">${l}</button>`).join('')}
+  el.innerHTML=`<div class="ahd"><div class="arow"><div><h2>Feedback</h2><div class="asub">${FB.owner?'Only you see everyone\'s notes':'Notes saved on this device'} · ${N?`${open.length} open · ${live.length-open.length} adjusted${FB.owner?` · ${testers} tester${testers===1?'':'s'}`:''}`:'loading…'}</div></div>
+      <div style="display:flex;gap:6px"><button class="abtn" id="faNew">+ Note</button><button class="abtn" id="faCopy">Copy</button><button class="abtn" id="faRe">↻</button><button class="abtn" id="faX">✕</button></div></div>
+    <div class="afl">${[['open','Open'],['done','Adjusted'],['all','All']].map(([k,l])=>`<button data-f="${k}" class="${FB.filter===k?'on':''}">${l}</button>`).join('')}
       <span style="width:8px"></span>${['',...FB_TAGS].map(t=>`<button data-tg="${t}" class="${FB.tag===t?'on':''}">${t||'Any tag'}</button>`).join('')}</div></div>
-    <div class="awrap">${!N?'<div class="aempty">Loading notes…</div>':FB.err?`<div class="aempty">Couldn't load notes: ${esc(FB.err)}</div>`:!list.length?'<div class="aempty">Nothing here yet. Notes from testers show up as soon as they save them.</div>':
-      list.map(n=>{const c=n.ctx||{},d=new Date(n.ts);return`<div class="anote ${FB.status[n.id]==='done'?'done':''}"><div class="ameta"><span>${n.tag?`<span class="atag">${esc(n.tag)}</span>`:''}${esc(n.team||'Tester')} · ${esc(String(n.uid).slice(0,6))}</span><span>${d.toLocaleDateString()} ${d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</span></div>
-        <div class="atxt">${esc(n.t)}</div><div class="actx">📍 ${esc(fbCtxTxt(c))}${c.dev?` · ${esc(c.dev)} ${c.w|0}×${c.h|0}`:''}</div>
-        <div class="aact"><button data-done="${esc(n.id)}">${FB.status[n.id]==='done'?'Reopen':'Mark done'}</button><button class="del" data-del="${esc(n.id)}">Delete</button></div></div>`}).join('')}</div>`;
+    <div class="awrap">${!N?'<div class="aempty">Loading notes…</div>':!list.length?`<div class="aempty">${FB.err?`Couldn't load tester notes: ${esc(FB.err)}<br>`:''}Nothing here yet. Tap + Note, or use the feedback bubble while you play.</div>`:
+      list.map(n=>{const c=n.ctx||{},d=new Date(n.ts),dn=fbStat(n)==='done',ed=fbEditId===n.id,can=n.local||n.uid==='me'||(NET&&n.uid===NET.me);
+        return`<div class="anote ${dn?'done':''}"><div class="ameta"><span>${n.tag?`<span class="atag">${esc(n.tag)}</span>`:''}${dn?'<span class="atag" style="background:#ffe02e">ADJUSTED</span>':''}${esc(n.team||'Tester')}${FB.owner&&n.uid!=='me'?' · '+esc(String(n.uid).slice(0,6)):''}</span><span>${d.toLocaleDateString()} ${d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}${n.ed?' · edited':''}</span></div>
+        ${ed?`<textarea id="faTx" maxlength="2000" style="width:100%;min-height:90px;margin:6px 0;background:#0b1214;color:#fff;border:1px solid rgba(32,227,200,.5);border-radius:10px;padding:8px;font:15px 'Chakra Petch',system-ui,sans-serif">${esc(n.t)}</textarea>`:`<div class="atxt">${esc(n.t)}</div>`}
+        <div class="actx">📍 ${esc(fbCtxTxt(c))}${c.dev?` · ${esc(c.dev)} ${c.w|0}×${c.h|0}`:''}</div>
+        <div class="aact">${ed?`<button data-esave="${esc(n.id)}">Save</button><button data-ecancel="1">Cancel</button>`:`<button data-done="${esc(n.id)}">${dn?'Reopen':'Mark adjusted'}</button>${can?`<button data-edit="${esc(n.id)}">Edit</button>`:''}<button class="del" data-del="${esc(n.id)}">Delete</button>`}</div></div>`}).join('')}</div>`;
   $('faX').onclick=fbAdminClose;$('faRe').onclick=fbAdminLoad;
-  $('faCopy').onclick=()=>{const txt=list.map(n=>`[${new Date(n.ts).toLocaleString()}] ${n.tag?'['+n.tag+'] ':''}${n.t}\n   ${fbCtxTxt(n.ctx||{})}`).join('\n\n');try{navigator.clipboard.writeText(txt).then(()=>toast(`Copied ${list.length} notes`,'g'),()=>toast('Copy failed','r'))}catch(e){toast('Copy failed','r')}};
+  $('faNew').onclick=()=>{$('fbAdmin').hidden=true;fbPlace();fbOpen()};
+  $('faCopy').onclick=()=>{const txt=list.map(n=>`[${new Date(n.ts).toLocaleString()}] ${n.tag?'['+n.tag+'] ':''}${fbStat(n)==='done'?'(adjusted) ':''}${n.t}\n   ${fbCtxTxt(n.ctx||{})}`).join('\n\n');try{navigator.clipboard.writeText(txt).then(()=>toast(`Copied ${list.length} notes`,'g'),()=>toast('Copy failed','r'))}catch(e){toast('Copy failed','r')}};
   el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{FB.filter=b.dataset.f;fbAdminRender()});
   el.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>{FB.tag=b.dataset.tg;fbAdminRender()});
-  el.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>fbSetStatus(b.dataset.done,FB.status[b.dataset.done]==='done'?null:'done'));
+  el.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{const id=b.dataset.done;fbSetStatus(id,fbStat({id})==='done'?null:'done')});
+  el.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{fbEditId=b.dataset.edit;fbAdminRender();const t=$('faTx');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}});
+  el.querySelectorAll('[data-esave]').forEach(b=>b.onclick=()=>fbSaveEdit(b.dataset.esave,$('faTx').value));
+  el.querySelectorAll('[data-ecancel]').forEach(b=>b.onclick=()=>{fbEditId=null;fbAdminRender()});
   el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.arm){fbSetStatus(b.dataset.del,'del');return}b.dataset.arm=1;b.textContent='Tap again to delete'})}
 
-// admin card on the PLAY tab, owner only
-(function(){const _play=hqPlay;hqPlay=function(B){_play(B);if(!FB.owner)return;try{const n=(FB.notes||[]).length;
-  const card=h(`<div class="card mode fbadmc"><div><span class="pill y">ADMIN · ONLY YOU</span><h3>Beta feedback</h3><p>Every note your testers save, with the screen they were on.</p><div class="rowx" style="margin-top:10px"><button class="btn" id="fbAdmOpen">OPEN FEEDBACK</button></div></div></div>`).firstChild;
+// feedback card on the home screen (PLAY tab): everyone, not just the owner
+(function(){const _play=hqPlay;hqPlay=function(B){_play(B);try{const L=fbLocal(),open=L.filter(n=>!n.adj).length;
+  const card=h(`<div class="card mode fbadmc"><div><span class="pill y">${FB.owner?'ADMIN · ONLY YOU':'BETA'}</span><h3>Beta feedback</h3><p>${FB.owner?'Every note your testers save, with the screen they were on.':'Your saved notes. Edit them or mark them adjusted once they\'re handled.'}${L.length?` <b>${open} open · ${L.length-open} adjusted</b> on this device.`:''}</p><div class="rowx" style="margin-top:10px"><button class="btn" id="fbAdmOpen">OPEN FEEDBACK</button></div></div></div>`).firstChild;
   B.insertBefore(card,B.firstChild);card.querySelector('#fbAdmOpen').onclick=fbAdminOpen}catch(e){}}})();
+
 </script>
 <script>
 'use strict';
