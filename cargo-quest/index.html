@@ -208,7 +208,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .lvlb{font:800 12px Nunito,sans-serif;background:var(--ink);color:#fff;border-radius:7px;padding:1px 7px;margin-left:6px;vertical-align:2px}
 </style>
 <div class="col">
-<div id="adminCard"></div>
+<div id="fbHome"></div><div id="adminCard"></div>
 <div class="duo trio quad qact"><button class="card tile empT" id="bEmpire"></button><button class="card tile" id="bMarket"></button><button class="card tile" id="bLog"></button><button class="card tile shopT" id="bShop"></button></div>
 <div id="evCard"></div><div id="storyCard"></div><div id="deckCard"></div><div id="xcCard"></div>
 <div class="card streak" id="streakCard"></div>
@@ -702,7 +702,7 @@ i.fly{position:fixed;z-index:80;pointer-events:none;width:22px;height:22px}i.fly
 
 
 /* tape deck */
-#deckCard:empty,#adminCard:empty{display:none}
+#deckCard:empty,#adminCard:empty,#fbHome:empty{display:none}.fbvl{background:none;border:0;color:#3ff2c8;font:800 12.5px Nunito,sans-serif;letter-spacing:.06em;text-decoration:underline;padding:4px 0}.fbh{display:grid;gap:8px}.fbh h3{margin:0;font-size:17px}.fbh .fbnl{max-height:46vh}.fbh textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:10px;padding:8px;font:600 14px Nunito,sans-serif;box-sizing:border-box}
 .deck{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;background:linear-gradient(120deg,#1b1340,#2a1250);color:#fff}
 .dkx{display:grid;gap:2px;min-width:0}.dkx b{font:800 17px/1.1 "Baloo 2",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dkx small{opacity:.8;font-size:12.5px}
 .dkb{display:flex;gap:6px;margin-top:6px;align-items:center}.dkb button{min-width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font-size:15px;display:grid;place-items:center;padding:0 8px}.dkb .pp{background:#ffc23d;color:#3a2600}.dkb .on{background:#19c3c3;color:#0b1218}.dkb .ls{margin-left:auto;font:800 13px Nunito,sans-serif}
@@ -4195,12 +4195,12 @@ async function fbFlush(){if(!FBK.ready||fbBusy)return;const q=fbLocal().filter(n
   await ref.set({notes:cur.slice(-150),lvl:S.lvl||0,updated:Date.now()});const all=fbLocal();all.forEach(x=>{if(q.some(y=>y.id===x.id))x.synced=1});fbSaveLocal(all)}catch(e){}finally{fbBusy=false}}
 let fbPaused=false;
 function fbOpen(){const c=fbCtx();if(MG&&!MG.over&&!$('#play').hidden&&!MG.paused){MG.paused=true;fbPaused=true}
- const p=$('#fbPanel');p.hidden=false;p.innerHTML=`<div class="fbbox"><div class="row" style="justify-content:space-between;align-items:center"><b>Prototype note</b><span class="row" style="gap:6px;align-items:center">${fbLocal().length?`<button class="fbmy" id="fbMy">My notes (${fbLocal().length})</button>`:''}<button class="fbx" id="fbX" aria-label="Close">✕</button></span></div>
+ const p=$('#fbPanel');p.hidden=false;p.innerHTML=`<div class="fbbox"><div class="row" style="justify-content:space-between;align-items:center"><b>Prototype note</b><span class="row" style="gap:6px;align-items:center"><button class="fbx" id="fbX" aria-label="Close">✕</button></span></div>
  <span class="fbctx">📍 ${hx(ctxTxt(c))}</span><div class="fbtags">${['Bug','Idea','Balance','Art','Sound'].map(t=>`<button data-fbt="${t}">${t}</button>`).join('')}</div>
- <textarea id="fbIn" maxlength="2000" placeholder="What did you notice?"></textarea><div class="row" style="justify-content:space-between;align-items:center"><small class="mut">${FBK.ready?'Goes straight to the dev team':'Saved on this device, sent when you\'re online'}</small><button class="btn sm" id="fbGo">Save note</button></div></div>`;
+ <textarea id="fbIn" maxlength="2000" placeholder="What did you notice?"></textarea><div class="row" style="justify-content:space-between;align-items:center"><small class="mut">${FBK.ready?'Goes straight to the dev team':'Saved on this device, sent when you\'re online'}</small><button class="btn sm" id="fbGo">Save note</button></div><div style="text-align:right;margin-top:8px"><button class="fbvl" id="fbMy">VIEW FEEDBACK${fbLocal().length?' ('+fbLocal().length+')':''}</button></div></div>`;
  const i=$('#fbIn');setTimeout(()=>i.focus(),50);let tag='';
  p.querySelectorAll('[data-fbt]').forEach(b=>b.onclick=()=>{tag=tag===b.dataset.fbt?'':b.dataset.fbt;p.querySelectorAll('[data-fbt]').forEach(x=>x.classList.toggle('on',x.dataset.fbt===tag))});
- $('#fbX').onclick=fbClose;if($('#fbMy'))$('#fbMy').onclick=()=>{SFX.tap();fbNotes()};$('#fbGo').onclick=async()=>{const t=i.value.trim();if(!t){i.focus();return}const n={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:t.slice(0,2000),ts:Date.now(),ctx:c,tag};const all=fbLocal();all.push(n);fbSaveLocal(all);fbClose();toast('Note saved');await fbFlush();adminCard()}}
+ $('#fbX').onclick=fbClose;if($('#fbMy'))$('#fbMy').onclick=()=>{SFX.tap();fbNotes()};$('#fbGo').onclick=async()=>{const t=i.value.trim();if(!t){i.focus();return}const n={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:t.slice(0,2000),ts:Date.now(),ctx:c,tag};const all=fbLocal();all.push(n);fbSaveLocal(all);fbClose();toast('Note saved');adminCard();await fbFlush();adminCard()}}
 /* My notes: every note saved on this device, readable anywhere (nbgames.co, Netlify, Claude), with share and copy */
 const fbNotesTxt=a=>a.map(n=>`${new Date(n.ts).toLocaleString()}${n.tag?' · '+n.tag:''}\n${ctxTxt(n.ctx||{})}\n${n.t}`).join('\n\n');
 let fbNF='open',fbEd=null;
@@ -4209,7 +4209,7 @@ function fbNotes(){const all=fbLocal(),a=all.slice().sort((x,y)=>y.ts-x.ts),p=$(
  p.innerHTML=`<div class="fbbox"><div class="row" style="justify-content:space-between;align-items:center"><b>My notes (${a.length})</b><button class="fbx" id="fbX" aria-label="Close">✕</button></div>
  <small class="mut">Saved on this device${FBK.ready?' and synced to your admin panel':'. Share or copy them to send them anywhere'}. Edit a note, or mark it solved when it's fixed.</small>
  <div class="fcats adf">${[['open','Open ('+nOpen+')'],['done','Solved ('+nDone+')'],['all','All']].map(([k,n])=>`<button class="${fbNF===k?'on':''}" data-nf="${k}">${n}</button>`).join('')}</div>
- <div class="fbnl">${show.length?show.map(n=>fbEd===n.id?`<div class="fbn"><span>Editing note</span><textarea id="fbEdT" maxlength="2000"></textarea><div class="row" style="gap:6px;justify-content:flex-end"><button class="btn sm alt" id="fbEdNo">Cancel</button><button class="btn sm" id="fbEdOk">Save</button></div></div>`:`<div class="fbn${n.done?' fbdone':''}"><span>${new Date(n.ts).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}${n.tag?` · <b>${hx(n.tag)}</b>`:''}${n.edited?' · edited':''}${n.done?' · <b class="fbok">✓ Solved</b>':''}</span><small>${hx(ctxTxt(n.ctx||{}))}</small><p>${hx(n.t)}</p><div class="row" style="gap:6px;justify-content:flex-end"><button class="btn sm alt" data-fbed="${hx(n.id)}">Edit</button><button class="btn sm${n.done?' alt':''}" data-fbsv="${hx(n.id)}">${n.done?'Reopen':'Solved ✓'}</button></div></div>`).join(''):`<p class="mut" style="margin:0">${a.length?(fbNF==='done'?'Nothing marked solved yet.':'No open notes. Nice work.'):'No notes on this device yet.'}</p>`}</div>
+ <div class="fbnl">${show.length?show.map(n=>fbEd===n.id?`<div class="fbn"><span>Editing note</span><textarea id="fbEdT" maxlength="2000"></textarea><div class="row" style="gap:6px;justify-content:flex-end"><button class="btn sm alt" id="fbEdNo">Don't save</button><button class="btn sm" id="fbEdOk">Save</button></div></div>`:`<div class="fbn${n.done?' fbdone':''}"><span>${new Date(n.ts).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}${n.tag?` · <b>${hx(n.tag)}</b>`:''}${n.edited?' · edited':''}${n.done?' · <b class="fbok">✓ Solved</b>':''}</span><small>${hx(ctxTxt(n.ctx||{}))}</small><p>${hx(n.t)}</p><div class="row" style="gap:6px;justify-content:flex-end"><button class="btn sm alt" data-fbdl="${hx(n.id)}">Delete</button><button class="btn sm alt" data-fbed="${hx(n.id)}">Edit</button><button class="btn sm${n.done?' alt':''}" data-fbsv="${hx(n.id)}">${n.done?'Reopen':'Solved ✓'}</button></div></div>`).join(''):`<p class="mut" style="margin:0">${a.length?(fbNF==='done'?'Nothing marked solved yet.':'No open notes. Nice work.'):'No notes on this device yet.'}</p>`}</div>
  <div class="row" style="gap:8px;justify-content:flex-end;flex-wrap:wrap">${a.length&&navigator.share?'<button class="btn sm" id="fbShare">Share all</button>':''}${a.length?'<button class="btn sm alt" id="fbCopy">Copy all</button>':''}<button class="btn sm alt" id="fbNew">New note</button></div></div>`;
  const txt=`Cargo Quest notes (${a.length})\n\n`+a.map(n=>`${new Date(n.ts).toLocaleString()}${n.tag?' · '+n.tag:''}${n.done?' · SOLVED':''}\n${ctxTxt(n.ctx||{})}\n${n.t}`).join('\n\n');
  $('#fbX').onclick=()=>{fbEd=null;fbClose()};$('#fbNew').onclick=()=>{SFX.tap();fbEd=null;fbOpen()};
@@ -4217,6 +4217,7 @@ function fbNotes(){const all=fbLocal(),a=all.slice().sort((x,y)=>y.ts-x.ts),p=$(
  const upd=(id,f)=>{const l=fbLocal();const n=l.find(x=>x.id===id);if(n){f(n);n.synced=0;fbSaveLocal(l)}fbFlush();adminCard()};
  p.querySelectorAll('[data-fbsv]').forEach(b=>b.onclick=()=>{SFX.tap();upd(b.dataset.fbsv,n=>{n.done=!n.done});toast('Updated');fbNotes()});
  p.querySelectorAll('[data-fbed]').forEach(b=>b.onclick=()=>{SFX.tap();fbEd=b.dataset.fbed;fbNotes()});
+ p.querySelectorAll('[data-fbdl]').forEach(b=>b.onclick=()=>{SFX.tap();if(b.dataset.arm){fbSaveLocal(fbLocal().filter(n=>n.id!==b.dataset.fbdl));fbEd=null;toast('Note deleted');fbNotes();adminCard();return}b.dataset.arm=1;b.textContent='Tap again'});
  if(fbEd){const n=all.find(x=>x.id===fbEd),t=$('#fbEdT');if(t&&n){t.value=n.t;setTimeout(()=>t.focus(),50)}
   if($('#fbEdNo'))$('#fbEdNo').onclick=()=>{fbEd=null;fbNotes()};
   if($('#fbEdOk'))$('#fbEdOk').onclick=()=>{const v=t.value.trim();if(!v){t.focus();return}upd(fbEd,m=>{m.t=v.slice(0,2000);m.edited=1});fbEd=null;toast('Note updated');fbNotes()}}
@@ -4226,7 +4227,24 @@ if(/[?&]admin=1\b/.test(location.search))window.__cqAdmin=true;
 setTimeout(()=>{try{adminCard()}catch(e){}},600);
 function fbClose(){$('#fbPanel').hidden=true;if(fbPaused&&MG){MG.paused=false;fbPaused=false;if(typeof last!=='undefined')last=0}}
 /* ── Admin (owner only) ── */
-function adminCard(){const el=$('#adminCard');if(!el)return;if(!FBK.owner&&!window.__cqAdmin){el.innerHTML='';return}const pend=fbLocal().filter(n=>!n.synced).length;
+/* Home-screen feedback card: shows the feedback cards (edit + save / don't save / delete / solved) */
+let fbHF='open',fbHEd=null;
+function fbHome(){const el=$('#fbHome');if(!el)return;const all=fbLocal().slice().sort((x,y)=>y.ts-x.ts),nO=all.filter(n=>!n.done).length;
+ const show=all.filter(n=>fbHF==='all'||(fbHF==='done'?n.done:!n.done));
+ el.innerHTML=`<div class="card fbh"><div class="row" style="justify-content:space-between;align-items:center"><h3>Feedback</h3><button class="btn sm alt" id="fhNew">+ New note</button></div>
+ <small class="mut">${all.length?`${nO} open · ${all.length-nO} solved · saved on this device`:'No notes yet. Tap the feedback bubble while you play, or add one here.'}</small>
+ ${all.length?`<div class="fcats adf">${[['open','Open'],['done','Solved'],['all','All']].map(([k,l])=>`<button class="${fbHF===k?'on':''}" data-fh="${k}">${l}</button>`).join('')}</div>`:''}
+ <div class="fbnl">${show.map(n=>fbHEd===n.id?`<div class="fbn"><span>Editing note</span><textarea id="fhTx" maxlength="2000"></textarea><div class="row" style="gap:6px;justify-content:flex-end"><button class="btn sm alt" id="fhNo">Don't save</button><button class="btn sm" id="fhOk">Save</button></div></div>`:`<div class="fbn${n.done?' fbdone':''}"><span>${new Date(n.ts).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}${n.tag?` · <b>${hx(n.tag)}</b>`:''}${n.edited?' · edited':''}${n.done?' · <b class="fbok">✓ Solved</b>':''}</span><small>${hx(ctxTxt(n.ctx||{}))}</small><p>${hx(n.t)}</p><div class="row" style="gap:6px;justify-content:flex-end"><button class="btn sm alt" data-fhd="${hx(n.id)}">Delete</button><button class="btn sm alt" data-fhe="${hx(n.id)}">Edit</button><button class="btn sm${n.done?' alt':''}" data-fhs="${hx(n.id)}">${n.done?'Reopen':'Solved ✓'}</button></div></div>`).join('')||(all.length?'<p class="mut" style="margin:0">Nothing in this view.</p>':'')}</div></div>`;
+ const upd=(id,f)=>{const l=fbLocal(),n=l.find(x=>x.id===id);if(n){f(n);n.synced=0;fbSaveLocal(l)}fbFlush()};
+ $('#fhNew').onclick=()=>{SFX.tap();fbOpen()};
+ el.querySelectorAll('[data-fh]').forEach(b=>b.onclick=()=>{SFX.tap();fbHF=b.dataset.fh;fbHEd=null;fbHome()});
+ el.querySelectorAll('[data-fhs]').forEach(b=>b.onclick=()=>{SFX.tap();upd(b.dataset.fhs,n=>{n.done=!n.done});fbHome()});
+ el.querySelectorAll('[data-fhe]').forEach(b=>b.onclick=()=>{SFX.tap();fbHEd=b.dataset.fhe;fbHome()});
+ el.querySelectorAll('[data-fhd]').forEach(b=>b.onclick=()=>{SFX.tap();if(b.dataset.arm){fbSaveLocal(fbLocal().filter(n=>n.id!==b.dataset.fhd));toast('Note deleted');fbHome();return}b.dataset.arm=1;b.textContent='Tap again'});
+ if(fbHEd){const n=all.find(x=>x.id===fbHEd),t=$('#fhTx');if(t&&n){t.value=n.t}
+  if($('#fhNo'))$('#fhNo').onclick=()=>{fbHEd=null;fbHome()};
+  if($('#fhOk'))$('#fhOk').onclick=()=>{const v=t.value.trim();if(!v){t.focus();return}upd(fbHEd,m=>{m.t=v.slice(0,2000);m.edited=1});fbHEd=null;toast('Note updated');fbHome()}}}
+function adminCard(){try{fbHome()}catch(e){}const el=$('#adminCard');if(!el)return;if(!FBK.owner&&!window.__cqAdmin){el.innerHTML='';return}const pend=fbLocal().filter(n=>!n.synced).length;
  el.innerHTML=`<button class="card admin" id="bAdmin"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="#3ff2c8"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#0b1218" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><div><b>Admin</b><small>Only you see this · feedback notes, LiveOps${pend?` · ${pend} waiting to sync`:''}</small></div><span class="chip">Open</span></button>`;$('#bAdmin').onclick=()=>{SFX.tap();adminSheet()}}
 function adminStory(n){const T=S.story;CHAPS.slice(0,n-1).forEach(c=>{c.M.forEach(m=>{T.done[m.id]=1;T.seen[m.id]=1;T.stars[m.id]=T.stars[m.id]||3});T[c.flag]=1});
  if(n>1){if(!T.choice){T.choice='rival'}T.crew.wrench=1;S.skins.owned[T.choice==='ally'?'dulce':'river']=1}if(n>2){if(!T.choice2)T.choice2='loyal';T.crew.mari=1;S.skins.owned[T.choice2==='partner'?'velvet':'nickyneon']=1}if(n>3){if(!T.choice3)T.choice3='burn';T.crew.rudy=1;S.skins.owned[T.choice3==='keep'?'ledger':'phantom']=1}if(n>4){if(!T.choice4)T.choice4='truce';T.crew.dot=1;S.skins.owned[T.choice4==='truce'?'conch':'reefraider']=1}if(n>5){if(!T.choice5)T.choice5='warn';T.crew.nicky=1;S.skins.owned[T.choice5==='tip'?'doubleagent':'summitcrown']=1}if(n>6){if(!T.choice6)T.choice6='pay';T.crew.lou=1;S.skins.owned[T.choice6==='pay'?'junkanoo':'royalflush']=1}if(n>7){if(!T.choice7)T.choice7='expose';if(T.choice7==='expose')T.crew.kessler=1;S.skins.owned[T.choice7==='expose'?'headline':'sterlingsilver']=1}if(n>8){if(!T.choice8)T.choice8='clean';if(T.choice8==='clean')T.crew.sonny=1;S.skins.owned[T.choice8==='fix'?'longshot':'offshore']=1}if(n>9){if(!T.choice9)T.choice9='give';T.crew.rosa=1;S.skins.owned[T.choice9==='give'?'robinhood':'stormchaser']=1}if(n>10){if(!T.choice10)T.choice10='repeal';S.skins.owned[T.choice10==='repeal'?'grandopening':'crownjewel']=1}
@@ -4246,7 +4264,7 @@ async function adminSheet(){sheet(`<h2>Admin</h2><p class="mut" style="margin:0;
  const putSt=async()=>FBK.db.collection('feedbackAdmin').doc('status').set({s:FBK.st,updated:Date.now()});
  el.querySelectorAll('[data-adone]').forEach(b=>b.onclick=async()=>{const n=notes.find(x=>x.id===b.dataset.adone);FBK.st[n.id]=n.done?'open':'done';try{await putSt();adminSheet()}catch(e){toast('Could not update that note')}});
  el.querySelectorAll('[data-adel]').forEach(b=>b.onclick=async()=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to delete';return}FBK.st[b.dataset.adel]='del';try{await putSt();fbSaveLocal(fbLocal().filter(x=>x.id!==b.dataset.adel));adminSheet()}catch(e){toast('Could not delete that note')}})}
-$('#fbBtn').onclick=e=>{e.stopPropagation();au();if(!$('#fbPanel').hidden)fbClose();else if(fbLocal().length){fbNF='open';fbEd=null;fbNotes()}else fbOpen()};
+$('#fbBtn').onclick=e=>{e.stopPropagation();au();if(!$('#fbPanel').hidden)fbClose();else fbOpen()};
 setTimeout(fbInit,0);setInterval(()=>{if(FBK.ready&&fbLocal().some(n=>!n.synced))fbFlush()},60000);
 
 /* ═════════ HARBOR EXCHANGE (prototype): the Black Market as a shared market. Every other trader here is simulated ═════════
