@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#140a2e">
+<title>Cargo Quest Duels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&family=Russo+One&family=Monoton&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff4fa3;--hot:#ff2e88;--teal:#19e3e3;--gold:#ffc23d;--navy:#11324a;--violet:#7b2fd6;--ink:#140a2e;--card:rgba(255,255,255,.09);--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#140a2e;color:#fff;font-family:Nunito,system-ui,sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;background:linear-gradient(180deg,#140a2e 0%,#2a1450 55%,#4a1a62 100%);max-width:560px;margin:0 auto}
+#hd{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 14px 8px}
+#back{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:#fff;font:800 20px 'Baloo 2';cursor:pointer}
+#hTitle{flex:1;font:400 13px 'Russo One',sans-serif;letter-spacing:.28em;color:#9ff5f5;text-align:center;margin-right:40px}
+#stage{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:4px 14px calc(env(safe-area-inset-bottom) + 14px);display:flex;flex-direction:column;gap:10px}
+h1,h2,h3,p{margin:0}
+.neon{font-family:Monoton,'Baloo 2',sans-serif;font-weight:400;color:#ffd1e6;text-shadow:0 0 6px #ff2e88,0 0 18px #ff2e88,0 0 36px rgba(255,46,136,.6);line-height:1.05;text-align:center}
+.btn{font:800 18px 'Baloo 2',sans-serif;border:0;border-radius:16px;padding:13px 20px;color:#3b0a26;background:linear-gradient(180deg,#ff8cc3,#ff4fa3);box-shadow:0 5px 0 #b02a6f,0 8px 18px rgba(0,0,0,.35);cursor:pointer;min-height:48px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b02a6f}
+.btn.alt{background:linear-gradient(180deg,#9ff5f5,#19e3e3);color:#06384a;box-shadow:0 5px 0 #0d8f94,0 8px 18px rgba(0,0,0,.35)}
+.btn.ghost{background:var(--card);color:#fff;box-shadow:none;border:1px solid var(--line)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.row{display:flex;gap:10px;align-items:center}.sp{flex:1}
+.kick{font:400 11px 'Russo One',sans-serif;letter-spacing:.3em;color:#9ff5f5;text-align:center}
+.tag{font:700 15px/1.35 Nunito;color:#e9d9ff;text-align:center}
+.vs{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pl{flex:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.av{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font:800 26px 'Baloo 2';border:3px solid var(--teal);background:#1d2a5c;box-shadow:0 0 18px rgba(25,227,227,.4)}
+.av.o{border-color:var(--pink);background:#4a1a62;box-shadow:0 0 18px rgba(255,79,163,.4)}
+.av.q{border-style:dashed;color:#ffffff88}
+.nm{font:800 16px 'Baloo 2'}.rk{font:700 12px Nunito;color:#bfa8e8}
+.vsT{font:400 28px Monoton;color:var(--gold);text-shadow:0 0 12px #ff7a59}
+.radar{position:relative;width:150px;height:150px;margin:6px auto}
+.radar i{position:absolute;inset:0;border:2px solid var(--teal);border-radius:50%;opacity:0;animation:rad 2.4s ease-out infinite}
+.radar i:nth-child(2){animation-delay:.8s}.radar i:nth-child(3){animation-delay:1.6s}
+.radar b{position:absolute;inset:55px;border-radius:50%;background:var(--teal);box-shadow:0 0 20px var(--teal)}
+@keyframes rad{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1);opacity:0}}
+.clock{font:400 38px Monoton;color:#fff;text-align:center;text-shadow:0 0 12px var(--teal)}
+.how{margin:0;padding-left:18px;font:700 13px/1.5 Nunito;color:#d9c9f5}
+.bar{height:10px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#19e3e3,#ff4fa3);transition:width .2s linear}
+.score{display:flex;gap:8px}.score>div{flex:1;border-radius:14px;padding:6px 10px;text-align:center;border:1px solid var(--line);background:var(--card)}
+.score small{display:block;font:800 11px Nunito;letter-spacing:.1em;color:#bfa8e8;text-transform:uppercase}.score b{font:800 22px 'Baloo 2'}
+.score .me b{color:#9ff5f5}.score .op b{color:#ffb0d6}
+.cd{font:400 120px Monoton;text-align:center;color:#ffd1e6;text-shadow:0 0 20px #ff2e88;margin:auto;animation:pop .9s ease-out}
+@keyframes pop{0%{transform:scale(2);opacity:0}30%{opacity:1}100%{transform:scale(.9)}}
+.res{text-align:center;display:flex;flex-direction:column;gap:12px;margin:auto 0}
+.res .big{font:400 64px Monoton}.res.win .big{color:#ffe28a;text-shadow:0 0 18px #ff9f1c}.res.lose .big{color:#b9a7e6;text-shadow:0 0 14px #7b2fd6}
+.lines{display:flex;flex-direction:column;gap:6px;text-align:left}.lines div{font:700 14px Nunito;color:#e9d9ff;padding:8px 12px;border-radius:12px;background:var(--card)}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#000c;border:1px solid var(--line);padding:8px 16px;border-radius:14px;font:800 14px 'Baloo 2';z-index:9;pointer-events:none}
+.modal{position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:20;padding:20px}.modal .panel{background:#24104a;max-width:340px;width:100%;display:flex;flex-direction:column;gap:12px;text-align:center}
+@media (prefers-reduced-motion:reduce){.radar i,.cd{animation:none}.radar i{opacity:.4}}
+/* ===== Dock Wars ===== */
+.docks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dk{border-radius:16px;border:1px solid var(--line);background:var(--card);padding:8px 6px;display:flex;flex-direction:column;gap:7px;align-items:center;position:relative;min-height:176px}
+.dk.win{border-color:var(--teal);box-shadow:0 0 16px rgba(25,227,227,.5)}.dk.lose{border-color:var(--pink);opacity:.8}
+.lot{width:100%;border-radius:12px;padding:6px 2px;text-align:center;background:#3a1d66;border:2px solid #7b2fd6}
+.lot b{display:block;font:800 19px 'Baloo 2'}.lot small{font:800 10px Nunito;letter-spacing:.12em;text-transform:uppercase}
+.lot.r1{border-color:#19c3c3;background:#14485a}.lot.r2{border-color:#ffc23d;background:#5a4311}.lot.r3{border-color:#ff4fa3;background:#5c1740}
+.crew{display:flex;align-items:center;gap:4px}.crew button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#ffffff1a;color:#fff;font:800 20px 'Baloo 2';cursor:pointer}
+.crew b{min-width:26px;text-align:center;font:800 22px 'Baloo 2'}
+.tg{width:100%;border-radius:10px;border:1px dashed var(--line);background:transparent;color:#d9c9f5;font:800 11px Nunito;padding:6px 2px;min-height:34px;cursor:pointer}
+.tg.hot{border-color:var(--gold);color:var(--gold);animation:pulse 1s infinite}.tg.set{border:1px solid var(--pink);color:#ffd1e6;background:#ff4fa322}
+@keyframes pulse{50%{background:#ffc23d22}}
+.rv{font:800 12px Nunito;text-align:center;min-height:32px;line-height:1.3}
+.hand{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.hc{border-radius:12px;border:1px solid var(--line);background:var(--card);padding:6px 3px;text-align:center;color:#fff;cursor:pointer;font:800 11px Nunito;min-height:62px}
+.hc b{display:block;font:800 13px 'Baloo 2';color:#ffd1e6}.hc.on{border-color:var(--gold);background:#ffc23d22}.hc.used{opacity:.3;pointer-events:none}
+/* ===== Contraband ===== */
+.crate{width:150px;height:110px;margin:4px auto;position:relative}
+.nerv{display:flex;gap:5px;justify-content:center;margin-top:6px}.nerv i{width:26px;height:12px;border-radius:4px;background:rgba(255,255,255,.15)}.nerv i.on{background:linear-gradient(90deg,#ffc23d,#ff2e88)}
+.opt{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:12px 8px}.opt small{font:700 12px Nunito;opacity:.85}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ledger{font:700 13px/1.4 Nunito;color:#e9d9ff;text-align:center;min-height:36px}
+/* ===== Night Market ===== */
+.mk{display:grid;grid-template-columns:78px 1fr auto;gap:8px;align-items:center;padding:8px 10px}
+.mk .pr{font:800 20px 'Baloo 2'}.mk .up{color:#6dffa8}.mk .dn{color:#ff7a8a}
+.mk .cn{font:800 12px Nunito;color:#bfa8e8}
+.mk .bt{display:flex;gap:6px}.mk .bt button{border:0;border-radius:10px;padding:0 12px;min-height:40px;font:800 14px 'Baloo 2';cursor:pointer}
+.mk .b{background:#19e3e3;color:#06384a}.mk .s{background:#ff4fa3;color:#3b0a26}
+.qty{display:flex;gap:6px;justify-content:center}.qty button{border-radius:10px;border:1px solid var(--line);background:var(--card);color:#fff;font:800 13px Nunito;padding:6px 14px;min-height:34px}.qty button.on{background:var(--gold);color:#3b2a00}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cd3{position:relative;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:6px;text-align:center;font:800 11px Nunito;color:#fff;min-height:58px;overflow:hidden;cursor:pointer}
+.cd3 b{display:block;font:800 13px 'Baloo 2';color:#ffd1e6}.cd3 .cool{position:absolute;left:0;bottom:0;height:4px;background:var(--gold);width:0}
+.cd3.wait{opacity:.5;pointer-events:none}
+.nw{position:relative;height:16px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}.nw>i{position:absolute;left:0;top:0;bottom:0;background:var(--teal)}.nw>i.o{background:var(--pink);opacity:.8;height:50%;top:50%}.nw>i.y{height:50%}
+.log{font:700 12px/1.35 Nunito;color:#d9c9f5;min-height:34px;text-align:center}
+/* ===== Crate Clash ===== */
+.bd{display:grid;gap:4px;padding:6px;border-radius:16px;background:#12082b;border:1px solid var(--line);touch-action:none}
+.cell{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;transition:transform .12s;position:relative}
+.cell.sel{outline:3px solid #fff;transform:scale(1.08);z-index:2}.cell.clr{animation:clr .25s forwards}
+@keyframes clr{to{transform:scale(0);opacity:0}}
+
+.cs0 i,.cs1 i,.cs2 i,.cs3 i,.cs4 i{display:block;width:72%;height:72%}
+.cs0 i{background:#ff4fa3;border-radius:50%;box-shadow:inset -4px -4px 0 #0003}
+.cs1 i{background:#ffc23d;border-radius:6px;box-shadow:inset -4px -4px 0 #0003}
+.cs2 i{background:#19e3e3;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.cs3 i{background:#a56bff;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)}
+.cs4 i{background:#ff8a3d;clip-path:polygon(50% 4%,98% 94%,2% 94%)}
+.cs5{background:#4b4f5c;border:2px solid #6c7285}.cs5:after{content:'';position:absolute;inset:25%;background:linear-gradient(45deg,transparent 42%,#9aa 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#9aa 42% 58%,transparent 58%)}
+.mini{display:grid;gap:1px;padding:3px;border-radius:8px;background:#12082b;width:84px}.mini i{aspect-ratio:1;border-radius:2px;display:block}
+</style>
+</head>
+<body>
+<div id="app">
+ <header id="hd"><button id="back" aria-label="Leave">&larr;</button><div id="hTitle">DUELS</div></header>
+ <main id="stage"></main>
+</div>
+<script>
+{
+const CFG=(()=>{try{const h=location.hash.slice(1);return h?JSON.parse(decodeURIComponent(h)):{}}catch(e){return {}}})();
+const $=s=>document.querySelector(s),stage=$('#stage');
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const R=(a,b)=>a+Math.random()*(b-a),RI=(a,b)=>Math.floor(R(a,b+1)),pick=a=>a[Math.floor(Math.random()*a.length)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const post=d=>{try{parent.postMessage(Object.assign({type:'cd-end'},d),'*')}catch(e){}};
+let timers=[];const T=(f,ms)=>{const id=setTimeout(f,ms);timers.push(id);return id},I=(f,ms)=>{const id=setInterval(f,ms);timers.push(id);return id},clearAll=()=>{timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[]};
+const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1600)};
+const AIS=[['Rita Rush','Gold II'],['Capt. Sprinkle','Silver I'],['Don Gumdrop','Gold I'],['Lola Licorice','Platinum III'],['The Toffee Kid','Silver III'],['Admiral Mint','Gold III']];
+const MODES={};let cur=null,opp=null,inGame=false;
+function setTitle(t){$('#hTitle').textContent=t}
+function showMatch(id){
+ clearAll();cur=id;inGame=false;const M=MODES[id];setTitle('DUEL');
+ stage.innerHTML=`<div class="kick">${CFG.story?'STORY FINALE':'RANKED DUEL · PROTOTYPE'}</div>
+ <h1 class="neon" style="font-size:44px">${M.n}</h1><p class="tag">${M.tag}</p>
+ <div class="panel vs"><div class="pl"><div class="av">YOU</div><div class="nm">Captain</div><div class="rk">Rank: Deckhand</div></div><div class="vsT">VS</div><div class="pl" id="oppBox"><div class="av o q">?</div><div class="nm">&nbsp;</div><div class="rk">&nbsp;</div></div></div>
+ <div class="panel" id="mmBody"><ul class="how">${M.how.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <button class="btn" id="bFind">Find match</button>
+ <p class="rk" style="text-align:center" id="mmNote">Live opponents are coming soon. For now you are matched with an AI captain.</p>`;
+ $('#bFind').onclick=search}
+function search(){
+ let t=0;const wait=RI(3,5);
+ $('#bFind').outerHTML='<button class="btn ghost" id="bCancel">Cancel</button>';
+ $('#mmBody').innerHTML='<div class="radar"><i></i><i></i><i></i><b></b></div><div class="clock" id="clk">0:00</div><p class="tag" id="mmTxt">Searching for a captain…</p>';
+ $('#bCancel').onclick=()=>showMatch(cur);
+ const iv=I(()=>{t++;const c=$('#clk');if(c)c.textContent='0:0'+t;if(t>=wait){clearInterval(iv);found()}},1000)}
+function found(){
+ const o=pick(AIS);opp={name:o[0],rank:o[1]};
+ $('#oppBox').innerHTML=`<div class="av o">${opp.name[0]}</div><div class="nm">${opp.name}</div><div class="rk">${opp.rank}</div>`;
+ const m=$('#mmTxt');if(m)m.textContent='Match found!';const c=$('#bCancel');if(c)c.remove();
+ T(countdown,1500)}
+function countdown(){
+ let n=3;setTitle(MODES[cur].n.toUpperCase());stage.innerHTML=`<div class="cd" id="cdn">3</div>`;
+ const iv=I(()=>{n--;if(n<=0){clearInterval(iv);startGame();return}stage.innerHTML=`<div class="cd">${n}</div>`},900)}
+function startGame(){inGame=true;stage.innerHTML="";stage.onclick=null;MODES[cur].run(stage,finish,opp)}
+function finish(r){
+ inGame=false;clearAll();const win=r.you>r.opp,f=r.f||fmt,margin=r.opp>0?(r.you-r.opp)/r.opp:1;
+ const stars=win?(margin>=.35?3:margin>=.12?2:1):0;
+ window.__last={win,you:r.you,opp:r.opp};
+ stage.innerHTML=`<div class="res ${win?'win':'lose'}"><div class="kick">${MODES[cur].n.toUpperCase()}</div><div class="big">${win?'You win':'You lose'}</div>
+ <div class="score"><div class="me"><small>You</small><b>${f(r.you)}</b></div><div class="op"><small>${opp.name}</small><b>${f(r.opp)}</b></div></div>
+ <div class="lines">${(r.lines||[]).map(l=>`<div>${l}</div>`).join('')}</div>
+ <button class="btn" id="bDone">${CFG.story?'Continue':'Collect and leave'}</button>
+ ${CFG.story?'':'<button class="btn alt" id="bAgain">Rematch</button>'}</div>`;
+ $('#bDone').onclick=()=>{post({kind:'duel',mode:cur,win,place:win?1:2,earned:Math.round(r.you),stars,score:r.you,oppScore:r.opp});if(!EMB)showMatch(cur)};
+ const a=$('#bAgain');if(a)a.onclick=countdown}
+function leave(){
+ if(!inGame){post({quit:true,kind:'duel'});if(!EMB)location.reload();return}
+ const m=document.createElement('div');m.className='modal';m.innerHTML='<div class="panel"><h3 class="neon" style="font-size:26px">Leave match?</h3><p class="tag">You forfeit this duel.</p><button class="btn" id="mY">Leave</button><button class="btn ghost" id="mN">Keep playing</button></div>';
+ document.body.appendChild(m);$('#mN').onclick=()=>m.remove();$('#mY').onclick=()=>{m.remove();clearAll();post({quit:true,kind:'duel'});if(!EMB)location.reload()}}
+const EMB=window.parent!==window;
+$('#back').onclick=leave;
+MODES.dock={n:'Dock Wars',tag:'Split your crew across three docks. The bigger crew takes the lot.',
+ how:['7 rounds. Each round you get 6 crew to place on 3 lots.','Play each card once: Napalm, Reinforce, Raid, Jackpot.','Both sides reveal together. Most sales wins.'],
+ run(root,end,opp){
+ const ROUNDS=7,CREW=6,AICREW=CFG.hard?7:6,RN=['Common','Uncommon','Rare','Epic'];
+ const CARDS=[{id:'nap',n:'Napalm',d:'Halves their crew at 1 dock'},{id:'boost',n:'Reinforce',d:'+3 crew at 1 dock'},{id:'raid',n:'Patrol Raid',d:'Halves BOTH crews at 1 dock'},{id:'jack',n:'Jackpot',d:'Your lot pays double if you win it'}];
+ let rd=0,sc=[0,0],used=[{},{}],lots,plan,tleft,sel,phase,sweeps=0,wonDocks=0,cardsPlayed=0,iv=null;
+ const rar=v=>v>=1000?3:v>=600?2:v>=350?1:0;
+ function newRound(){
+  rd++;phase='plan';sel=null;tleft=15;plan={crew:[0,0,0],card:null,target:null};
+  const pool=[150,200,250,300,400,500,650,800];lots=[pick(pool),pick(pool),pick(pool)];if(Math.random()<.2)lots[RI(0,2)]=1200;
+  render();clearInterval(iv);iv=I(()=>{if(phase!=='plan')return;tleft-=.1;const b=$('#tb');if(b)b.style.width=Math.max(0,tleft/15*100)+'%';if(tleft<=0){tleft=0;lock()}},100)}
+ const left=()=>CREW-plan.crew.reduce((a,b)=>a+b,0);
+ function render(rev){
+  root.innerHTML=`<div class="score"><div class="me"><small>You</small><b>${fmt(sc[0])}</b></div><div class="panel" style="flex:.7;text-align:center;padding:4px"><small style="font:800 11px Nunito;color:#bfa8e8">ROUND</small><b style="display:block;font:800 22px 'Baloo 2'">${rd}/${ROUNDS}</b></div><div class="op"><small>${opp.name.split(' ')[0]}</small><b>${fmt(sc[1])}</b></div></div>
+  <div class="bar"><i id="tb" style="width:${tleft/15*100}%"></i></div>
+  <div class="docks">${lots.map((v,i)=>`<div class="dk${rev&&rev[i]?(rev[i].w>0?' win':rev[i].w<0?' lose':''):''}" data-i="${i}">
+   <div class="lot r${rar(v)}"><b>${fmt(v)}</b><small>${rar(v)==3?'Golden':RN[rar(v)]}</small></div>
+   <div class="crew"><button data-a="m" aria-label="Fewer crew">−</button><b>${plan.crew[i]}</b><button data-a="p" aria-label="More crew">+</button></div>
+   <button class="tg${sel&&!plan.card?' hot':''}${plan.target===i?' set':''}" data-a="tg">${plan.target===i?CARDS.find(c=>c.id===plan.card).n+' ✕':sel?'Play here':'—'}</button>
+   <div class="rv">${rev&&rev[i]?rev[i].t:''}</div></div>`).join('')}</div>
+  <div class="row"><div class="tag" style="flex:1;text-align:left">Crew left: <b id="cl">${left()}</b></div><button class="btn" id="bLock" style="padding:8px 22px">Lock in</button></div>
+  <div class="hand">${CARDS.map(c=>`<button class="hc${sel===c.id?' on':''}${used[0][c.id]?' used':''}" data-c="${c.id}"><b>${c.n}</b>${c.d}</button>`).join('')}</div>`;
+  if(rev)root.querySelectorAll('button').forEach(b=>b.disabled=true);
+  $('#bLock').onclick=lock}
+ root.onclick=e=>{if(phase!=='plan')return;const dk=e.target.closest('.dk'),hc=e.target.closest('[data-c]'),a=e.target.dataset.a;
+  if(hc){const id=hc.dataset.c;if(used[0][id])return;if(plan.card===id){plan.card=plan.target=null;sel=null}else{sel=sel===id?null:id;if(plan.card&&sel)plan.card=plan.target=null}render();return}
+  if(!dk)return;const i=+dk.dataset.i;
+  if(a==='p'&&left()>0)plan.crew[i]++;else if(a==='m'&&plan.crew[i]>0)plan.crew[i]--;
+  else if(a==='tg'){if(plan.target===i){plan.card=plan.target=null;sel=null}else if(sel){plan.card=sel;plan.target=i;sel=null}}
+  render()};
+ function aiPlan(){
+  const w=lots.map(v=>Math.pow(v,1.4)*R(.6,1.4));if(Math.random()<.3){const lo=w.indexOf(Math.min(...w));w[lo]*=.15}
+  const sum=w.reduce((a,b)=>a+b,0),raw=w.map(x=>x/sum*AICREW),crew=raw.map(Math.floor);let rem=AICREW-crew.reduce((a,b)=>a+b,0);
+  raw.map((x,i)=>[x-Math.floor(x),i]).sort((a,b)=>b[0]-a[0]).slice(0,rem).forEach(x=>crew[x[1]]++);
+  const p={crew,card:null,target:null},avail=CARDS.filter(c=>!used[1][c.id]);
+  if(avail.length&&Math.random()<.55){const c=pick(avail),hi=lots.indexOf(Math.max(...lots)),mx=crew.indexOf(Math.max(...crew));p.card=c.id;p.target=c.id==='boost'||c.id==='jack'?mx:c.id==='raid'?hi:hi}
+  return p}
+ function lock(){
+  if(phase!=='plan')return;phase='rev';clearInterval(iv);
+  const ap=aiPlan(),pp=plan;if(pp.card){used[0][pp.card]=1;cardsPlayed++}if(ap.card)used[1][ap.card]=1;
+  const res=[0,1,2].map(i=>{let y=pp.crew[i],o=ap.crew[i],notes=[];
+   [[pp,0],[ap,1]].forEach(([p,side])=>{if(p.target!==i)return;
+    if(p.card==='raid'){y=Math.floor(y/2);o=Math.floor(o/2);notes.push('Raid!')}
+    if(p.card==='nap'){if(side===0)o=Math.floor(o/2);else y=Math.floor(y/2);notes.push('Napalm!')}
+    if(p.card==='boost'){if(side===0)y+=3;else o+=3;notes.push('Reinforced')}});
+   const jy=pp.card==='jack'&&pp.target===i,jo=ap.card==='jack'&&ap.target===i;
+   let w=y>o?1:y<o?-1:0,v=lots[i],gain=[0,0];
+   if(w>0)gain[0]=v*(jy?2:1);else if(w<0)gain[1]=v*(jo?2:1);else gain=[v/2,v/2];
+   return{y,o,w,gain,notes,t:`${y} vs ${o}<br>${w>0?'+'+fmt(gain[0]):w<0?'-'+fmt(gain[1]):'Split'}${notes.length?'<br>'+notes.join(' '):''}`}});
+  const shown=[];
+  res.forEach((r,i)=>T(()=>{shown[i]=r;render(shown)},700+i*1300));
+  T(()=>{let y=0,o=0,wins=0;res.forEach(r=>{y+=r.gain[0];o+=r.gain[1];if(r.w>0)wins++});wonDocks+=wins;let msg='';
+   if(wins===3){y+=300;sweeps++;msg='Sweep! +$300'}sc[0]+=y;sc[1]+=o;render(shown);if(msg)toast(msg)},700+3*1300);
+  T(()=>{if(rd>=ROUNDS)done();else newRound()},700+3*1300+1400)}
+ function done(){clearInterval(iv);end({you:sc[0],opp:sc[1],lines:[`Docks won: ${wonDocks} of ${ROUNDS*3}`,`Sweeps: ${sweeps}`,`Cards played: ${cardsPlayed}`]})}
+ window.__dock={get plan(){return plan},get lots(){return lots},get phase(){return phase},lock};
+ newRound()}};
+MODES.contra={n:'Contraband',tag:'A bluffing duel. Smuggle sugar past the inspector, or catch the smuggler.',
+ how:['10 rounds. You swap roles each round: Smuggler, then Inspector.','Smuggler: ship a clean candy crate ($200, safe) or a hot crate with banned sugar ($600, risky).','Inspector: check the crate for $100, or wave it through. Watch the nerves meter.','Most cash after 10 rounds wins.'],
+ run(root,end,opp){
+ const ROUNDS=10;let cr=null,rd=0,cash=[1000,1000],masks=3,phase,tleft,iv,smug,hist={hot:0,n:0,insp:0,insN:0},caught=0,slipped=0,foiled=0;
+ const nerve=(hot,masked)=>masked?.5:clamp((hot?.65:.35)+R(-.22,.22),0,1);
+ function newRound(){
+  rd++;smug=rd%2===1?0:1;phase='pick';tleft=12;cr=null;
+  if(smug===1){const insRate=hist.insN?hist.insp/hist.insN:.5,p=clamp(.65-.5*insRate+R(-.1,.1),.12,.7);cr={hot:Math.random()<p};cr.tell=nerve(cr.hot,false)}
+  render();clearInterval(iv);
+  iv=I(()=>{if(phase!=='pick')return;tleft-=.1;const b=$('#tb');if(b)b.style.width=Math.max(0,tleft/12*100)+'%';if(tleft<=0)(smug===0?()=>ship(Math.random()<.5,false):()=>inspect(Math.random()<.5))()},100);
+  }
+ const bars=v=>[0,1,2,3,4].map(i=>`<i class="${i<Math.round(v*5)?'on':''}"></i>`).join('');
+ const crateSvg=`<svg class="crate" viewBox="0 0 150 110" aria-hidden="true"><rect x="12" y="24" width="126" height="76" rx="8" fill="#8a5a2b" stroke="#3b230e" stroke-width="4"/><path d="M12 48h126M12 76h126" stroke="#3b230e" stroke-width="3"/><rect x="58" y="40" width="34" height="22" rx="4" fill="#ffd1e6"/><text x="75" y="56" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="14" fill="#7a1747">?</text></svg>`;
+ function head(){return `<div class="score"><div class="me"><small>You</small><b>${fmt(cash[0])}</b></div><div class="panel" style="flex:.7;text-align:center;padding:4px"><small style="font:800 11px Nunito;color:#bfa8e8">ROUND</small><b style="display:block;font:800 22px 'Baloo 2'">${rd}/${ROUNDS}</b></div><div class="op"><small>${opp.name.split(' ')[0]}</small><b>${fmt(cash[1])}</b></div></div><div class="bar"><i id="tb" style="width:${tleft/12*100}%"></i></div>`}
+ function render(msg){
+  if(smug===0){root.innerHTML=`${head()}<div class="panel" style="text-align:center"><div class="kick">YOU ARE THE SMUGGLER</div>${crateSvg}<p class="tag">${opp.name.split(' ')[0]} is the inspector. Choose what goes in the crate.</p></div>
+   ${msg?`<div class="ledger">${msg}</div>`:`<div class="two"><button class="btn alt opt" id="bClean">Clean crate<small>Candy. +$200 safe</small></button><button class="btn opt" id="bHot">Hot crate<small>Sugar. +$600 if missed, −$400 if caught</small></button></div>
+   <button class="btn ghost" id="bMask" ${masks?'':'disabled'}>Hide my nerves (${masks} left)</button>`}`;
+   if(!msg){let masked=false;const mk=$('#bMask');mk.onclick=()=>{masked=!masked;mk.textContent=masked?'Nerves hidden ✓':`Hide my nerves (${masks} left)`;mk.classList.toggle('alt',masked)};
+    $('#bClean').onclick=()=>ship(false,masked);$('#bHot').onclick=()=>ship(true,masked)}}
+  else{root.innerHTML=`${head()}<div class="panel" style="text-align:center"><div class="kick">YOU ARE THE INSPECTOR</div>${crateSvg}<div class="nerv" aria-label="Smuggler nerves">${bars(cr.tell)}</div><p class="tag">${cr.tell>.6?'They are sweating.':cr.tell<.4?'They look calm.':'Hard to read.'} Check costs $100.</p></div>
+   ${msg?`<div class="ledger">${msg}</div>`:`<div class="two"><button class="btn alt opt" id="bIns">Inspect<small>Pay $100 fee</small></button><button class="btn opt" id="bWave">Wave through<small>Trust them</small></button></div>`}
+   <div class="ledger">Hot crates caught so far: ${caught}</div>`;
+   if(!msg){$('#bIns').onclick=()=>inspect(true);$('#bWave').onclick=()=>inspect(false)}}}
+ function settle(hot,insp,youSmug){
+  let s=0,i=0,t;
+  if(hot&&!insp){s=600;t='Slipped through!'}else if(hot&&insp){s=-400;i=400;t='Busted! Sugar found.'}else if(!hot&&!insp){s=200;t='Clean delivery.'}else{s=350;i=-250;t='False alarm. Inspector pays up.'}
+  if(insp)i-=100;cash[youSmug?0:1]+=s;cash[youSmug?1:0]+=i;
+  return t}
+ function ship(hot,masked){
+  if(phase!=='pick'||smug!==0)return;phase='res';if(masked&&masks>0)masks--;
+  const tell=nerve(hot,masked),insRate=hist.n?hist.hot/hist.n:.4,p=clamp(.22+.55*(insRate-.4)+.9*(tell-.5),.08,.9),insp=Math.random()<p;
+  hist.n++;hist.hot+=hot?1:0;const t=settle(hot,insp,true);if(hot&&!insp)slipped++;if(hot&&insp)caught++;
+  render(`${hot?'You shipped sugar.':'You shipped candy.'} ${opp.name.split(' ')[0]} ${insp?'inspected':'waved it through'}. ${t}`);after()}
+ function inspect(doIt){
+  if(phase!=='pick'||smug!==1)return;phase='res';hist.insN++;hist.insp+=doIt?1:0;
+  const t=settle(cr.hot,doIt,false);if(cr.hot&&doIt)foiled++;
+  render(`The crate held ${cr.hot?'sugar':'candy'}. ${t}`);after()}
+ function after(){clearInterval(iv);T(()=>{if(rd>=ROUNDS)end({you:cash[0],opp:cash[1],lines:[`Smuggler runs that slipped by: ${slipped}`,`Smugglers you caught: ${foiled}`,`Your crates caught: ${caught}`]});else newRound()},2400)}
+ window.__contra={get phase(){return phase},get smug(){return smug},get cr(){return cr}};
+ newRound()}};
+MODES.market={n:'Night Market Duel',tag:'One shared price board. Buy low, sell high, and wreck your rival\'s plans.',
+ how:['3 minutes on a live price board. Start with $1,000.','Every trade moves the price for both of you.','Use Rumor, Flood and Raid cards on a candy (tap a card, then a candy).','First to $3,000 net worth wins. Otherwise the biggest net worth at the bell.'],
+ run(root,end,opp){
+ const DUR=180,GOAL=3000,CAP=40;
+ const C=[{id:'g',n:'Gummies',base:60},{id:'t',n:'Taffy',base:110},{id:'l',n:'Lollies',base:170},{id:'r',n:'Truffles',base:260}].map(c=>({...c,price:c.base,ema:c.base,mod:0,hist:Array(14).fill(c.base)}));
+ const cash=[1000,1000],stash=[[0,0,0,0],[0,0,0,0]];let t=0,qty=1,selCard=null,cdUntil=[0,0,0],log='The doors are open. Trade!',over=false,aiNext=3;
+ const CARDS=[{id:'rumor',n:'Rumor',d:'+25% price'},{id:'flood',n:'Flood',d:'−25% price'},{id:'raid',n:'Raid',d:'Rival loses 4'}];
+ const tot=s=>s.reduce((a,b)=>a+b,0),net=p=>cash[p]+C.reduce((a,c,i)=>a+stash[p][i]*c.price,0);
+ const spark=c=>{const mn=Math.min(...c.hist),mx=Math.max(...c.hist),r=mx-mn||1;return `<svg viewBox="0 0 70 22" width="70" height="22" aria-hidden="true"><polyline fill="none" stroke="#9ff5f5" stroke-width="2" points="${c.hist.map((v,i)=>`${i*70/13},${20-(v-mn)/r*18}`).join(' ')}"/></svg>`};
+ function trade(p,i,q,buy){const c=C[i];
+  if(buy){q=Math.min(q,CAP-tot(stash[p]),Math.floor(cash[p]/c.price));if(q<=0)return 0;cash[p]-=q*c.price;stash[p][i]+=q;c.price*=1+.012*q}
+  else{q=Math.min(q,stash[p][i]);if(q<=0)return 0;cash[p]+=q*c.price;stash[p][i]-=q;c.price=Math.max(c.base*.35,c.price*(1-.012*q))}
+  return q}
+ function tick(){
+  C.forEach(c=>{c.price+=(c.base*(1+c.mod)-c.price)*.12+c.base*R(-.035,.035);c.price=clamp(c.price,c.base*.3,c.base*3);c.mod*=.85;c.ema+=(c.price-c.ema)*.08;c.hist.push(c.price);c.hist.shift()});
+  if(t>0&&t%22===0){const c=pick(C),up=Math.random()<.5;c.mod=up?.32:-.32;log=up?`${c.n} are in demand!`:`${c.n} flooded the docks.`;toast(log)}}
+ function render(){
+  const n0=net(0),n1=net(1);
+  root.innerHTML=`<div class="score"><div class="me"><small>You · net</small><b>${fmt(n0)}</b></div><div class="panel" style="flex:.6;text-align:center;padding:4px"><small style="font:800 11px Nunito;color:#bfa8e8">TIME</small><b style="display:block;font:800 22px 'Baloo 2'" id="tm">${Math.max(0,DUR-t)}s</b></div><div class="op"><small>${opp.name.split(' ')[0]} · net</small><b>${fmt(n1)}</b></div></div>
+  <div class="nw" aria-label="Net worth toward $3000"><i class="y" style="width:${Math.min(100,n0/GOAL*100)}%"></i><i class="o" style="width:${Math.min(100,n1/GOAL*100)}%"></i></div>
+  <div class="row" style="justify-content:space-between"><span class="cn" style="font:800 12px Nunito;color:#bfa8e8">Cash ${fmt(cash[0])} · Stash ${tot(stash[0])}/${CAP}</span><span class="cn" style="font:800 12px Nunito;color:#bfa8e8">Rival stash ${tot(stash[1])}</span></div>
+  ${C.map((c,i)=>{const d=c.price-c.hist[c.hist.length-2];return `<div class="panel mk" data-i="${i}"><div><b style="font:800 15px 'Baloo 2'">${c.n}</b><div class="cn">You ${stash[0][i]} · Rival ${stash[1][i]}</div></div><div><span class="pr ${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${fmt(c.price)}</span> ${spark(c)}</div><div class="bt"><button class="b" data-a="b">Buy</button><button class="s" data-a="s">Sell</button></div></div>`}).join('')}
+  <div class="qty">${[1,5,10].map(q=>`<button data-q="${q}" class="${qty===q?'on':''}">×${q}</button>`).join('')}</div>
+  <div class="cards3">${CARDS.map((c,i)=>{const w=cdUntil[i]>t;return `<button class="cd3${w?' wait':''}${selCard===i?' on':''}" data-c="${i}" style="${selCard===i?'border-color:#ffc23d':''}"><b>${c.n}</b>${w?Math.ceil(cdUntil[i]-t)+'s':c.d}<i class="cool" style="width:${w?(cdUntil[i]-t)/18*100:0}%"></i></button>`}).join('')}</div>
+  <div class="log" id="lg">${selCard!=null?'Tap a candy to use '+CARDS[selCard].n:log}</div>`}
+ root.onclick=e=>{if(over)return;const q=e.target.dataset.q,c=e.target.closest('[data-c]'),row=e.target.closest('.mk'),a=e.target.dataset.a;
+  if(q){qty=+q;render();return}
+  if(c){const i=+c.dataset.c;selCard=selCard===i?null:i;render();return}
+  if(!row)return;const i=+row.dataset.i;
+  if(selCard!=null&&a==null){useCard(0,selCard,i);selCard=null;render();return}
+  if(a==='b'){const k=trade(0,i,qty,true);log=k?`Bought ${k} ${C[i].n}`:'Can\'t buy: cash or stash full'}
+  else if(a==='s'){const k=trade(0,i,qty,false);log=k?`Sold ${k} ${C[i].n}`:'Nothing to sell'}
+  render();check()};
+ function useCard(p,ci,i){const c=C[i];cdUntil[ci]=t+18;
+  if(p===1){/* AI cooldowns tracked separately */}
+  if(ci===0){c.price*=1.25;log=`${p?opp.name.split(' ')[0]:'You'} spread a rumor: ${c.n} up`}
+  else if(ci===1){c.price=Math.max(c.base*.35,c.price*.75);log=`${p?opp.name.split(' ')[0]:'You'} flooded ${c.n}`}
+  else{const o=p?0:1,k=Math.min(4,stash[o][i]);stash[o][i]-=k;log=`${p?opp.name.split(' ')[0]:'You'} raided ${k} ${c.n}!`}
+  toast(log)}
+ const aiCd=[0,0,0];
+ function ai(){
+  if(over)return;
+  let acted=false;
+  C.forEach((c,i)=>{if(acted)return;const dev=(c.price-c.ema)/c.ema,own=stash[1][i];
+   if(own>0&&dev>.07&&Math.random()<.8){trade(1,i,Math.min(own,RI(2,5)),false);acted=true}
+   else if(dev<-.05&&tot(stash[1])<CAP&&Math.random()<.8){trade(1,i,RI(2,5),true);acted=true}});
+  if(!acted&&Math.random()<.4){const i=RI(0,3);if(stash[1][i]>3&&C[i].price>C[i].base)trade(1,i,2,false);else if(cash[1]>C[i].price*2&&C[i].price<C[i].base*.95)trade(1,i,2,true)}
+  if(t>=aiNext){aiNext=t+RI(18,28);const mine=stash[0].indexOf(Math.max(...stash[0])),mineN=stash[0][mine];
+   if(mineN>=4&&Math.random()<.6){const p=0;void p;const k=Math.min(4,stash[0][mine]);stash[0][mine]-=k;log=`${opp.name.split(' ')[0]} raided ${k} of your ${C[mine].n}!`;toast(log)}
+   else{const own=stash[1].indexOf(Math.max(...stash[1]));if(Math.random()<.5){C[own].price*=1.25;log=`${opp.name.split(' ')[0]} spread a rumor: ${C[own].n} up`}else{C[mine].price=Math.max(C[mine].base*.35,C[mine].price*.75);log=`${opp.name.split(' ')[0]} flooded ${C[mine].n}`}toast(log)}}
+  T(ai,RI(1400,2300))}
+ function check(){if(over)return;const a=net(0),b=net(1);
+  if(a>=GOAL||b>=GOAL||t>=DUR){over=true;clearAll();const hit=a>=GOAL||b>=GOAL;
+   end({you:a,opp:b,lines:[hit?(a>=b?'You reached $3,000 first.':'They reached $3,000 first.'):'The bell rang.',`Your stash at close: ${tot(stash[0])} candy`,`Cash on hand: ${fmt(cash[0])}`]})}}
+ I(()=>{t++;tick();render();check()},1000);
+ T(ai,2500);render();
+ window.__mk={C,cash,stash,trade,get t(){return t}}}};
+MODES.clash={n:'Crate Clash',tag:'Match crates on your board. Big combos dump Sugar Patrol junk on your rival.',
+ how:['3 minutes. Tap a crate, then a neighbor, to swap. Make rows of 3 or more.','Chains and long rows send gray junk crates to your rival. Junk blocks their board.','Junk clears when a match touches it.','Most points wins. If 16 or more junk crates pile up on a board, that player loses.'],
+ run(root,end,opp){
+ const W=6,H=7,DUR=180,JMAX=16,rnd=()=>RI(0,4);
+ function mk(){const b=Array.from({length:H},()=>Array(W).fill(0));for(let r=0;r<H;r++)for(let c=0;c<W;c++){let v;do{v=rnd()}while((c>1&&b[r][c-1]===v&&b[r][c-2]===v)||(r>1&&b[r-1][c]===v&&b[r-2][c]===v));b[r][c]=v}return b}
+ function runs(b){const set=new Set(),len=[];
+  for(let r=0;r<H;r++){let c=0;while(c<W){let e=c;while(e+1<W&&b[r][e+1]===b[r][c]&&b[r][c]<5&&b[r][c]>=0)e++;if(e-c>=2&&b[r][c]<5&&b[r][c]>=0){for(let k=c;k<=e;k++)set.add(r*W+k);len.push(e-c+1)}c=e+1}}
+  for(let c=0;c<W;c++){let r=0;while(r<H){let e=r;while(e+1<H&&b[e+1][c]===b[r][c]&&b[r][c]<5&&b[r][c]>=0)e++;if(e-r>=2&&b[r][c]<5&&b[r][c]>=0){for(let k=r;k<=e;k++)set.add(k*W+c);len.push(e-r+1)}r=e+1}}
+  return{set,len}}
+ function step(b){// one clear pass; returns {cleared,send} or null
+  const {set,len}=runs(b);if(!set.size)return null;const kill=new Set(set);
+  set.forEach(i=>{const r=Math.floor(i/W),c=i%W;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dr,dc])=>{const rr=r+dr,cc=c+dc;if(rr>=0&&rr<H&&cc>=0&&cc<W&&b[rr][cc]===5)kill.add(rr*W+cc)})});
+  kill.forEach(i=>{b[Math.floor(i/W)][i%W]=-1});
+  let send=0;len.forEach(l=>{if(l>=5)send+=2;else if(l===4)send+=1});
+  return{cleared:kill.size,send}}
+ function gravity(b){for(let c=0;c<W;c++){let w=H-1;for(let r=H-1;r>=0;r--)if(b[r][c]!==-1){b[w][c]=b[r][c];if(w!==r)b[r][c]=-1;w--}for(let r=w;r>=0;r--)b[r][c]=rnd()}}
+ function resolve(b){let chain=0,pts=0,send=0;for(;;){const s=step(b);if(!s)break;chain++;pts+=s.cleared*10*chain;send+=s.send+(chain>=2?chain-1:0);gravity(b)}return{chain,pts,send}}
+ function swapOk(b,r1,c1,r2,c2){if(b[r1][c1]===5||b[r2][c2]===5)return false;[b[r1][c1],b[r2][c2]]=[b[r2][c2],b[r1][c1]];const ok=runs(b).set.size>0;[b[r1][c1],b[r2][c2]]=[b[r2][c2],b[r1][c1]];return ok}
+ function moves(b){const m=[];for(let r=0;r<H;r++)for(let c=0;c<W;c++){if(c+1<W&&swapOk(b,r,c,r,c+1))m.push([r,c,r,c+1]);if(r+1<H&&swapOk(b,r,c,r+1,c))m.push([r,c,r+1,c])}return m}
+ const junkN=b=>b.reduce((a,row)=>a+row.filter(v=>v===5).length,0);
+ function addJunk(b,n){let k=0;for(let i=0;i<n*6&&k<n;i++){const r=RI(0,2),c=RI(0,W-1);if(b[r][c]!==5){b[r][c]=5;k++}}return k}
+ function shuffle(b){for(let r=0;r<H;r++)for(let c=0;c<W;c++)if(b[r][c]!==5)b[r][c]=rnd();let g=0;while(runs(b).set.size&&g++<40)resolve(b);if(!moves(b).length&&g<40)shuffle(b)}
+ const B=[mk(),mk()],score=[0,0],pend=[0,0];let t=0,sel=null,lock=false,over=false,sent=0,bestChain=0,pw=null;
+ function boardHtml(b,id){return `<div class="bd" id="${id}" style="grid-template-columns:repeat(${W},1fr)">${b.flatMap((row,r)=>row.map((v,c)=>`<div class="cell cs${v}${sel&&sel[0]===r&&sel[1]===c?' sel':''}" data-r="${r}" data-c="${c}">${v<5&&v>=0?'<i></i>':''}</div>`)).join('')}</div>`}
+ function miniHtml(b){const col=['#ff4fa3','#ffc23d','#19e3e3','#a56bff','#ff8a3d','#4b4f5c'];return `<div class="mini" style="grid-template-columns:repeat(${W},1fr)">${b.flatMap(row=>row.map(v=>`<i style="background:${col[v]||'#000'}"></i>`)).join('')}</div>`}
+ function render(){
+  root.innerHTML=`<div class="row"><div class="score" style="flex:1"><div class="me"><small>You</small><b>${score[0]}</b></div><div class="op"><small>${opp.name.split(' ')[0]}</small><b>${score[1]}</b></div></div></div>
+  <div class="row" style="align-items:flex-start;gap:10px"><div style="flex:1"><div class="row" style="justify-content:space-between;margin-bottom:4px"><span class="cn" style="font:800 12px Nunito;color:#9ff5f5">Time ${Math.max(0,DUR-t)}s</span><span class="cn" style="font:800 12px Nunito;color:#bfa8e8">Junk ${junkN(B[0])}/${JMAX}${pend[0]?` (+${pend[0]} incoming)`:''}</span></div><div class="bar"><i style="width:${Math.min(100,junkN(B[0])/JMAX*100)}%;background:#ff4fa3"></i></div></div>
+  <div><div class="cn" style="font:800 11px Nunito;color:#bfa8e8;text-align:center;margin-bottom:3px">${opp.name.split(' ')[0]} · junk ${junkN(B[1])}</div>${miniHtml(B[1])}</div></div>
+  ${boardHtml(B[0],'b0')}<div class="log" id="lg">${pw||'Tap a crate, then a neighbor.'}</div>`;
+  bind()}
+ function bind(){const bd=$('#b0');if(!bd)return;
+  bd.onclick=e=>{const el=e.target.closest('.cell');if(!el||lock||over)return;const r=+el.dataset.r,c=+el.dataset.c;
+   if(!sel){if(B[0][r][c]!==5){sel=[r,c];render()}return}
+   const [r0,c0]=sel;if(r0===r&&c0===c){sel=null;render();return}
+   if(Math.abs(r0-r)+Math.abs(c0-c)!==1){sel=B[0][r][c]===5?null:[r,c];render();return}
+   if(!swapOk(B[0],r0,c0,r,c)){sel=null;pw='No match there.';render();return}
+   sel=null;doMove(0,r0,c0,r,c)}}
+ function doMove(p,r1,c1,r2,c2){
+  const b=B[p];[b[r1][c1],b[r2][c2]]=[b[r2][c2],b[r1][c1]];
+  const res=resolve(b);score[p]+=res.pts;bestChain=p===0?Math.max(bestChain,res.chain):bestChain;
+  if(res.send){pend[1-p]+=res.send;if(p===0)sent+=res.send}
+  if(p===0){pw=res.chain>1?`${res.chain}x chain! Sent ${res.send} junk`:res.send?`Sent ${res.send} junk`:`+${res.pts}`;
+   lock=true;render();T(()=>{lock=false;if(!over&&!moves(B[0]).length){shuffle(B[0]);pw='No moves. Shuffled!'}render()},320)}
+  else render()}
+ function drop(){// junk lands every 4 seconds
+  [0,1].forEach(p=>{if(pend[p]>0){const n=Math.min(2,pend[p]);pend[p]-=n;addJunk(B[p],n);if(!moves(B[p]).length&&p===1)shuffle(B[1]);if(p===0&&!lock&&!moves(B[0]).length){shuffle(B[0]);pw='No moves. Shuffled!'}}});render();check()}
+ function aiMove(){
+  if(over)return;const m=moves(B[1]);
+  if(!m.length)shuffle(B[1]);
+  else{let best=null,bs=-1;const pool=Math.random()<.78?m:[pick(m)];
+   pool.forEach(mv=>{const c=B[1].map(r=>r.slice());[c[mv[0]][mv[1]],c[mv[2]][mv[3]]]=[c[mv[2]][mv[3]],c[mv[0]][mv[1]]];const r=resolve(c),sc=r.pts+r.send*40+Math.random()*15;if(sc>bs){bs=sc;best=mv}});
+   doMove(1,...best)}
+  T(aiMove,RI(1300,2000))}
+ function check(){if(over)return;const j0=junkN(B[0]),j1=junkN(B[1]);
+  if(j0>=JMAX||j1>=JMAX||t>=DUR){over=true;clearAll();let you=score[0],op=score[1],lines=[];
+   if(j0>=JMAX){you=Math.min(you,op-1);lines.push('Your board was buried in junk.')}else if(j1>=JMAX){you=Math.max(you,op+1);lines.push(`${opp.name.split(' ')[0]}'s board was buried in junk!`)}else lines.push('Time!');
+   lines.push(`Junk sent: ${sent}`,`Best chain: ${bestChain}x`);end({you,opp:op,f:n=>Math.round(n)+' pts',lines})}}
+ I(()=>{t++;if(t%4===0)drop();else{const b=$('#lg');check()}if(!over){const tm=document.querySelector('.cn');if(tm&&tm.textContent.startsWith('Time'))tm.textContent='Time '+Math.max(0,DUR-t)+'s'}},1000);
+ T(aiMove,2000);render();
+ window.__clash={B,moves,doMove,get over(){return over},W,H}}};
+const _start=startGame;
+function menu(){setTitle('DUELS');stage.innerHTML=`<h1 class="neon" style="font-size:40px">Duels</h1><p class="tag">Pick a duel to test.</p>${Object.keys(MODES).map(k=>`<button class="btn ${k==='dock'?'':'alt'}" data-m="${k}">${MODES[k].n}</button>`).join('')}`;stage.onclick=e=>{const m=e.target.dataset.m;if(m){stage.onclick=null;showMatch(m)}}}
+window.__duel={showMatch,MODES,menu,get state(){return{cur,inGame,opp}}};
+if(CFG.duel&&MODES[CFG.duel])showMatch(CFG.duel);else menu();
+}
+</script>
+</body>
+</html>
