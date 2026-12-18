@@ -140,7 +140,29 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 @media (orientation:landscape){#city .cybody{flex-direction:row}#cyView{flex:1;overflow:auto;padding:10px}#cyPanel{flex:none;width:min(42%,370px);margin-top:0;border-radius:20px 0 0 0}.cygrid{grid-template-columns:repeat(6,1fr);max-width:none}.cylot{aspect-ratio:1/1.02}.cyhood{max-width:calc(100vh - 110px)}}
 </style>
 
-</head>
+<style>
+.arSp{grid-column:1/-1;position:relative;overflow:hidden;border-radius:22px;min-height:min(560px,calc(100vh - 230px));display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,#140a2e 0%,#2a1450 45%,#5a1f6e 75%,#b8336a 100%);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.arSun{position:absolute;left:50%;bottom:-250px;width:380px;height:380px;margin-left:-190px;border-radius:50%;background:repeating-linear-gradient(180deg,#ffcf5c 0 22px,#ff7a59 22px 26px);opacity:.45}
+.arGrid{position:absolute;left:-20%;right:-20%;bottom:0;height:38%;background-image:linear-gradient(rgba(25,227,227,.45) 1px,transparent 1px),linear-gradient(90deg,rgba(25,227,227,.45) 1px,transparent 1px);background-size:40px 26px;transform:perspective(260px) rotateX(55deg);transform-origin:bottom;animation:arGrid 2.2s linear infinite;opacity:.6}
+@keyframes arGrid{to{background-position:0 26px}}
+.arIn{position:relative;padding:34px 22px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.arKick{font:400 12px "Russo One",Nunito,sans-serif;letter-spacing:.38em;color:#9ff5f5;margin-right:-.38em}
+.arT{font-family:Monoton,'Baloo 2',sans-serif;font-size:min(16vw,76px);line-height:1.05;color:#ffd1e6;text-shadow:0 0 6px #ff2e88,0 0 18px #ff2e88,0 0 36px rgba(255,46,136,.7);animation:arFlick 4s infinite}
+@keyframes arFlick{0%,92%,100%{opacity:1}93%{opacity:.35}95%{opacity:1}96%{opacity:.5}}
+.arMsg{font:800 clamp(22px,6.4vw,32px) 'Baloo 2',Nunito,sans-serif;color:#fff;text-shadow:0 0 12px rgba(25,227,227,.8),0 3px 0 #11324a;margin-top:8px}
+.arMsg span{display:inline-block;animation:arWave 1.8s ease-in-out infinite}
+@keyframes arWave{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-8px);color:#19e3e3}}
+.arSub{font:700 18px 'Baloo 2',Nunito,sans-serif;color:#ffd1e6;letter-spacing:.04em}
+.arSub i{font-style:normal;animation:arDot 1.4s infinite}.arSub i:nth-child(2){animation-delay:.2s}.arSub i:nth-child(3){animation-delay:.4s}
+@keyframes arDot{0%,100%{opacity:.2}40%{opacity:1}}
+.arMop{width:150px;height:76px;margin-top:6px}
+.arMopG{transform-origin:60px 4px;animation:arMop 1.6s ease-in-out infinite}
+@keyframes arMop{0%,100%{transform:translateX(-18px) rotate(8deg)}50%{transform:translateX(18px) rotate(-8deg)}}
+.arB{fill:#9ff5f5;opacity:0;animation:arBub 2.4s ease-out infinite}.arB.b2{animation-delay:.8s}.arB.b3{animation-delay:1.5s}
+@keyframes arBub{0%{opacity:0;transform:translateY(0)}20%{opacity:.9}100%{opacity:0;transform:translateY(-26px)}}
+.arNote{max-width:290px;font:600 14px/1.45 Nunito,sans-serif;color:#fff;margin-top:6px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+@media (prefers-reduced-motion:reduce){.arGrid,.arT,.arMsg span,.arSub i,.arMopG,.arB{animation:none}.arSub i{opacity:1}}
+</style></head>
 <body>
 <div id="app">
 
@@ -2060,7 +2082,12 @@ function capBonus(){return{spd:1,load:1,dmg:1,hp:1}}
 function bonusText(r){return fleetText(r)}
 function leaderHTML(){const R=mulberry(weekNum()*7919+11);const list=Array.from({length:40},()=>({n:capName(R)+' '+String.fromCharCode(65+Math.floor(R()*26))+'.',rp:Math.floor(R()**1.7*1500)}));list.push({n:'You',rp:S.rp,me:1});list.sort((a,b)=>b.rp-a.rp);const pos=list.findIndex(x=>x.me);const top=list.slice(0,8);if(pos>=8)top.push(list[pos]);
  return `<div class="lb">${top.map(x=>`<div class="${x.me?'me':''}"><span>${list.indexOf(x)+1}</span><span>${x.n} <span class="mut" style="font-size:12px">${rankOf(x.rp).n}</span></span><b>${x.rp}</b></div>`).join('')}</div>`}
-function renderArena(){const R=rankOf(S.rp),rule=ruleNow(),dk=deckCfg();
+/* Arena: the live RTS arena is parked behind a switch. Open the game with ?arena=live to play it; set ARENA_LIVE=true to bring it back for everyone. */
+const ARENA_LIVE=/[?&]arena=live/.test(location.search);
+function renderArena(){if(ARENA_LIVE)return renderArenaLive();arenaSplash()}
+function arenaSplash(){const w='Cleaning the docks.'.split('').map((c,i)=>`<span style="animation-delay:${(i*.07).toFixed(2)}s">${c===' '?'&nbsp;':c}</span>`).join('');
+ $('#arenaBody').innerHTML=`<div class="arSp" role="status"><div class="arSun"></div><div class="arGrid"></div><div class="arIn"><div class="arKick">UNDER RENOVATION</div><div class="arT">Arena</div><div class="arMsg" aria-label="Cleaning the docks.">${w}</div><div class="arSub">Come back soon<i>.</i><i>.</i><i>.</i></div><svg class="arMop" viewBox="0 0 120 60" aria-hidden="true"><path d="M8 52h104" stroke="#19e3e3" stroke-width="3" stroke-linecap="round"/><g class="arMopG"><path d="M60 4l-6 40" stroke="#ffd1e6" stroke-width="4" stroke-linecap="round"/><path d="M42 44h24l4 8H38z" fill="#ff2e88"/></g><circle class="arB b1" cx="30" cy="46" r="3"/><circle class="arB b2" cx="86" cy="44" r="2.5"/><circle class="arB b3" cx="96" cy="48" r="2"/></svg><div class="arNote">Something new is being built here. Quests, Operations and the Story are all open.</div></div></div>`}
+function renderArenaLive(){const R=rankOf(S.rp),rule=ruleNow(),dk=deckCfg();
  $('#arenaBody').innerHTML=`<div class="col"><div class="card rank">${rankEmb(R.i)}<div><span style="font-size:11.5px;font-weight:800;opacity:.85;letter-spacing:.4px">SEASON ${seasonIdx()+1} RANK</span><h2 style="font-size:24px">${R.n} ${R.div}</h2><div class="bar" style="background:rgba(255,255,255,.2);margin:6px 0 4px"><i style="width:${R.prog}%;background:linear-gradient(90deg,#ffc23d,#ffe08a)"></i></div><span style="font-size:12.5px;opacity:.9">${S.rp} rank points · ${fmt(S.medals)} medals</span></div></div>
  <div class="card goal">${CQ_I.flag}<div style="flex:1"><b class="bal" style="font-size:16px">Rule of the week: ${rule.n}</b><div class="mut" style="font-size:13px">${rule.d}. Applies to every Arena format until Monday.</div></div></div>
  <div class="sec">Your loadout <small>${dk.length}/8 cards</small></div>
@@ -4456,5 +4483,5 @@ window.__cq={soldS:()=>soldS(),soldRec:(...a)=>soldRec(...a),tutMain,tutStop,tut
 Object.assign(window.__cq,{rampK,rampQ,replayCut,cheatSkip,finalePlay,FINALE,storyHub,startQuest,endPlay,finish,storyPlay,adminStory});Object.assign(window.__cq,{aiLots,aiLotById,aiFeed,aiTraderCount,cvAdd,bmS,bmList,bmBid,bmSettle,bmLiveLots,bmTicket,cvRoll,cvQual,COLL,colOrders,ordDeliver,ordReady,NB,nbSafe,profSheet,aucSheet,bmGuide,tickAt,lotState,TRINK});
 }
 </script>
-<div id="nbgTest" style="position:fixed;top:0;right:0;width:36px;height:36px;background:#000;z-index:2147483647;pointer-events:none"></div></body>
+</body>
 </html>
