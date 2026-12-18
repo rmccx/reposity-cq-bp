@@ -3448,25 +3448,11 @@ function fbAdminRender(){const el=$('fbAdmin');if(el.hidden)return;const N=FB.no
 
 // feedback card on the home screen (PLAY tab): shows the feedback cards right there
 let fbHF='open',fbHEd=null;
-function fbHomeRender(box){const all=fbLocal().slice().sort((x,y)=>y.ts-x.ts),nOpen=all.filter(n=>!n.adj).length;
-  const show=all.filter(n=>fbHF==='all'||(fbHF==='done')===!!n.adj);
+function fbHomeRender(box){const all=fbLocal(),nOpen=all.filter(n=>!n.adj).length;
   box.innerHTML=`<div><span class="pill y">${FB.owner?'ADMIN · ONLY YOU':'BETA'}</span><h3>Feedback</h3>
-    <p class="fbhs">${all.length?`${nOpen} open · ${all.length-nOpen} adjusted · saved on this device`:'No notes yet. Tap the feedback bubble while you play, or add one here.'}</p>
-    ${FBGH.bar()}
-    <div class="fbhf">${[['open','Open'],['done','Adjusted'],['all','All']].map(([k,l])=>`<button data-hf="${k}" class="${fbHF===k?'on':''}">${l}</button>`).join('')}<button data-hnew="1" class="nw">+ New note</button></div>
-    <div class="fbhl">${show.map(n=>{const ed=fbHEd===n.id;return`<div class="fbhc${n.adj?' dn':''}"><div class="fbhm"><span>${n.tag?`<b class="fbht">${esc(n.tag)}</b>`:''}${n.adj?'<b class="fbht ad">ADJUSTED</b>':''}</span><span>${new Date(n.ts).toLocaleDateString([],{month:'short',day:'numeric'})} ${new Date(n.ts).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}${n.ed?' · edited':''}</span></div>
-      ${ed?`<textarea class="fbhx" maxlength="2000">${esc(n.t)}</textarea>`:`<div class="fbhtx">${esc(n.t)}</div>`}
-      <div class="fbhb">${ed?`<button data-hsave="${esc(n.id)}">Save</button><button data-hcancel="1">Don't save</button>`:`<button data-hadj="${esc(n.id)}">${n.adj?'Reopen':'Mark adjusted'}</button><button data-hedit="${esc(n.id)}">Edit</button><button class="del" data-hdel="${esc(n.id)}">Delete</button>`}</div></div>`}).join('')||(all.length?'<p class="fbhs">Nothing in this view.</p>':'')}</div>
-    ${FB.owner?'<div style="text-align:right;margin-top:8px"><button class="fbhlink" id="fbHAdm">VIEW TESTER FEEDBACK</button></div>':''}</div>`;
-  const re=()=>fbHomeRender(box),upd=(id,f)=>{const l=fbLocal(),n=l.find(x=>x.id===id);if(n){f(n);fbSaveLocal(l)}};
-  box.querySelectorAll('[data-hf]').forEach(b=>b.onclick=()=>{fbHF=b.dataset.hf;fbHEd=null;re()});
-  box.querySelector('[data-hnew]').onclick=()=>fbOpen();
-  box.querySelectorAll('[data-hadj]').forEach(b=>b.onclick=()=>{upd(b.dataset.hadj,n=>{n.adj=n.adj?0:Date.now()});re()});
-  box.querySelectorAll('[data-hedit]').forEach(b=>b.onclick=()=>{fbHEd=b.dataset.hedit;re();const t=box.querySelector('.fbhx');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}});
-  box.querySelectorAll('[data-hcancel]').forEach(b=>b.onclick=()=>{fbHEd=null;re()});
-  box.querySelectorAll('[data-hsave]').forEach(b=>b.onclick=()=>{const t=box.querySelector('.fbhx').value.trim().slice(0,2000);if(!t)return;const id=b.dataset.hsave;upd(id,n=>{n.t=t;n.ed=Date.now()});fbHEd=null;toast('Note saved','g');re();try{fbSaveEdit(id,t)}catch(e){}});
-  box.querySelectorAll('[data-hdel]').forEach(b=>b.onclick=()=>{if(b.dataset.arm){fbSaveLocal(fbLocal().filter(n=>n.id!==b.dataset.hdel));re();return}b.dataset.arm=1;b.textContent='Tap again'});
-  const ad=box.querySelector('#fbHAdm');if(ad)ad.onclick=()=>fbAdminOpen('')}
+    <p class="fbhs">${all.length?`${nOpen} open · ${all.length-nOpen} adjusted`:'No notes yet. Tap the feedback bubble while you play to add one.'}</p>
+    <div class="rowx" style="margin-top:10px"><button class="btn" id="fbHOpen">OPEN FEEDBACK</button></div></div>`;
+  box.querySelector('#fbHOpen').onclick=()=>fbAdminOpen('')}
 (function(){const st=document.createElement('style');st.textContent=`.fbhc{border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.22);border-radius:12px;padding:10px;margin-top:8px}.fbhc.dn{opacity:.55}
 .fbhm{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:rgba(255,255,255,.55);font-weight:600}.fbht{display:inline-block;border-radius:99px;padding:1px 8px;font-size:10px;background:#20e3c8;color:#000;margin-right:6px}.fbht.ad{background:#ffe02e}
 .fbhtx{margin:6px 0;font-size:14.5px;line-height:1.4;white-space:pre-wrap;word-wrap:break-word}.fbhx{width:100%;min-height:80px;margin:6px 0;background:#0b1214;color:#fff;border:1px solid rgba(32,227,200,.5);border-radius:10px;padding:8px;font:14.5px 'Chakra Petch',system-ui,sans-serif;box-sizing:border-box}
