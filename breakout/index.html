@@ -777,7 +777,7 @@ const fmt=n=>Math.round(n).toLocaleString('en-US');
 // SAVE SYSTEM  (Unity: SaveSystem -> PlayerPrefs + cloud document)
 // =====================================================================
 const SKEY='breakout_pb_save_v1';
-const RESET_TAG='reset-2026-12-10';   // bump to wipe every save back to a new team
+const RESET_TAG='reset-2026-12-19';   // bump to wipe every save back to a new team
 const uid=()=>'p'+Math.random().toString(36).slice(2,9);
 function mkPlayer(name,num,role,lvl=1,r){const p={id:uid(),name,num,role,mask:'#14171c',lvl,xp:0,phys:rollPhys(r),st:{elims:0,outs:0,pts:0,hangs:0,games:0}};for(const c of CATS)p[CATK[c]]=UNIFORM_KIT[c];return p}
 function newSave(){
@@ -3441,6 +3441,8 @@ function storyAfter(id,res){wearAfter(res);const c=stCh(id),s=ensureStory(),ms=(
 const FB={owner:false,ready:false,status:{},notes:null,filter:'open',tag:''};
 const FB_TAGS=['Bug','Idea','Balance','Art','Sound','Story'];
 const FB_KEY='bk_fbq';
+// same reset tag wipes this device's feedback notes (and their GitHub sync map) once, so testing restarts clean
+try{if(localStorage.getItem('bk_fb_reset')!==RESET_TAG){localStorage.removeItem(FB_KEY);localStorage.removeItem('nbg_ghmap_breakout');localStorage.setItem('bk_fb_reset',RESET_TAG)}}catch(e){}
 const fbLocal=()=>{try{return JSON.parse(localStorage.getItem(FB_KEY)||'[]')}catch(e){return[]}};
 const fbSaveLocal=a=>{try{localStorage.setItem(FB_KEY,JSON.stringify(a.slice(-500)))}catch(e){}};
 
