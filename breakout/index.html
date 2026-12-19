@@ -229,6 +229,40 @@ textarea.code{width:100%;font:12px/1.35 ui-monospace,monospace;background:#04121
 .srow .cr{width:22px;height:26px}.srow .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.srow .rk{color:var(--dim);text-align:center}.srow .wl{text-align:right;font-weight:700}.srow .pd{text-align:right;color:var(--dim)}
 .srow.me{background:rgba(255,224,46,.16);border:1px solid rgba(255,224,46,.45)}.srow.cut{border-bottom:2px dashed #ff3fa4;border-radius:8px 8px 0 0;margin-bottom:6px}
 .glog{display:grid;grid-template-columns:60px 1fr auto;gap:8px;font-size:12px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.04);margin-bottom:3px}.glog.w b{color:#3dff8a}.glog.l b{color:#ff5a6a}.glog small{color:var(--dim)}
+#lo{position:fixed;inset:0;z-index:28;display:flex;flex-direction:column;color:var(--txt);background:radial-gradient(120% 50% at 100% -10%,rgba(255,63,164,.25),transparent 55%),radial-gradient(90% 50% at -10% 30%,rgba(18,209,189,.2),transparent 60%),linear-gradient(180deg,#05161a,#020a0c)}
+#lo[hidden]{display:none}body.loPk #fbBtn{display:none!important}
+.lo-top{flex:none;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 10px 6px}
+.lo-tt{display:flex;flex-direction:column;margin-left:auto;text-align:right}.lo-tt b{font-size:19px;letter-spacing:3px}.lo-tt small{font-size:10.5px;color:var(--teal);letter-spacing:.4px}
+.lo-strip{flex:none;display:flex;gap:8px;overflow-x:auto;padding:4px 10px 10px;scrollbar-width:none}.lo-strip::-webkit-scrollbar{display:none}
+.lo-u{flex:none;width:74px;padding:6px 4px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,#123236,#08191c);display:flex;flex-direction:column;align-items:center;gap:1px;box-shadow:0 3px 0 #041013}
+.lo-u svg{width:38px;height:38px}.lo-u b{font-size:11px;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lo-u small{font-size:9px;color:var(--dim);letter-spacing:.3px}
+.lo-u.on{border-color:var(--yel);background:linear-gradient(180deg,#3a3510,#141204);box-shadow:0 3px 0 #2a2400,0 0 14px rgba(255,224,46,.3)}.lo-u.bench{opacity:.65}
+.lo-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 10px 14px}
+.lo-hero{position:relative;border-radius:16px;border:1px solid var(--line);background:var(--panel2);overflow:hidden;padding:0 10px 8px 0;display:grid;grid-template-columns:44% 1fr;column-gap:6px}
+.lo-stage{position:relative;height:196px;background:radial-gradient(55% 70% at 50% 62%,rgba(18,209,189,.28),transparent 70%)}
+.lo-stage .lk3d{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}.lo-stage>svg{width:150px;height:150px;margin:30px auto;display:block}
+.lo-side{padding-top:12px;min-width:0}.lo-hero>.lkx{grid-column:1/-1;padding-left:10px;margin-top:4px}.lo-id{display:flex;flex-direction:column;margin-bottom:6px}.lo-id b{font-size:19px;text-shadow:0 2px 0 rgba(0,0,0,.6)}.lo-id span{font-size:11px;color:var(--teal)}
+.lo-bars .stat{grid-template-columns:34px 1fr 54px;gap:6px;margin:7px 0}
+.lo-tabs{display:flex;gap:6px;margin:12px 0 8px}.lo-tabs button{flex:1;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#0a1f22;font-weight:700;letter-spacing:2px;color:var(--dim)}.lo-tabs button.on{color:#041014;background:var(--teal);border-color:var(--teal)}
+.lo-slot,.lo-cta{width:100%;display:flex;align-items:center;gap:10px;padding:9px 10px;margin:0 0 6px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(18,50,54,.9),rgba(8,25,28,.95));text-align:left}
+.lo-cta{margin:0 0 10px;border-color:rgba(255,224,46,.45)}.lo-cta .lo-ic{color:var(--yel)}
+.lo-ic{flex:none;width:50px;height:38px;border-radius:8px;background:rgba(0,0,0,.35);display:grid;place-items:center;font-size:10.5px;letter-spacing:1px;color:var(--teal)}.lo-ic svg{max-width:46px;max-height:32px}
+.lo-sl{flex:1;min-width:0;display:flex;flex-direction:column}.lo-sl i{font-style:normal;font-size:9.5px;letter-spacing:1px;color:var(--dim);text-transform:uppercase}.lo-sl b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lo-sl small{font-size:10.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lo-std{flex:none;font-size:9px;letter-spacing:1px;color:var(--dim);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:2px 5px}.lo-ch{flex:none;font-size:22px;color:var(--teal);line-height:1}
+.lo-note{font-size:11px;line-height:1.4;color:var(--dim);margin:8px 2px}
+.lo-foot{flex:none;display:flex;gap:8px;padding:8px 10px calc(env(safe-area-inset-bottom) + 10px);border-top:1px solid var(--line);background:rgba(4,16,20,.96)}.lo-foot .btn{height:48px}.lo-foot .pri{flex:1;justify-content:center}
+.lo-pick{position:absolute;left:0;right:0;bottom:0;max-height:74%;display:flex;flex-direction:column;background:#06191c;border-top:2px solid var(--teal);border-radius:18px 18px 0 0;box-shadow:0 -12px 30px rgba(0,0,0,.6);padding:10px 10px calc(env(safe-area-inset-bottom) + 10px);animation:loUp .2s both}
+.lo-pick[hidden]{display:none}@keyframes loUp{from{transform:translateY(30px);opacity:0}}
+.lo-ph{display:flex;align-items:center;gap:8px;padding:0 2px 8px}.lo-ph b{font-size:17px;letter-spacing:1px}.lo-ph small{color:var(--dim)}.lo-px{margin-left:auto;width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#0c2629;font-size:16px}
+.lo-seg{display:flex;gap:6px;margin-bottom:8px}.lo-seg button{flex:1;height:34px;border-radius:9px;border:1px solid rgba(255,255,255,.1);background:#0a1f22;color:var(--dim);font-weight:700}.lo-seg button.on{background:var(--teal);color:#041014}
+.lo-pl{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0}
+.lo-it{width:100%;display:flex;align-items:center;gap:10px;padding:9px 10px;margin-bottom:6px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#0b2427;text-align:left}
+.lo-it.on{border-color:var(--yel)}.lo-it.used{opacity:.8}
+.lo-mk{flex:none;width:54px;height:34px;display:grid;place-items:center}.lo-mk svg{max-width:54px;max-height:34px}
+.lo-in{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.lo-in b{font-size:13.5px}.lo-in small{font-size:10.5px;color:var(--dim)}.lo-in .dls{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.lo-tg{flex:none;font-size:10px;font-weight:700;padding:3px 7px;border-radius:999px;background:rgba(18,209,189,.15);color:var(--teal);max-width:100px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lo-it.on .lo-tg{background:var(--yel);color:#2a2400}.lo-it.used .lo-tg{background:rgba(255,63,164,.18);color:#ff8fc8}
+.lo-msg{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 78px);transform:translateX(-50%);width:max-content;max-width:88%;background:rgba(6,22,26,.96);border:1px solid var(--teal);border-radius:12px;padding:8px 12px;font-size:12px;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center}.lo-msg.show{opacity:1}
 .lkhero{padding:12px 12px 14px;overflow:hidden}
 .lkstage{position:relative;height:300px;margin:-12px -12px 0;border-radius:18px 18px 0 0;background:radial-gradient(60% 70% at 50% 60%,rgba(18,209,189,.28),transparent 70%),radial-gradient(40% 40% at 80% 10%,rgba(255,63,164,.25),transparent 70%),linear-gradient(180deg,#0c2d31,#061416)}
 .lkstage .lk3d{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
@@ -709,6 +743,16 @@ function applyKit(p){if(!UNIFORM||!p)return p;for(const c of CATS)p[CATK[c]]=UNI
 // the standard player every unit plays as (same role skills, level, body); paint rate is 4-6 balls a second
 const STD_PLAYER={role:'mid',lvl:5,phys:{h:178,build:'athletic',sta:6,rfx:6,hand:'R'}};
 const FIRE_RATE=[4,6];
+// ---------- gear rules: Ranked (tournaments, online) = everyone on the standard kit.
+// Rec and Story = each unit plays with the gear assigned in LOADOUT. Standard-kit and starter items are free
+// and unlimited; every other item is one copy per purchase (S.inv holds one id per copy).
+const kitIds=k=>{const g={};for(const c of CATS)g[CATK[c]]=k[c];return g};
+const isFreeGear=(c,id)=>{const it=GEAR[c][id];return id===STARTER[c]||id===UNIFORM_KIT[c]||!!(it&&!it.cost&&!it.gold&&!it.req)};
+function allMine(){return[...(S.roster||[]),...(S.alt&&S.alt.roster||[])]}
+function gearOwned(c,id){return isFreeGear(c,id)?Infinity:(S.inv[c]||[]).filter(x=>x===id).length}
+function gearHolders(c,id,except){return allMine().filter(p=>p!==except&&p[CATK[c]]===id)}
+function gearFree(c,id,except){const n=gearOwned(c,id);return n===Infinity?n:n-gearHolders(c,id,except).length}
+function kitStats(p){const g={};for(const c of CATS)g[CATK[c]]=p[CATK[c]];return pStats({...STD_PLAYER,...g},{})}
 let _std=null;function stdStats(){if(!_std){const p={...STD_PLAYER};for(const c of CATS)p[CATK[c]]=UNIFORM_KIT[c];_std=pStats(p,{})}return{..._std}}
 </script>
 <script>
@@ -743,7 +787,10 @@ function migrate(s){s.inv=s.inv||{};for(const c of CATS){s.inv[c]=s.inv[c]||[];i
   (s.roster||[]).forEach(fix);(s.fa||[]).forEach(fix);if(s.alt)(s.alt.roster||[]).forEach(fix);
   s.squad=s.squad||'tour';s.sup=Object.assign({paint:8000,pro:0},s.sup||{});s.items=s.items||{};s.kit=s.kit||[];s.prep=s.prep||{};delete s.tour;
   [...(s.roster||[]),...(s.alt&&s.alt.roster||[])].forEach(p=>{p.cond=Object.assign({air:1,clean:100,energy:100},p.cond||{})});
-  if(UNIFORM){[...(s.roster||[]),...(s.alt&&s.alt.roster||[]),...(s.fa||[])].forEach(applyKit);for(const c of CATS){s.inv[c]=s.inv[c]||[];if(!s.inv[c].includes(UNIFORM_KIT[c]))s.inv[c].push(UNIFORM_KIT[c])}}
+  if(UNIFORM){for(const c of CATS){s.inv[c]=s.inv[c]||[];if(!s.inv[c].includes(UNIFORM_KIT[c]))s.inv[c].push(UNIFORM_KIT[c])}
+    // more players wearing an item than copies owned (old saves): the extras go back to the standard kit
+    const all=[...(s.roster||[]),...(s.alt&&s.alt.roster||[])];for(const c of CATS){const k=CATK[c],cnt={};s.inv[c].forEach(id=>cnt[id]=(cnt[id]|0)+1);
+      all.forEach(p=>{const id=p[k];if(isFreeGear(c,id))return;if((cnt[id]|0)>0)cnt[id]--;else p[k]=UNIFORM_KIT[c]})}}
   return s}
 function loadSave(){try{const v=localStorage.getItem(SKEY);if(v){const s=JSON.parse(v);if(s&&s.v===1&&s.resetTag===RESET_TAG)return migrate(Object.assign(newSave(),s))}}catch(e){}return migrate(newSave())}
 const owns=(cat,id)=>(S.inv[cat]||[]).includes(id);
@@ -2150,7 +2197,7 @@ function toastHQ(t){modal('Hold on',esc(t))}
 function needCredits(cost,then){const short=cost-S.credits,pk=CR_PACKS.find(p=>p.cr>=short)||CR_PACKS[CR_PACKS.length-1];
   modal('Need more credits',`This costs ${fmt(cost)} CR and you have ${fmt(S.credits)} CR.<br><br>Get <b>${fmt(pk.cr)} credits</b> for ${pk.price}? (Demo store: free here.)`,[['Not now',null],...(S.gold>=80?[['1,000 CR · 80 G',()=>{S.gold-=80;S.credits+=1000;save();renderHead();if(S.credits>=cost&&then)then();else needCredits(cost,then)}]]:[]),[`${fmt(pk.cr)} CR · ${pk.price}`,()=>{S.credits+=pk.cr;save();sfx('cash');renderHead();if(then)then()},'pri']])}
 const gearIds=p=>{const g={};for(const c of CATS)g[CATK[c]]=p[CATK[c]];return g};
-function cfgFrom(p,fac){if(UNIFORM)applyKit(p);return{id:p.id,name:p.name,num:p.num,role:p.role,marker:p.marker,mask:p.mask,gear:gearIds(p),phys:p.phys,stats:UNIFORM?stdStats():pStats(p,fac),cond:UNIFORM?{clean:100,energy:100}:undefined}}
+function cfgFrom(p,fac,std=true){const q=std&&UNIFORM?{...p,...kitIds(UNIFORM_KIT)}:p;return{id:p.id,name:p.name,num:p.num,role:p.role,marker:q.marker,mask:p.mask,gear:gearIds(q),phys:p.phys,stats:!UNIFORM?pStats(q,fac):std?stdStats():kitStats(q),cond:UNIFORM?{clean:100,energy:100}:undefined}}
 // AI kit: best affordable gear for the team's strength
 function aiKit(p,str){if(UNIFORM)return applyKit(p);for(const c of CATS){const pool=Object.values(GEAR[c]).filter(it=>it.req<=clamp(str,0,6)&&!it.gold);pool.sort((a,b)=>b.req-a.req);const top=pool.slice(0,Math.max(3,Math.ceil(pool.length/2)));p[CATK[c]]=pick(top).id}return p}
 function aiRoster(str){const roles=['front','runner','mid','laner','back'];const mk=str>=6?['halo','vanta']:str>=5?['vanta','rhino']:str>=4?['vanta','kestrel','bastion']:str>=3?['kestrel','rhino']:str>=2?['viper','kestrel']:['viper'];
@@ -2178,8 +2225,9 @@ function hqTeam(B){
   const sw=(id,key)=>{const el=$(id);PALETTE.forEach(c=>{const b=document.createElement('button');b.style.background=c;b.setAttribute('aria-label','Colour '+c);if(S.team[key]===c)b.className='on';b.onclick=()=>{S.team[key]=c;save();renderHQ()};el.appendChild(b)})};sw('c1','c1');sw('c2','c2');
   JERSEY_PATS.forEach(p=>{const own=S.owned.pats.includes(p.id);const b=document.createElement('button');b.className='opt'+(S.team.pat===p.id?' on':'')+(own?'':' lock');
     b.innerHTML=`<div class="rowx" style="gap:8px"><div style="width:34px;height:34px;flex:none">${jerseySVG(S.team.c1,S.team.c2,p.id,null)}</div><div>${esc(p.name)}<small>${own?'Owned':ico('gem')+' '+p.gold+' G in Shop'}</small></div></div>`;b.onclick=()=>{if(!own){hqTab='shop';renderHQ();return}S.team.pat=p.id;save();renderHQ()};$('pt').appendChild(b)});
-  B.append(h(`<div class="sec">ROSTER<small>${S.roster.length} of ${rosterCap()}</small></div>`));const list=document.createElement('div');list.className='list';
-  S.roster.forEach((p,i)=>{const st=S.lineup.includes(p.id),o=ovr(p);const r=h(`<div class="pl ${st?'on':''}" ${A(i)}>${jerseySVG(S.team.c1,S.team.c2,S.team.pat,p.num)}<div><div class="nm"></div><div class="sb">${ROLES[p.role].name} · ${MARKERS[p.marker].name} · tap to gear up</div><div class="xp"><i style="width:${p.xp/XP_LV(p.lvl)*100}%"></i></div></div><div class="r"><div style="text-align:right"><div class="sb">Lv ${p.lvl}</div><div class="sb" style="color:${st?'#ffe02e':'#9fc3c4'}">${st?'STARTER':'BENCH'}</div></div>${ringSVG(o/99,o>=60?'#ffe02e':o>=45?'#12d1bd':'#ff3fa4',o)}</div></div>`).firstChild;
+  B.append(h(`<div class="sec">ROSTER<small>${S.roster.length} of ${rosterCap()}</small></div>`));
+  {const lb=h(`<button class="card lo-cta" ${A(1)}><span class="lo-ic">GEAR</span><span class="lo-sl"><b>LOADOUT</b><small>Give each player their own gear. It counts in Rec and Story.</small></span><span class="lo-ch">›</span></button>`).firstChild;lb.onclick=()=>openLoadout({kind:'team',list:teamOrder()});B.append(lb)}const list=document.createElement('div');list.className='list';
+  S.roster.forEach((p,i)=>{const st=S.lineup.includes(p.id),o=ovr(p);const r=h(`<div class="pl ${st?'on':''}" ${A(i)}>${jerseySVG(S.team.c1,S.team.c2,S.team.pat,p.num)}<div><div class="nm"></div><div class="sb">${ROLES[p.role].name} · ${MARKERS[p.marker].name} · tap for role & name</div><div class="xp"><i style="width:${p.xp/XP_LV(p.lvl)*100}%"></i></div></div><div class="r"><div style="text-align:right"><div class="sb">Lv ${p.lvl}</div><div class="sb" style="color:${st?'#ffe02e':'#9fc3c4'}">${st?'STARTER':'BENCH'}</div></div>${ringSVG(o/99,o>=60?'#ffe02e':o>=45?'#12d1bd':'#ff3fa4',o)}</div></div>`).firstChild;
     r.querySelector('.nm').textContent=p.name;r.onclick=()=>{editPid=p.id;renderHQ()};list.appendChild(r)});B.append(list);
   B.append(h(`<div class="sec">FREE AGENTS<small>New every day</small></div>`));const fl=document.createElement('div');fl.className='list';
   freeAgents().forEach((p,i)=>{const r=h(`<div class="pl" ${A(i)}>${jerseySVG('#f4fbfb','#0b3b3c',0,p.num)}<div><div class="nm"></div><div class="sb">${ROLES[p.role].name} · Lv ${p.lvl} · OVR ${ovr(p)}</div></div><div class="r"><button class="btn tl sm">${p.cost} CR</button></div></div>`).firstChild;r.querySelector('.nm').textContent=p.name;
@@ -2242,7 +2290,8 @@ function playerSheet(B,p){
   $('rel').onclick=()=>modal(`Release ${p.name}?`,'They leave the team for good.',[['Keep',null],['Release',()=>{S.roster=S.roster.filter(x=>x!==p);S.lineup=S.lineup.filter(x=>x!==p.id);editPid=null;save();renderHQ()},'pri']]);
   const ph=p.phys,BL=BUILDS[ph.build];
   $('lkBody').innerHTML=`<span>${ico('star')}${ph.h} cm</span><span>${BL.name} build</span><span>Stamina ${ph.sta}/10</span><span>Reflex ${ph.rfx}/10</span><span>${ph.hand==='L'?'Left':'Right'}-handed</span>`;
-  const tabs=$('lkTabs');['role',...CATS].forEach(c=>{const b=document.createElement('button');b.className='chipT'+(lkCat===c?' on':'');b.dataset.c=c;b.textContent=c==='role'?'Role':CAT_NAME[c];b.onclick=()=>{lkCat=c;tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.c===c));drawItems();b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})};tabs.appendChild(b)});
+  lkCat='role';const tabs=$('lkTabs');['role'].forEach(c=>{const b=document.createElement('button');b.className='chipT'+(lkCat===c?' on':'');b.dataset.c=c;b.textContent=c==='role'?'Role':CAT_NAME[c];b.onclick=()=>{lkCat=c;tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.c===c));drawItems();b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})};tabs.appendChild(b)});
+  {const gb=document.createElement('button');gb.className='chipT';gb.textContent='Gear ›';gb.onclick=()=>openLoadout({kind:'team',list:teamOrder(),sel:p.id});tabs.appendChild(gb)}
   let prev=null;
   function drawStats(){const s=pStats(p,S.fac);$('lkOvr').innerHTML=`${ovr(p)}<small>OVR</small>`;$('lkRole').textContent=ROLES[p.role].name;
     $('lkBars').innerHTML=[['SPD','move',30],['ACC','aim',95],['DIST','range',60],['COMF','comf',100]].map(([l,k,m])=>{const d=prev?Math.round((s[k]-prev[k])*10)/10:0;return`<div class="stat"><span>${l}</span><div class="bar"><i style="width:${clamp(s[k]/m*100,4,100)}%"></i></div><b>${s[k]}${d?`<em class="${d>0?'up':'dn'}">${d>0?'▲':'▼'}${Math.abs(d)}</em>`:''}</b></div>`}).join('');
@@ -2265,6 +2314,74 @@ function playerSheet(B,p){
     if(c==='mask'){const w=h(`<div class="note" style="grid-column:1/-1;margin-top:6px">Mask colour</div>`).firstChild;g.appendChild(w);const ms=document.createElement('div');ms.className='sw';ms.style.gridColumn='1/-1';PALETTE.forEach(col=>{const b=document.createElement('button');b.style.background=col;b.setAttribute('aria-label','Mask colour '+col);if(p.mask===col)b.className='on';b.onclick=()=>{p.mask=col;save();lkModel(p);drawItems()};ms.appendChild(b)});g.appendChild(ms)}}
   drawStats();drawItems();
 }
+
+// ---------- LOADOUT: XCOM-style squad gear screen. Opens before every Rec and Story match, and from TEAM.
+// Unity: LoadoutScreen = SquadStrip + UnitPreview (RenderTexture turntable) + SlotList + ItemPicker sheet.
+const LO_MAIN=[['marker'],['barrel'],['hopper'],['tank'],['pods','harness'],['mask']];
+const LO_LOOK=[['jersey'],['gloves'],['pads'],['shoes'],['head']];
+const LO_ABBR={barrel:'BRL',hopper:'HOP',tank:'AIR',pods:'POD',harness:'POD',mask:'MSK',jersey:'JSY',gloves:'GLV',pads:'PAD',shoes:'SHO',head:'HAT'};
+const LO={};
+function teamOrder(){const L=lineupPlayers();return[...L,...S.roster.filter(p=>!L.includes(p))]}
+function openLoadout(o){LO.o=o;LO.list=(o.list||[]).filter(Boolean);LO.sel=(o.sel&&LO.list.find(p=>p.id===o.sel))||LO.list[0];LO.tab='gear';LO.prev=null;
+  let el=$('lo');if(!el){el=document.createElement('div');el.id='lo';document.body.appendChild(el);
+    // ghost-tap guard: ignore taps that land right after the screen or the picker opens
+    el.addEventListener('click',e=>{if(Date.now()-(LO.t||0)<450){e.stopPropagation();e.preventDefault()}},true)}
+  LO.t=Date.now();el.hidden=false;loDraw()}
+function closeLoadout(){const el=$('lo');if(el)el.hidden=true;loPickClose()}
+function loMsg(t){const m=$('loMsg');if(!m)return;m.textContent=t;m.classList.add('show');clearTimeout(LO.mt);LO.mt=setTimeout(()=>m.classList.remove('show'),2600)}
+function loDraw(){const o=LO.o,el=$('lo'),team=o.kind==='team';
+  const sub=team?'Your gear counts in Rec and Story':o.kind==='rec'?'Rec match · your gear counts':'Story match · your gear counts';
+  el.innerHTML=`<div class="lo-top"><button class="btn sm" id="loBack">${ico('back')}${team?'Team':'Back'}</button><div class="lo-tt"><b>LOADOUT</b><small>${sub}</small></div></div>
+    <div class="lo-strip" id="loStrip"></div>
+    <div class="lo-scroll" id="loScroll"><div class="lo-hero"><div class="lo-stage" id="loStage"></div><div class="lo-side"><div class="lo-id"><b id="loNm"></b><span id="loRole"></span></div><div class="lo-bars" id="loBars"></div></div><div class="lkx" id="loX"></div></div>
+      <div class="lo-tabs" id="loTabs"><button data-t="gear">GEAR</button><button data-t="look">LOOK</button></div><div id="loSlots"></div>
+      <p class="lo-note">Standard kit and starter gear are free for every player. Anything else is one copy per purchase: buy 2 of a barrel and two players can carry it. Tournaments and online play use the standard kit for everyone.</p></div>
+    <div class="lo-foot"><button class="btn sm" id="loStd">Standard kit</button><button class="btn pri" id="loGo">${team?'DONE':ico('play')+'START MATCH'}</button></div>
+    <div class="lo-pick" id="loPick" hidden></div><div class="lo-msg" id="loMsg"></div>`;
+  $('loBack').onclick=()=>{closeLoadout();if(team)renderHQ();else if(o.onBack)o.onBack()};
+  $('loGo').onclick=()=>{closeLoadout();if(team)renderHQ();else if(o.onGo)o.onGo()};
+  $('loStd').onclick=()=>{const p=LO.sel;for(const c of CATS)p[CATK[c]]=UNIFORM_KIT[c];save();sfx('pin');loMsg(`${p.name} is back on the standard kit.`);loUnit();loSlots()};
+  $('loTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{LO.tab=b.dataset.t;loSlots()});
+  loStrip();loUnit();loSlots()}
+function loStrip(){const st=$('loStrip');st.innerHTML='';const starters=S.lineup||[];
+  LO.list.forEach(p=>{const bench=LO.o.kind==='team'&&!starters.includes(p.id),b=document.createElement('button');b.className='lo-u'+(p===LO.sel?' on':'')+(bench?' bench':'');
+    b.innerHTML=`${jerseySVG(S.team.c1,S.team.c2,S.team.pat,p.num)}<b></b><small>${bench?'BENCH':esc(ROLES[p.role].name)}</small>`;b.querySelector('b').textContent=p.name;
+    b.onclick=()=>{if(LO.sel===p)return;LO.sel=p;LO.prev=null;loPickClose();loStrip();loUnit();loSlots()};st.appendChild(b);if(p===LO.sel)requestAnimationFrame(()=>b.scrollIntoView({block:'nearest',inline:'center'}))})}
+function loUnit(){const p=LO.sel,s=kitStats(p),pv=LO.prev&&LO.prevId===p.id?LO.prev:null;
+  $('loNm').textContent=`#${p.num} ${p.name}`;$('loRole').textContent=ROLES[p.role].name;
+  const stg=$('loStage');lkModel(p);if(LK.cv){if(LK.cv.parentNode!==stg)stg.appendChild(LK.cv)}else stg.innerHTML=jerseySVG(S.team.c1,S.team.c2,S.team.pat,p.num);
+  $('loBars').innerHTML=[['SPD','move',30],['ACC','aim',95],['DIST','range',60],['COMF','comf',100]].map(([l,k,m])=>{const d=pv?Math.round((s[k]-pv[k])*10)/10:0;return`<div class="stat"><span>${l}</span><div class="bar"><i style="width:${clamp(s[k]/m*100,4,100)}%"></i></div><b>${s[k]}${d?`<em class="${d>0?'up':'dn'}">${d>0?'▲':'▼'}${Math.abs(d)}</em>`:''}</b></div>`}).join('');
+  $('loX').innerHTML=`<span><b>${s.rof}</b> balls/s</span><span><b>${s.pods}×${s.podCap}</b> pods</span><span><b>${s.air}</b> shots</span><span><b>${s.wt} kg</b></span>`;
+  LO.prev=s;LO.prevId=p.id}
+function loSlots(){const p=LO.sel,box=$('loSlots');box.innerHTML='';
+  $('loTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===LO.tab));
+  (LO.tab==='gear'?LO_MAIN:LO_LOOK).forEach(cs=>{const c=cs[0],its=cs.map(k=>GEAR[k][p[CATK[k]]]||GEAR[k][UNIFORM_KIT[k]]);
+    const std=cs.every(k=>p[CATK[k]]===UNIFORM_KIT[k]),ex=cs.length>1?`${its[0].cap}-ball pods · ${its[1].slots} pods carried`:itemExtra(c,its[0]);
+    const b=document.createElement('button');b.className='lo-slot';
+    b.innerHTML=`<span class="lo-ic">${c==='marker'?markerSVG(its[0].id):LO_ABBR[c]}</span><span class="lo-sl"><i>${cs.map(k=>CAT_NAME[k]).join(' + ')}</i><b></b><small></small></span>${std?'<span class="lo-std">STD</span>':''}<span class="lo-ch">›</span>`;
+    b.querySelector('b').textContent=its.map(i=>i.name).join(' + ');b.querySelector('small').textContent=ex;
+    b.onclick=()=>loPick(cs,c);box.appendChild(b)});
+  if(LO.tab==='look'){const w=h(`<div class="lo-sl" style="margin:10px 2px 6px"><i>Mask colour</i></div>`).firstChild;box.appendChild(w);const sw=document.createElement('div');sw.className='sw';
+    PALETTE.forEach(col=>{const b=document.createElement('button');b.style.background=col;b.setAttribute('aria-label','Mask colour '+col);if(p.mask===col)b.className='on';b.onclick=()=>{p.mask=col;save();lkModel(p);loSlots()};sw.appendChild(b)});box.appendChild(sw)}}
+function loPick(cs,c){const P=$('loPick'),p=LO.sel,key=CATK[c],base=kitStats(p);LO.t=Date.now();
+  const all=Object.values(GEAR[c]),items=all.filter(it=>gearOwned(c,it.id)>0||p[key]===it.id).sort((a,b)=>((b.id===p[key])-(a.id===p[key]))||(a.req-b.req)||(a.cost-b.cost)),more=all.length-items.length;
+  P.innerHTML=`<div class="lo-ph"><b>${CAT_NAME[c]}</b><small>#${p.num} </small><button class="lo-px" id="loPx" aria-label="Close">✕</button></div>
+    ${cs.length>1?`<div class="lo-seg">${cs.map(k=>`<button data-c="${k}" class="${k===c?'on':''}">${CAT_NAME[k]}</button>`).join('')}</div>`:''}<div class="lo-pl" id="loPl"></div>
+    <p class="lo-note">${more?`${more} more in the Shop and the staging gear tent.`:'You own every option here.'}</p>`;
+  P.querySelector('.lo-ph small').append(p.name);
+  P.querySelectorAll('.lo-seg button').forEach(b=>b.onclick=()=>loPick(cs,b.dataset.c));
+  const pl=P.querySelector('#loPl');
+  items.forEach(it=>{const on=p[key]===it.id,n=gearOwned(c,it.id),left=gearFree(c,it.id,p),hold=!on&&left<=0?gearHolders(c,it.id,p):[];
+    const tag=on?'ON':n===Infinity?'FREE':left>0?`${left} of ${n} free`:`ON ${hold[0]?hold[0].name:'?'}`;
+    const b=document.createElement('button');b.className='lo-it'+(on?' on':'')+(hold.length?' used':'');
+    b.innerHTML=`${c==='marker'?`<span class="lo-mk">${markerSVG(it.id)}</span>`:''}<span class="lo-in"><b>${esc(it.name)}</b><small>${esc(itemExtra(c,it))}</small>${on?'':`<span class="dls">${deltaHTML(base,kitStats({...p,[key]:it.id}))}</span>`}</span><span class="lo-tg"></span>`;
+    b.querySelector('.lo-tg').textContent=tag;
+    b.onclick=()=>{loPickClose();if(on)return;
+      if(hold.length){const h0=hold[0];h0[key]=UNIFORM_KIT[c];loMsg(`Took it from ${h0.name}. ${h0.name} is back on the standard ${CAT_NAME[c].toLowerCase()}.`)}
+      p[key]=it.id;save();sfx('pin');loUnit();loSlots()};
+    pl.appendChild(b)});
+  P.querySelector('#loPx').onclick=loPickClose;P.hidden=false;document.body.classList.add('loPk')}
+function loPickClose(){const P=$('loPick');if(P)P.hidden=true;document.body.classList.remove('loPk')}
 
 // ---------- BASE (facility)
 function hqFacility(B){
@@ -2296,13 +2413,13 @@ function hqShop(B){
     c.querySelector('button').onclick=()=>modal('Demo purchase',`This would charge ${pk.price}. In this demo it's free: add ${fmt(pk.cr)} credits?`,[['Cancel',null],['ADD CREDITS',()=>{S.credits+=pk.cr;save();sfx('cash');renderHead();toast(`+${fmt(pk.cr)} credits`,'g')},'pri']]);crp.appendChild(c)});
   // gear store (Unity: StoreCatalog view over GearDB, purchases go to the shared inventory)
   const gc=$('gcats'),gg=$('ggrid');CATS.forEach(c=>{const b=document.createElement('button');b.className='chipT'+(shopCat===c?' on':'');b.textContent=CAT_NAME[c];b.onclick=()=>{shopCat=c;gc.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawGear()};gc.appendChild(b)});
-  function drawGear(){gg.innerHTML='';const c=shopCat;Object.values(GEAR[c]).sort((a,b)=>(a.gold?1:0)-(b.gold?1:0)||a.cost-b.cost).forEach(it=>{const own=owns(c,it.id),gp=goldPrice(it);
-    const b=h(`<button class="it buy shopit ${own?'own':''}">${c==='marker'?`<div class="mk">${markerSVG(it.id)}</div>`:''}<b>${esc(it.name)}</b><small>${esc(itemExtra(c,it))}</small><span class="pr">${own?'OWNED':it.gold?`${ico('gem')} ${gp} G`:`${fmt(it.cost)} CR`}</span></button>`).firstChild;
-    b.onclick=()=>{if(own){toastHQ(`You own ${it.name}. Equip it on a player in TEAM.`);return}
-      if(it.gold){modal(`Buy ${it.name}?`,`Gold-only gear. ${gp} gold.`,[['Cancel',null],[`${gp} GOLD`,()=>{if(S.gold<gp){toastHQ('Not enough gold.');return}S.gold-=gp;S.inv[c].push(it.id);save();sfx('cash');renderHead();drawGear();toast(`${it.name} added. Equip it in TEAM.`,'g')},'pri']]);return}
-      const buy=()=>{S.credits-=it.cost;S.inv[c].push(it.id);save();sfx('cash');renderHead();drawGear();toast(`${it.name} added. Equip it in TEAM.`,'g')};
+  function drawGear(){gg.innerHTML='';const c=shopCat;Object.values(GEAR[c]).sort((a,b)=>(a.gold?1:0)-(b.gold?1:0)||a.cost-b.cost).forEach(it=>{const n=gearOwned(c,it.id),fr=n===Infinity,own=n>0,gp=goldPrice(it);
+    const b=h(`<button class="it buy shopit ${own?'own':''}">${c==='marker'?`<div class="mk">${markerSVG(it.id)}</div>`:''}<b>${esc(it.name)}</b><small>${esc(itemExtra(c,it))}</small><span class="pr">${fr?'FREE · STANDARD':(own?`HAVE ${n} · +1 `:'')+(it.gold?`${ico('gem')} ${gp} G`:`${fmt(it.cost)} CR`)}</span></button>`).firstChild;
+    b.onclick=()=>{if(fr){toastHQ(`${it.name} is standard gear: free for every player. Assign it in TEAM, LOADOUT.`);return}
+      if(it.gold){modal(`Buy ${it.name}?`,`Gold-only gear. ${gp} gold.`,[['Cancel',null],[`${gp} GOLD`,()=>{if(S.gold<gp){toastHQ('Not enough gold.');return}S.gold-=gp;S.inv[c].push(it.id);save();sfx('cash');renderHead();drawGear();toast(`${it.name} added. Assign it in LOADOUT.`,'g')},'pri']]);return}
+      const buy=()=>{S.credits-=it.cost;S.inv[c].push(it.id);save();sfx('cash');renderHead();drawGear();toast(`${it.name} added. Assign it in LOADOUT.`,'g')};
       if(S.credits<it.cost){needCredits(it.cost,buy);return}
-      modal(`Buy ${it.name}?`,`${fmt(it.cost)} CR. Your whole team can use it. You have ${fmt(S.credits)} CR.`,[['Cancel',null],[`${fmt(it.cost)} CR`,buy,'pri']])};gg.appendChild(b)})}
+      modal(`Buy ${it.name}?`,`${fmt(it.cost)} CR for one copy. One copy goes on one player.${own?` You have ${n}.`:''} You have ${fmt(S.credits)} CR.`,[['Cancel',null],[`${fmt(it.cost)} CR`,buy,'pri']])};gg.appendChild(b)})}
   drawGear();
   const bg=$('bgrid');Object.entries(BOOSTS).forEach(([k,b],i)=>{const n=S.boosts[k]|0;const c=h(`<div class="card boost" ${A(i+2)}><span class="cnt ${n?'':'zero'}">×${n}</span><div class="top">${boostSVG(k)}<h3>${b.name}</h3></div><p>${b.d}</p><div class="buy"><button class="btn sm">${b.cr} CR</button><button class="btn tl sm">${ico('gem')}${b.g}</button></div></div>`).firstChild;
     const [bc,bgd]=c.querySelectorAll('.buy .btn');bc.onclick=()=>buyBoost(k,'c',b.cr);bgd.onclick=()=>buyBoost(k,'g',b.g);bg.appendChild(c)});
@@ -2445,12 +2562,12 @@ function preMatch(kind){
     r.querySelector('.nm').textContent=p.name;r.onclick=()=>{if(on)sel5.delete(p.id);else if(sel5.size<5)sel5.add(p.id);draw()};lu.appendChild(r)});
     const need=[...sel5].map(byId).filter(Boolean).reduce((a,p)=>{const s=pStats(p,S.fac);return a+s.cap+s.pods*s.podCap},0),low=[...sel5].map(byId).filter(p=>p&&cond(p).air<.35);
     box.querySelector('#warn').innerHTML=(S.sup.paint<need?`<div class="warnb">${ico('info')} Paint is short: ${fmt(S.sup.paint)} of ${fmt(need)} balls for full pods. Players start with fewer pods.</div>`:'')+(low.length?`<div class="warnb">${ico('info')} ${low.map(p=>esc(p.name)).join(', ')} ${low.length>1?'have':'has'} low air. Fill tanks in the staging area.</div>`:'')};draw();
-  modal('STARTING FIVE',box,[['Back',null],['ACCEPT GAME',()=>{if(sel5.size!==5){toastHQ('Pick exactly 5 starters');preMatch(kind);return}S.lineup=[...sel5];S.armed=[...armed];const boost={};for(const k of armed){if((S.boosts[k]|0)>0){S.boosts[k]--;boost[k]=1}}save();launch(kind,opp,str,race,fid,boost,null,G)},'pri']]);
+  modal('STARTING FIVE',box,[['Back',null],['ACCEPT GAME',()=>{if(sel5.size!==5){toastHQ('Pick exactly 5 starters');preMatch(kind);return}S.lineup=[...sel5];S.armed=[...armed];save();const go=()=>{const boost={};for(const k of armed){if((S.boosts[k]|0)>0){S.boosts[k]--;boost[k]=1}}save();launch(kind,opp,str,race,fid,boost,null,G)};if(kind==='rec')openLoadout({kind,list:lineupPlayers(),onGo:go,onBack:()=>preMatch(kind)});else go()},'pri']]);
 }
 // ---------- launch + live save
 function launch(kind,opp,str,race,fid,boost,resume,G){
   boost=boost||{};G=G||{};const me=lineupPlayers();let paint=S.sup.paint;
-  const mine=me.map(p=>{const c=cfgFrom(p,S.fac),cd=cond(p);if(boost.paint)c.stats.pods+=2;if(boost.adren)c.stats.move+=3;if(boost.focus)c.stats.aim+=5;
+  const mine=me.map(p=>{const c=cfgFrom(p,S.fac,kind!=='rec'),cd=cond(p);if(boost.paint)c.stats.pods+=2;if(boost.adren)c.stats.move+=3;if(boost.focus)c.stats.aim+=5;
     if(kind==='rec'&&!UNIFORM)c.stats.rof=Math.min(c.stats.rof,8);
     c.fullAir=c.stats.air||200;if(!UNIFORM){c.stats.air=Math.max(20,Math.round((c.stats.air||200)*cd.air));c.cond={clean:cd.clean,energy:cd.energy}}
     const full=c.stats.cap+c.stats.pods*c.stats.podCap;if(!resume&&!UNIFORM&&paint<full){const pods=clamp(Math.floor((paint-c.stats.cap)/c.stats.podCap),0,c.stats.pods);c.stats.pods=pods}paint-=c.stats.cap+c.stats.pods*c.stats.podCap;return c});
@@ -2673,7 +2790,7 @@ function speakPA(kind,G){const t=`On deck, field two: ${S.team.name} versus ${G.
 function acceptPopup(){if(state!=='staging')return;const G=nextGameInfo(stageKind),F=FIELDS.find(f=>f.id===G.fid);
   modal('GAME READY',h(`<div class="vsrow"><div>${crestSVG(S.team.tag,S.team.c1,S.team.c2)}</div><div class="vs">VS</div><div>${crestSVG(G.opp.name.slice(0,2).toUpperCase(),G.opp.c1,G.opp.c2)}</div></div><p style="text-align:center"><b></b><br>${esc(F.name)} · ${TERRAIN[F.terrain].name} · ${WEATHER[G.wx].name}</p>`),
     [['Lineup',()=>{clearInterval(stTimer);preMatchFrom(stageKind)}],['Not yet',()=>tickStaging()],['ACCEPT GAME',()=>{initAudio();startFromStaging(stageKind)},'pri']]);$('modalBox').querySelector('p b').textContent=G.opp.name}
-function startFromStaging(kind){clearInterval(stTimer);const G=nextGameInfo(kind);lineupPlayers();const boost={};for(const k of (S.armed||[]))if((S.boosts[k]|0)>0){S.boosts[k]--;boost[k]=1}save();$('stage').hidden=true;state='hq';launch(kind,G.opp,G.str,G.race,G.fid,boost,null,G)}
+function startFromStaging(kind,ready){clearInterval(stTimer);if(kind==='rec'&&!ready){openLoadout({kind,list:lineupPlayers(),onGo:()=>startFromStaging(kind,true),onBack:()=>showStaging(kind)});return}const G=nextGameInfo(kind);lineupPlayers();const boost={};for(const k of (S.armed||[]))if((S.boosts[k]|0)>0){S.boosts[k]--;boost[k]=1}save();$('stage').hidden=true;state='hq';launch(kind,G.opp,G.str,G.race,G.fid,boost,null,G)}
 function stHint(t){const e=$('stHint');if(!e)return;e.textContent=t||(stSel?`#${stSel.p.num} ${stSel.p.name} selected. Tap a stall to send him, or tap the ground.`:'Tap one of your players, then a stall: air, paint, markers, gear, tech or snacks.')}
 function stDealUI(){const e=$('stDeal');if(e)e.hidden=Date.now()>paintDeal}
 function renderStaging(){const el=$('stage'),kind=stageKind,G=nextGameInfo(kind),F=FIELDS.find(f=>f.id===G.fid);
@@ -2702,9 +2819,10 @@ function itemBtn(k,p,onDone){const it=ITEMS[k],own=it.cat==='kit'&&hasKit(k),q=S
   const b=h(`<button class="it buy ${own||ready?'own':''}"><b>${esc(it.n)}</b><small>${esc(it.d)}</small><span class="pr">${own?'OWNED':ready?'READY':use?(q?`Use on ${esc(p.name)} · have ${q}`:`${it.cr} CR · use on ${esc(p.name)}`):it.cr+' CR'+(q?` · have ${q}`:'')}</span></button>`).firstChild;
   b.onclick=()=>{if(own||ready)return;if(use){if(!q&&!buyItem(k))return;useItem(k,p);sfx('pour');toast(`${p.name}: ${it.d}`,'g')}else if(!buyItem(k))return;stRefresh();if(onDone)onDone()};return b}
 function gearGrid(cats,p){const g=document.createElement('div');g.className='itgrid';const div=divOf(S.rp).i;
-  cats.forEach(c=>Object.values(GEAR[c]).filter(it=>!it.gold&&it.req<=div+1).sort((a,b)=>a.cost-b.cost).slice(0,10).forEach(it=>{const own=owns(c,it.id),on=p&&p[CATK[c]]===it.id,lock=it.req>div;
-    const b=h(`<button class="it buy ${own?'own':''}"><b>${esc(it.name)}</b><small>${CAT_NAME[c]} · ${esc(itemExtra(c,it))}</small><span class="pr">${on?'EQUIPPED':own?(p?'Equip on '+esc(p.name):'OWNED'):lock?'Unlocks at '+esc(DIVS[it.req].n):fmt(it.cost)+' CR'}</span></button>`).firstChild;
-    b.onclick=()=>{if(on)return;if(!own){if(lock)return;if(S.credits<it.cost){needCredits(it.cost,()=>{stRefresh();b.onclick()});return}S.credits-=it.cost;S.inv[c].push(it.id);sfx('cash')}if(p&&!UNIFORM){p[CATK[c]]=it.id;stageTeam()}save();stRefresh()};g.append(b)}));return g}
+  cats.forEach(c=>Object.values(GEAR[c]).filter(it=>!it.gold&&it.req<=div+1).sort((a,b)=>a.cost-b.cost).slice(0,10).forEach(it=>{const n=gearOwned(c,it.id),fr=n===Infinity,left=gearFree(c,it.id,p),on=p&&p[CATK[c]]===it.id,lock=it.req>div;
+    const pr=on?'EQUIPPED':fr?(p?'Free · put on '+esc(p.name):'FREE'):p&&left>0?`Put on ${esc(p.name)} · ${left} spare`:lock?'Unlocks at '+esc(DIVS[it.req].n):(n?`Have ${n} · `:'')+fmt(it.cost)+' CR'+(p?' · for '+esc(p.name):'');
+    const b=h(`<button class="it buy ${n>0?'own':''}"><b>${esc(it.name)}</b><small>${CAT_NAME[c]} · ${esc(itemExtra(c,it))}</small><span class="pr">${pr}</span></button>`).firstChild;
+    b.onclick=()=>{if(on)return;if(!fr&&!(p&&left>0)){if(lock)return;if(S.credits<it.cost){needCredits(it.cost,()=>{stRefresh();b.onclick()});return}S.credits-=it.cost;S.inv[c].push(it.id);sfx('cash')}if(p){p[CATK[c]]=it.id;stageTeam()}save();stRefresh()};g.append(b)}));return g}
 function drawStTab(){const B=$('stBody');if(!B)return;B.innerHTML='';const sec=(t,s)=>B.append(h(`<div class="sec">${t}${s?`<small>${s}</small>`:''}</div>`));
   if(stTab==='vend'&&stVendor){const {k,p}=stVendor;const who=p?`<p class="note" style="margin:0 0 8px">Serving <b style="color:#ffe02e">#${p.num} ${esc(p.name)}</b>${condBars(cond(p))}</p>`:'<p class="note" style="margin:0 0 8px">Tip: send a player here to use things on him right away.</p>';B.append(h(who));
     if(k==='air'){const need=S.roster.filter(q=>cond(q).air<.999),ac=S.aircard===dayNo();
@@ -3203,8 +3321,9 @@ function renderBrief(id){const el=storyEl(),c=stCh(id),s=ensureStory(),stg=s.sta
 
 // ---------- running a story match
 function storyRoster(O,solo){const r=aiRoster(O.str);if(O.names)r.forEach((c,i)=>{if(O.names[i])c.name=O.names[i]});return solo?[r[0]]:r}
-function startStoryMatch(id){const c=stCh(id),s=ensureStory(),stg=s.stage[id]|0,G=c.type==='tour'?c.stages[stg]:null,O=STORY.opp[G?G.opp:c.opp],solo=c.type==='1v1';
-  const mine=lineupPlayers().map(p=>{const k=cfgFrom(p,S.fac);k.fullAir=k.stats.air||200;return k});
+function startStoryMatch(id,ready){const c=stCh(id),s=ensureStory(),stg=s.stage[id]|0,G=c.type==='tour'?c.stages[stg]:null,O=STORY.opp[G?G.opp:c.opp],solo=c.type==='1v1';
+  if(!ready){const L=lineupPlayers();openLoadout({kind:'story',list:solo?[L[0]]:L,onGo:()=>startStoryMatch(id,true)});return}
+  const mine=lineupPlayers().map(p=>{const k=cfgFrom(p,S.fac,false);k.fullAir=k.stats.air||200;return k});
   const diff=c.diff,adj={easy:-8,normal:0,hard:5}[diff]+({easy:-4,normal:0,hard:3}[S.diff||'normal']||0);
   const fid=pick(STORY_FIELDS[c.terrain]||[9]);
   storyEl().hidden=true;initAudio();
