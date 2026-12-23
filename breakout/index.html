@@ -82,6 +82,7 @@ input::placeholder{color:#5f8487}
 .row button:disabled{opacity:.3}
 .row button.on{background:linear-gradient(180deg,#fff06a,#f2c400);color:#231c00;border-color:#fff7b0;box-shadow:0 4px 0 #8f7300,0 0 16px rgba(255,224,46,.4),inset 0 1px 0 rgba(255,255,255,.6)}
 .row button.on .ic,.row button.on small{color:#4a3b00}
+.row button.set{border-color:#ffe02e;box-shadow:0 4px 0 #6b5600,inset 0 0 0 2px #ffe02e;color:#ffe02e}.row button.set .ic{color:#ffe02e}
 #bGo{background:linear-gradient(180deg,#ff6cbc,#d41c7e)!important;border-color:#ff9fd1!important;font-size:18px;flex:1.3;color:#fff;letter-spacing:1px;box-shadow:0 5px 0 #6e0a3c,0 8px 18px rgba(255,63,164,.4),inset 0 1px 0 rgba(255,255,255,.4)!important}
 #bGo small{color:#ffe3f2!important;letter-spacing:0}
 #bGo.pulse{animation:pulse 1.4s infinite}@keyframes pulse{50%{box-shadow:0 5px 0 #6e0a3c,0 0 26px rgba(255,63,164,.85),inset 0 1px 0 rgba(255,255,255,.4)}}
@@ -1139,7 +1140,7 @@ function makePlayer(u){
   // reload pod (held over the hopper)
   const rpod=part(new THREE.CylinderGeometry(.045,.045,.3,10),podMat,upper,.28,.72,.05);rpod.visible=false;
   const ring=new THREE.Mesh(ringG,SM.ring[u.team]);ring.rotation.x=-Math.PI/2;ring.position.y=.03;root.add(ring);
-  const tag=document.createElement('canvas');tag.width=160;tag.height=48;const tagTex=new THREE.CanvasTexture(tag);const tagSp=new THREE.Sprite(new THREE.SpriteMaterial({map:tagTex,depthTest:false,transparent:true,toneMapped:false}));tagSp.scale.set(1.9,.57,1);tagSp.position.y=2.25;tagSp.renderOrder=7;root.add(tagSp);
+  const tag=document.createElement('canvas');tag.width=320;tag.height=96;const tagTex=new THREE.CanvasTexture(tag);const tagSp=new THREE.Sprite(new THREE.SpriteMaterial({map:tagTex,depthTest:false,transparent:true,toneMapped:false,sizeAttenuation:false}));tagSp.scale.set(TAG_SM[0],TAG_SM[1],1);tagSp.position.y=2.25;tagSp.renderOrder=7;root.add(tagSp);
   // reload countdown ring
   const rc=document.createElement('canvas');rc.width=64;rc.height=64;const rtx=new THREE.CanvasTexture(rc);const rSp=new THREE.Sprite(new THREE.SpriteMaterial({map:rtx,depthTest:false,transparent:true,toneMapped:false}));rSp.scale.set(.7,.7,1);rSp.position.y=2.75;rSp.renderOrder=8;rSp.visible=false;root.add(rSp);
   // flag carried on the back
@@ -1147,13 +1148,18 @@ function makePlayer(u){
   const ph=u.phys||{h:178,build:'athletic'},bw=ph.build==='stocky'?1.1:ph.build==='lean'?.93:1,hs=1.06*ph.h/178;root.scale.set(1.06*bw,hs,1.06*bw);
   root.userData={pivot,hips,upper,legs,gun,head,ring,tag,tagTex,tagSp,raise,rpod,pods,flagC,hop:mk2.hop,rc,rtx,rSp};return root;
 }
+// name plates keep the same size on screen at every zoom (sizeAttenuation off: scale = share of screen height x 0.85).
+// Everyone shows a compact number + hopper bar; the selected player gets a big plate with the full name.
+const TAG_SM=[.054,.0162],TAG_BIG=[.15,.045];
 function drawTag(u){
-  const d=u.mesh.userData,g=d.tag.getContext('2d');g.clearRect(0,0,160,48);
-  g.fillStyle='rgba(6,8,10,.8)';g.fillRect(0,0,160,40);g.fillStyle=u.team===BLUE?'#38c8ff':'#ff7a2a';g.fillRect(0,0,4,40);
-  if(u._ts){g.strokeStyle='#ffe02e';g.lineWidth=3;g.strokeRect(1.5,1.5,157,37)}
-  g.fillStyle=u._ts?'#ffe02e':'#fff';g.font='700 15px "Chakra Petch",sans-serif';g.textBaseline='middle';g.fillText(`${u.num} ${u.name}`,9,12);
-  const fr=u.hopper/u.cap;g.fillStyle='#2a2f36';g.fillRect(9,25,70,8);g.fillStyle=fr<.25?'#ff5040':'#ffe02e';g.fillRect(9,25,70*fr,8);
-  g.fillStyle='#cfd6df';g.font='700 12px "Chakra Petch",sans-serif';g.fillText(u.out?'OUT':`${u.pods} pods`,86,29);
+  const d=u.mesh.userData,g=d.tag.getContext('2d'),W=320,H=96,fr=Math.max(0,u.hopper/u.cap),tc=u.team===BLUE?'#38c8ff':'#ff7a2a';g.clearRect(0,0,W,H);g.textBaseline='middle';
+  g.fillStyle='rgba(6,8,10,.86)';g.fillRect(0,0,W,H);g.fillStyle=tc;g.fillRect(0,0,10,H);
+  if(u._ts){g.strokeStyle='#ffe02e';g.lineWidth=6;g.strokeRect(3,3,W-6,H-6);
+    g.fillStyle='#ffe02e';g.font='700 40px "Chakra Petch",sans-serif';g.fillText(`#${u.num} ${u.name}`.slice(0,14),24,32);
+    g.fillStyle='#2a2f36';g.fillRect(24,62,170,16);g.fillStyle=fr<.25?'#ff5040':'#ffe02e';g.fillRect(24,62,170*fr,16);
+    g.fillStyle='#cfd6df';g.font='700 26px "Chakra Petch",sans-serif';g.fillText(u.out?'OUT':`${u.pods} pods`,206,71)}
+  else{g.fillStyle=u.out?'#8a929c':'#fff';g.font='700 64px "Chakra Petch",sans-serif';g.fillText(String(u.num),24,50);
+    g.fillStyle='#2a2f36';g.fillRect(132,36,164,24);g.fillStyle=u.out?'#5a6068':fr<.25?'#ff5040':tc;g.fillRect(132,36,164*fr,24)}
   d.tagTex.needsUpdate=true;
 }
 
@@ -1880,7 +1886,7 @@ function updUnits(dt,rdt){
     else{const c=u.pc;d.legs[0].thigh.rotation.z=1.3*c;d.legs[0].knee.rotation.z=-1.45*c;d.legs[1].thigh.rotation.z=-.12*c;d.legs[1].knee.rotation.z=-1.5*c}
     if(u.alive)d.gun.position.x=.36-(u.burstLeft>0&&rnd()<.5?.03:0);
     if(u.reloadT>0){u.reloadT-=dt;const t=1-u.reloadT/(u.reloadMax||1.1);d.rpod.rotation.z=-.4-1.6*Math.min(1,t*2);d.rpod.position.set(.28-.05*t,.72-.05*t,.05);if(t>.25&&t<.9&&rnd()<.6){const m=u.mesh.localToWorld(new V3(.3,.75,.05));emit(P.puff,m.x,m.y,m.z,{life:.25,s0:.06,s1:.06,color:PAINT[u.team],a:1,vy:-2})}}
-    d.tagSp.visible=(state==='plan'||state==='exec')&&!u.out;{const on=u===sel&&state==='plan';if(u._ts!==on){u._ts=on;drawTag(u);d.tagSp.scale.set(on?2.7:1.9,on?.81:.57,1);d.tagSp.position.y=on?2.5:2.25}}
+    d.tagSp.visible=(state==='plan'||state==='exec')&&!u.out;{const on=u===sel&&state==='plan';if(u._ts!==on){u._ts=on;drawTag(u);const k=on?TAG_BIG:TAG_SM;d.tagSp.scale.set(k[0],k[1],1);d.tagSp.renderOrder=on?9:7;d.tagSp.position.y=on?2.4:2.25}}
     if(u.hasFlag)d.flagC.rotation.y=Math.sin(now*.01)*.3;
   }
 }
@@ -2059,7 +2065,7 @@ const setH=(el,v)=>{if(el._h!==v){el._h=v;el.innerHTML=v}};
 function updateUI(){
   const plan=state==='plan',s=sel&&sel.alive?sel:null;
   $('mpTxt').textContent=turn===1?'FREE':`${mp[BLUE]} MP`;$('mpSub').textContent=turn===1?'breakout':`+${held(BLUE)*MP_CIRCLE_MIN}/min · moves 1-5`;
-  document.querySelectorAll('#acts button').forEach(b=>{b.disabled=!plan||!s||s.acted||(b.dataset.m==='spray'&&(!s||(s.hopper<20&&s.pods<=0)))||(turn===1&&(b.dataset.m==='target'||b.dataset.m==='ow'||b.dataset.m==='bunker'));b.classList.toggle('on',!!(s&&((b.dataset.m===mode&&mode!=='move')||(b.dataset.m==='move'&&s.order.path&&!s.order.bunker)||(b.dataset.m==='target'&&s.order.target&&!s.order.bunker)||(b.dataset.m==='bunker'&&s.order.bunker)||(b.dataset.m==='ow'&&s.order.ow)||(b.dataset.m==='spray'&&s.order.spray))))});
+  document.querySelectorAll('#acts button').forEach(b=>{b.disabled=!plan||!s||s.acted||(b.dataset.m==='spray'&&(!s||(s.hopper<20&&s.pods<=0)))||(turn===1&&(b.dataset.m==='target'||b.dataset.m==='ow'||b.dataset.m==='bunker'));const cur=!!(s&&!s.acted&&((b.dataset.m===mode&&mode!=='move')||(b.dataset.m==='ow'&&mode==='lane'))),set=!!(s&&((b.dataset.m==='move'&&s.order.path&&!s.order.bunker)||(b.dataset.m==='target'&&s.order.target&&!s.order.bunker)||(b.dataset.m==='bunker'&&s.order.bunker)||(b.dataset.m==='ow'&&s.order.ow)||(b.dataset.m==='spray'&&s.order.spray)));b.classList.toggle('on',cur);b.classList.toggle('set',set&&!cur)});
   if(s)$('bRelS').textContent=`${s.pods} pods`;
   if(turn===1){const B=alive(BLUE),set=B.filter(q=>q.order&&q.order.path).length,all=set>=B.length;$('bGo').disabled=!plan;$('bGo').classList.toggle('pulse',plan&&all);setH($('bGo'),plan?(all?`READY<small style="display:block;font-size:10px;font-weight:600">break on the whistle</small>`:`NEXT<small style="display:block;font-size:10px;font-weight:600">${set} of ${B.length} runs set</small>`):state==='brkwait'||state==='countdown'?'SET':'GO')}
   else{$('bGo').disabled=!plan||!s||s.acted;$('bGo').classList.toggle('pulse',plan&&!!s&&!s.acted);setH($('bGo'),plan&&s&&!s.acted?`GO<small style="display:block;font-size:10px;font-weight:600">#${s.num} ${esc(s.name)}</small>`:'GO')}
@@ -2074,7 +2080,7 @@ function updateUI(){
     if(s.acted)inf.innerHTML=`<div><span class="nm">#${s.num} ${esc(s.name)}</span> already went this turn.<br>Pick another player, or END TURN.</div>`;
     else{let ord=o.ow?'holding a lane':o.bunker?`bunkering #${o.bunker.num} (${bunkerOdds(s,o.bunker,o.dest).win}%)`:o.path?`running ${Math.round(pathLen(s.x,s.z,o.path))} m${o.flag?' for the flag':''}`:'holding';if(o.target&&!o.bunker)ord+=(o.spray?', spraying #':', shooting #')+o.target.num;else if(o.spray)ord+=', spraying';if(o.path&&o.target&&!o.bunker)ord='run and gun: '+ord;if(o.reload)ord+=', reloading';
       const hint=mode==='lane'?'tap the field where the lane should point':mode==='bunker'?'tap the player to rush their bunker':mode==='target'?'tap near the player to shoot':'tap the field to move (tap the flag to grab it), then GO';
-      inf.innerHTML=`<div><span class="nm">#${s.num} ${esc(s.name)}</span> <b style="color:${s.hopper<s.cap*.25?'#ff6a5a':'#ffe02e'}">${s.hopper} balls · ${s.pods} pods</b><br>${ROLES[s.role].name} · ${w.name} · <b>${ord}</b> · ${hint}</div><button class="clr">Clear</button>`}}
+      inf.innerHTML=`<div><span class="nm">#${s.num} ${esc(s.name)}</span> <b style="color:${s.hopper<s.cap*.25?'#ff6a5a':'#ffe02e'}">${s.hopper} balls · ${s.pods} pods</b>${(a=>a==null?'':` <b style="color:${a<.25?'#ff6a5a':a<.5?'#ffb03a':'#7fe8ff'}">· air ${Math.round(a*100)}%</b>`)(s.air==null?null:s.air/(s.fullAir||s.st.air||400))}<br>${ROLES[s.role].name} · ${w.name} · <b>${ord}</b> · ${hint}</div><button class="clr">Clear</button>`}}
   else inf.textContent='Tap a player.';
   for(const r of rosterEls){const u=r.u;r.b.classList.toggle('sel',sel===u);r.b.classList.toggle('out',!u.alive);r.b.classList.toggle('done',u.alive&&u.acted);r.ab.firstChild.style.width=(u.alive?u.hopper/u.cap*100:0)+'%';
     r.st.textContent=!u.alive?'OUT':u.acted?'done':u.order.bunker?'bunker':u.order.ow?'lane':u.order.path?'move':u.order.target?'shoot':u.hasFlag?'FLAG':u.supp?'pinned':'ready'}
@@ -2338,17 +2344,18 @@ function openLoadout(o){LO.o=o;LO.list=(o.list||[]).filter(Boolean);LO.sel=(o.se
   LO.t=Date.now();el.hidden=false;loDraw()}
 function closeLoadout(){const el=$('lo');if(el)el.hidden=true;loPickClose()}
 function loMsg(t){const m=$('loMsg');if(!m)return;m.textContent=t;m.classList.add('show');clearTimeout(LO.mt);LO.mt=setTimeout(()=>m.classList.remove('show'),2600)}
-function loDraw(){const o=LO.o,el=$('lo'),team=o.kind==='team';
-  const sub=team?'Your gear counts in Rec and Story':o.kind==='rec'?'Rec match · your gear counts':'Story match · your gear counts';
-  el.innerHTML=`<div class="lo-top"><button class="btn sm" id="loBack">${ico('back')}${team?'Team':'Back'}</button><div class="lo-tt"><b>LOADOUT</b><small>${sub}</small></div></div>
+function loDraw(){const o=LO.o,el=$('lo'),stg=o.kind==='stage',team=o.kind==='team'||stg;
+  const sub=stg?(stageKind==='tour'?'Tournament uses the standard kit · gear counts in Rec and Story':'Your gear counts in Rec'):team?'Your gear counts in Rec and Story':o.kind==='rec'?'Rec match · your gear counts':'Story match · your gear counts';
+  el.innerHTML=`<div class="lo-top"><button class="btn sm" id="loBack">${ico('back')}${stg?'Staging':team?'Team':'Back'}</button><div class="lo-tt"><b>LOADOUT</b><small>${sub}</small></div></div>
     <div class="lo-strip" id="loStrip"></div>
     <div class="lo-scroll" id="loScroll"><div class="lo-hero"><div class="lo-stage" id="loStage"></div><div class="lo-side"><div class="lo-id"><b id="loNm"></b><span id="loRole"></span></div><div class="lo-bars" id="loBars"></div></div><div class="lkx" id="loX"></div></div>
       <div class="lo-tabs" id="loTabs"><button data-t="gear">GEAR</button><button data-t="look">LOOK</button></div><div id="loSlots"></div>
       <p class="lo-note">${o.kind==='rec'?'Rec rule: fire rate is capped at 8 balls a second. ':''}Stats come from each player's gear, build, level and role. Standard kit and starter gear are free for every player. Anything else is one copy per purchase: buy 2 of a barrel and two players can carry it. Tournaments and online play use the standard kit for everyone.</p></div>
     <div class="lo-foot"><button class="btn sm" id="loStd">Standard kit</button><button class="btn pri" id="loGo">${team?'DONE':ico('play')+'START MATCH'}</button></div>
     <div class="lo-pick" id="loPick" hidden></div><div class="lo-msg" id="loMsg"></div>`;
-  $('loBack').onclick=()=>{closeLoadout();if(team)renderHQ();else if(o.onBack)o.onBack()};
-  $('loGo').onclick=()=>{closeLoadout();if(team)renderHQ();else if(o.onGo)o.onGo()};
+  const loDone=()=>{if(stg){try{stageTeam();stRefresh()}catch(e){}}else renderHQ()};
+  $('loBack').onclick=()=>{closeLoadout();if(team)loDone();else if(o.onBack)o.onBack()};
+  $('loGo').onclick=()=>{closeLoadout();if(team)loDone();else if(o.onGo)o.onGo()};
   $('loStd').onclick=()=>{const p=LO.sel;for(const c of CATS)p[CATK[c]]=UNIFORM_KIT[c];save();sfx('pin');loMsg(`${p.name} is back on the standard kit.`);loUnit();loSlots()};
   $('loTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{LO.tab=b.dataset.t;loSlots()});
   loStrip();loUnit();loSlots()}
@@ -2626,7 +2633,7 @@ function afterMatch(kind,res,opp,str,boost){
   S.credits+=cr;S.rp=Math.max(0,S.rp+rp);save();if(NET.lbPush&&kind==='tour')NET.lbPush();
   const body=h(`<div class="vsrow"><div>${crestSVG(S.team.tag,S.team.c1,S.team.c2)}</div><div class="vs" style="color:#fff">${res.score[0]} - ${res.score[1]}</div><div>${crestSVG(opp.name.slice(0,2).toUpperCase(),opp.c1,opp.c2)}</div></div>
     <div class="res"><div><b style="color:#ffe02e">+${cr}</b><span>Credits</span></div><div><b style="color:#12d1bd">${kind==='rec'?'—':(rp>=0?'+':'')+rp}</b><span>${kind==='rec'?'Unranked':'Rank points'}</span></div><div><b style="color:#ff3fa4">${res.elims[0]}</b><span>Eliminations</span></div></div>
-    ${extra?`<p style="text-align:center">${esc(extra)}</p>`:''}${res.used?`<p class="note" style="text-align:center">Used ${fmt(res.used)} balls · ${fmt(S.sup.paint)} left in the pit</p>`:''}
+    ${extra?`<p style="text-align:center">${esc(extra)}</p>`:''}${res.used&&kind==='rec'?`<p class="note" style="text-align:center">${useLine(res)}</p>`:''}
     ${ups.length?`<div class="card">${splatSVG('#ffe02e',2)}<h3>${ico('star')} Level up</h3><p>${ups.join('<br>')}</p></div>`:''}`);
   sfx(res.win?'cash':'pin');
   const done=kind==='tour'&&S.ev&&S.ev.phase==='done';
@@ -2680,6 +2687,8 @@ function paintSync(){const g=S.sup.g;for(const k of PAINT_ORDER)g[k]=Math.max(0,
 function paintLoad(){const g=S.sup.g,l=S.sup.load;if((g[l]|0)>0)return l;return PAINT_ORDER.slice().sort((a,b)=>(g[b]|0)-(g[a]|0))[0]}
 function addPaint(k,n){S.sup.g[k]=(S.sup.g[k]|0)+n;paintSync()}
 function usePaint(n){const g=S.sup.g;let left=n;for(const k of [paintLoad(),'field','tour','pro']){const t=Math.min(g[k]|0,left);g[k]-=t;left-=t;if(left<=0)break}paintSync()}
+function useLine(res){const L=lineupPlayers(),air=L.length?Math.round(L.reduce((a,p)=>a+cond(p).air,0)/L.length*100):100;
+  return`Used ${fmt(res.used||0)} balls · ${fmt(S.sup.paint)} left in the pit · tanks at ${air}%${air<60?' · refill at the air tent':''}`}
 function wearAfter(res){const W=WEATHER[WX]||WEATHER.sun,terr=TERR==='dirt'?4:TERR==='woods'?6:0,played=new Set();
   for(const u of res.units||[]){const p=byId(u.pid);if(!p)continue;played.add(p.id);const c=cond(p);c.air=clamp(c.air-Math.max(.2,(u.air||0)/((u.full||400)*2)),0,1);
     c.clean=clamp(c.clean-(10+rnd()*6+W.clean+terr),0,100);c.energy=clamp(c.energy-(9+rnd()*5+(WX==='snow'?4:0)-(hasKit('gbag')?3:0)),0,100)}
@@ -2888,7 +2897,8 @@ function drawStTab(){const B=$('stBody');if(!B)return;B.innerHTML='';const sec=(
   if(stTab==='crew'){const all=S.roster,needAir=all.filter(p=>cond(p).air<.999);
     B.append(h(`<p class="note" style="margin:0 0 8px">${fmt(S.sup.paint)} balls in the pit · ${Object.values(S.items).reduce((a,b)=>a+b,0)} items in your pit box</p>`));
     all.forEach(p=>{const c=cond(p),st=S.lineup.includes(p.id),w=stageMine.find(s=>s.p===p);const r=h(`<div class="pl crew ${st?'on':''}">${jerseySVG(S.team.c1,S.team.c2,S.team.pat,p.num)}<div style="min-width:0"><div class="nm"></div><div class="sb">${st?'Starter':'Bench'} · ${esc(GEAR.tank[p.tank].name)}</div>${condBars(c)}</div><div class="r cbtn">${w?'<button class="btn sm" data-a="sel">Select</button>':''}</div></div>`).firstChild;
-      r.querySelector('.nm').textContent=`#${p.num} ${p.name}`;const sb=r.querySelector('[data-a=sel]');if(sb)sb.onclick=()=>{stSel=w;setStOpen(false);stCam.x=w.m.position.x;stCam.z=w.m.position.z;stHint()};B.append(r)})}
+      r.querySelector('.nm').textContent=`#${p.num} ${p.name}`;const sb=r.querySelector('[data-a=sel]');if(sb)sb.onclick=e=>{e.stopPropagation();stSel=w;setStOpen(false);stCam.x=w.m.position.x;stCam.z=w.m.position.z;stHint()};
+      r.style.cursor='pointer';r.querySelector('.sb').insertAdjacentHTML('beforeend',' · <span style="color:#12d1bd">Loadout ›</span>');r.onclick=()=>openLoadout({kind:'stage',list:[...lineupPlayers(),...S.roster.filter(q=>!S.lineup.includes(q.id))],sel:p.id});B.append(r)})}
   if(stTab==='stand'){if(stageKind==='tour'){const E=S.ev,rk=rankPhase(E.active),cut=E.phase==='prelim'?12:E.phase==='semi'?4:1;sec(`${PH_NAME[E.phase].toUpperCase()}`,`${E.active.length} teams · top ${cut===1?'record wins':cut+' advance'}`);
       B.append(h(`<p class="note" style="margin:0 0 8px">You are <b style="color:#ffe02e">${ord(rk.indexOf(0)+1)}</b> · ${E.teams[0].pw}–${E.teams[0].faced.length-E.teams[0].pw} this phase · ${E.teams[0].w}–${E.teams[0].l} overall</p>`));
       const t=document.createElement('div');t.className='stand';rk.forEach((i,n)=>{const T=E.teams[i];const r=h(`<div class="srow ${T.me?'me':''} ${n===cut-1&&cut>1?'cut':''}"><span class="rk">${n+1}</span><span class="cr">${crestSVG(T.n.slice(0,2).toUpperCase(),T.c1,T.c2)}</span><span class="nm"></span><span class="wl">${T.pw}–${T.faced.length-T.pw}</span><span class="pd">${T.ppd>0?'+':''}${T.ppd}</span></div>`).firstChild;r.querySelector('.nm').textContent=T.n;t.append(r)});B.append(t);
@@ -3209,10 +3219,10 @@ const STORY_FIELDS={dirt:[9,10,11,12],woods:[13,14,15,16],woods_rain:[13,14,15,1
 const STORY_TERRAIN={dirt:'Dirt hyperball',woods:'Woods',woods_rain:'Woods, rain',snow:'Snow',turf:'Turf, under lights',arena:'Pro arena, under lights',training:'Training field'};
 const STORY_CAST={You:['#20e3c8','Captain',1,1],Mojo:['#ff8a3d','Front, snake side',1.15,1.12],Jess:['#7cc4ff','Mid',1.2,.98],'Big Lou':['#c9a26b','Back',.75,.92],Pip:['#b8f36b','Front, dorito side',1.3,1.1],
   'Dax Kessler':['#8cff3d','Vipers captain',.95,1.05],'Hank Mercer':['#e8e1c8','Coach, owns the park',.7,.9],'Ref Benny':['#ffe02e','Head ref',.9,1],Kira:['#c38bff','Splatline sponsor',1.15,1]};
-const STORY_WAIT=20*3600e3;
+const STORY_WAIT=0;   // next chapter opens as soon as you finish one (was 20h or 3 outside wins)
 
 function ensureStory(){if(!S.story||typeof S.story!=='object')S.story={};const s=S.story;
-  s.ch=s.ch||1;s.done=Array.isArray(s.done)?s.done:[];s.stars=s.stars||{};s.sp=s.sp|0;s.choices=s.choices||{};s.unlockAt=s.unlockAt||0;s.winsSince=s.winsSince|0;s.stage=s.stage||{};s.postTs=s.postTs||{};s.rivalSeen=s.rivalSeen||0;
+  s.ch=s.ch||1;s.done=Array.isArray(s.done)?s.done:[];if(!STORY_WAIT)s.unlockAt=0;s.stars=s.stars||{};s.sp=s.sp|0;s.choices=s.choices||{};s.unlockAt=s.unlockAt||0;s.winsSince=s.winsSince|0;s.stage=s.stage||{};s.postTs=s.postTs||{};s.rivalSeen=s.rivalSeen||0;
   return s}
 const stCh=id=>STORY.ch.find(c=>c.id===id);
 function stState(c){const s=ensureStory();if(s.done.includes(c.id))return'done';if(c.id>s.ch)return'locked';if(c.id===s.ch&&s.unlockAt>Date.now())return'wait';return'open'}
@@ -3396,7 +3406,7 @@ function storyAfter(id,res){wearAfter(res);const c=stCh(id),s=ensureStory(),ms=(
   const scene=(STORY.scenes[id]||{})[res.win?'after_win':'after_loss']||[];
   const results=()=>{el.hidden=false;sfx(res.win?'cash':'pin');
     el.innerHTML=`<div class="stRes"><div class="stK" style="color:${res.win?'#20e3c8':'#ff3fa4'}">${res.win?'Victory':'Defeat'} · ${res.score[0]}–${res.score[1]}</div><h1>${esc(c.title)}</h1>${starRow(stars,40)}
-      <div style="margin-top:12px;font-weight:700;font-size:14px;line-height:1.6"><div style="color:#20e3c8">+${sp} skill points</div>${newS?`<div style="color:#ffe02e">New best: ${stStars(id)} stars</div>`:''}<div style="color:#ffe02e">+${res.win?60:20} credits</div>${ms.pen&&ms.pen[RED]?`<div style="color:rgba(255,255,255,.7)">${ms.pen[RED]} overshoot penalt${ms.pen[RED]>1?'ies':'y'} called on ${esc(res.win?'them':'them')}</div>`:''}</div>
+      <div style="margin-top:12px;font-weight:700;font-size:14px;line-height:1.6"><div style="color:#20e3c8">+${sp} skill points</div>${newS?`<div style="color:#ffe02e">New best: ${stStars(id)} stars</div>`:''}<div style="color:#ffe02e">+${res.win?60:20} credits</div><div style="color:rgba(255,255,255,.65);font-size:12.5px">${useLine(res)}</div>${ms.pen&&ms.pen[RED]?`<div style="color:rgba(255,255,255,.7)">${ms.pen[RED]} overshoot penalt${ms.pen[RED]>1?'ies':'y'} called on ${esc(res.win?'them':'them')}</div>`:''}</div>
       ${res.win?`<div class="stBox" style="width:100%;max-width:360px;text-align:left">${c.goals.map(g=>`<div style="margin:4px 0">${obj[g.key]?'<span style="color:#ffe02e">★</span>':'<span style="color:rgba(255,255,255,.25)">★</span>'} ${esc(g.label)}</div>`).join('')}</div>`:''}
       ${first&&c.hook?`<div class="stHook">“${esc(c.hook)}”</div>`:''}${first&&id<9?`<div class="stSub" style="margin-top:10px">Next chapter unlocks in 20 hours, or after 3 rec or tournament wins.</div>`:''}
       ${!done?`<div class="stSub" style="margin-top:14px;max-width:320px">You need the win to move on. Run it back whenever you're ready.</div>`:''}
