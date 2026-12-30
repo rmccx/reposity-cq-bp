@@ -51,7 +51,8 @@ input::placeholder{color:#5f8487}
 #cps{position:fixed;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:6px;pointer-events:none}
 #cps i{font-style:normal;width:30px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:700;background:linear-gradient(180deg,#0e3236,#06161a);border:1.5px solid #d9e8e8;color:#d9e8e8;box-shadow:0 3px 0 rgba(0,0,0,.5)}
 #rail{position:fixed;right:8px;z-index:6;display:flex;flex-direction:column;gap:8px}
-#coach{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 70px);z-index:30;max-width:460px;margin:0 auto;background:rgba(6,22,26,.97);border:2px solid #ffe02e;border-radius:14px;padding:12px 14px;box-shadow:0 14px 40px rgba(0,0,0,.6)}#coach b{font-size:17px}#coach p{font-size:13px;line-height:1.4;margin:4px 0 10px;color:#dfe}.coachK{font-size:10px;letter-spacing:2px;color:#ffe02e}.coachB{display:flex;gap:6px;justify-content:flex-end}
+#coach[hidden]{display:none}#coach .coachP{flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ffe02e,#ff9a3a);color:#2a2400;display:grid;place-items:center;font:700 16px "Chakra Petch",sans-serif}#coach .coachT{flex:1;min-width:0}
+#coach{display:flex;gap:10px;align-items:flex-start;position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 70px);z-index:30;max-width:460px;margin:0 auto;background:rgba(6,22,26,.97);border:2px solid #ffe02e;border-radius:14px;padding:12px 14px;box-shadow:0 14px 40px rgba(0,0,0,.6)}#coach b{font-size:17px}#coach p{font-size:13px;line-height:1.4;margin:4px 0 10px;color:#dfe}.coachK{font-size:10px;letter-spacing:2px;color:#ffe02e}.coachB{display:flex;gap:6px;justify-content:flex-end}
 .gls p{font-size:13px;line-height:1.4;margin:0 0 8px;text-align:left}.gls b{color:#12d1bd;display:block;font-size:13.5px}
 #usht{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}#usht[hidden]{display:none}
 .ush{width:min(520px,100%);max-height:86vh;overflow-y:auto;background:linear-gradient(180deg,#0a2629,#041013);border-top:2px solid var(--teal);border-radius:18px 18px 0 0;padding:12px 14px calc(env(safe-area-inset-bottom) + 14px);animation:loUp .2s both}
@@ -239,6 +240,8 @@ textarea.code{width:100%;font:12px/1.35 ui-monospace,monospace;background:#04121
 .itgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .it{position:relative;text-align:left;padding:9px 10px 26px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(170deg,#16393d,#0a1f22);box-shadow:0 3px 0 #041013;font-size:12.5px;line-height:1.2}
 .it b{display:block}.it small{display:block;color:var(--dim);font-size:10.5px;margin-top:3px}.it .pr{position:absolute;left:10px;bottom:7px;font-size:10.5px;font-weight:700;color:#a9fff2}.it.own{opacity:.75}.it.own .pr{color:var(--yel)}.it.qcard{padding:9px 10px 10px;display:flex;flex-direction:column;gap:3px}.it.qcard .pr{position:static;margin-top:2px}.it.qcard.own{opacity:1}.it.lock{opacity:.7}.it .pr .ic{width:12px;height:12px;vertical-align:-2px}
+.vs{display:inline-block;align-self:flex-start;font:700 10px "Chakra Petch",sans-serif;letter-spacing:.5px;padding:2px 7px;border-radius:6px;margin-top:3px}.vs.up{background:rgba(140,255,61,.16);color:#8cff3d}.vs.dn{background:rgba(255,90,80,.16);color:#ff7a6a}.vs.eq{background:rgba(255,255,255,.08);color:#9fb6c3}
+.tentH{grid-column:1/-1;font:700 11px "Chakra Petch",sans-serif;letter-spacing:2px;color:#12d1bd;text-transform:uppercase;margin:10px 2px 2px;padding-bottom:4px;border-bottom:1px solid rgba(18,209,189,.25)}
 .qrow{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}.qrow .btn{flex:1;min-width:0;height:32px;padding:0 4px;font-size:11.5px;justify-content:center;white-space:nowrap}
 .qty{display:flex;align-items:center;border:1px solid rgba(255,255,255,.16);border-radius:9px;overflow:hidden;flex:none;background:#081a1d}.qty button{width:27px;height:32px;background:#0c2629;border:0;font-size:18px;color:var(--teal);font-weight:700}.qty b{min-width:18px;text-align:center;font-size:13px}
 .card.sup p{margin:4px 0 0}
@@ -807,7 +810,19 @@ function newSave(){
     fac:{practice:0,airsmith:0,paint:0,gym:0,media:0,bench:0},tour:null,boosts:{},armed:[],daily:-1,trophies:[],
     stats:{w:0,l:0,pw:0,pl:0,elims:0,hangs:0,vsW:0,vsL:0},fa:[],faDay:-1,onboarded:false};
 }
-function migrate(s){s.inv=s.inv||{};for(const c of CATS){s.inv[c]=s.inv[c]||[];if(!s.inv[c].includes(STARTER[c]))s.inv[c].push(STARTER[c]);for(const it of Object.values(GEAR[c]))if(!it.cost&&!it.gold&&!it.req&&!s.inv[c].includes(it.id))s.inv[c].push(it.id)}
+// Gear tiers (Unity: GearBalancer): each division step adds to an item's core stats, then its price is set from how much it
+// improves a player over starter gear, so a pricier, later item is a better one. it.q = quality score used for BETTER/WORSE.
+const TIER_FX={marker:{acc:1.6,dist:.9},barrel:{acc:1.1,dist:.8},hopper:{comf:.5,feed:1,cap:6},tank:{comf:.4},mask:{acc:.7,comf:.9},
+  head:{comf:.8,acc:.2},jersey:{comf:.9,spd:.1},gloves:{comf:.6,acc:.3},pads:{comf:.8},shoes:{comf:.5,spd:.2},pods:{cap:4},harness:{}};
+const PRICE_K={marker:28,barrel:34,hopper:36,tank:30,mask:40,head:26,jersey:26,gloves:26,pads:26,shoes:28,pods:24,harness:24};
+const statScore=x=>x.aim*1+x.range*.8+x.move*2+x.rof*1.4+x.comf*.2+x.cap*.03+(x.pods*x.podCap)*.008+(x.air||0)*.015;
+function tierGear(){if(GEAR._tiered)return;GEAR._tiered=1;for(const t of Object.values(GEAR.tank)){t.shots=Math.round(t.shots*2.6/10)*10;t.desc=`~${t.shots} shots per fill`}const hs=t=>{let v=0;for(const ch of t)v=(v*31+ch.charCodeAt(0))%997;return v/997};
+  for(const c of CATS)for(const it of Object.values(GEAR[c])){if(it.gold||!it.req)continue;for(const [k,v] of Object.entries(TIER_FX[c]||{}))it[k]=(+it[k]||0)+v*it.req;if(k_round(c))it.feed=Math.round(it.feed)}
+  const base=statScore(pStats({...STD_PLAYER,...kitIds(STARTER)},{}));
+  for(const c of CATS)for(const it of Object.values(GEAR[c])){it.q=Math.round((statScore(pStats({...STD_PLAYER,...kitIds(STARTER),[CATK[c]]:it.id},{}))-base)*10)/10;
+    if(it.gold||!it.cost)continue;it.cost=Math.max(30,Math.round((60+Math.max(0,it.q)*PRICE_K[c])*(1+.3*it.req)*(.85+.3*hs(it.id))/10)*10)}}
+function k_round(c){return c==='hopper'}
+function migrate(s){tierGear();s.inv=s.inv||{};for(const c of CATS){s.inv[c]=s.inv[c]||[];if(!s.inv[c].includes(STARTER[c]))s.inv[c].push(STARTER[c]);for(const it of Object.values(GEAR[c]))if(!it.cost&&!it.gold&&!it.req&&!s.inv[c].includes(it.id))s.inv[c].push(it.id)}
   const old={marker:'markers',barrel:'barrels',hopper:'hoppers',harness:'harness'};for(const [c,k] of Object.entries(old))(s.owned&&s.owned[k]||[]).forEach(id=>{if(GEAR[c][id]&&!s.inv[c].includes(id))s.inv[c].push(id)});
   const fix=p=>{for(const c of CATS){const k=CATK[c];if(!GEAR[c][p[k]])p[k]=STARTER[c]}if(!p.phys){let h=0;for(const ch of p.id)h=(h*31+ch.charCodeAt(0))|0;seed=h;p.phys=rollPhys(srnd)}};
   (s.roster||[]).forEach(fix);(s.fa||[]).forEach(fix);if(s.alt)(s.alt.roster||[]).forEach(fix);
@@ -1177,7 +1192,7 @@ function drawTag(u){
   if(u._ts){g.strokeStyle='#ffe02e';g.lineWidth=6;g.strokeRect(3,3,W-6,H-6);
     g.fillStyle='#ffe02e';g.font='700 40px "Chakra Petch",sans-serif';g.fillText(`#${u.num} ${u.name}`.slice(0,14),24,32);
     g.fillStyle='#2a2f36';g.fillRect(24,62,170,16);g.fillStyle=fr<.25?'#ff5040':'#ffe02e';g.fillRect(24,62,170*fr,16);
-    g.fillStyle='#cfd6df';g.font='700 26px "Chakra Petch",sans-serif';g.fillText(u.out?'OUT':`${u.pods} pods`,206,71)}
+    g.fillStyle=u.jam?'#ff9a3a':'#cfd6df';g.font='700 26px "Chakra Petch",sans-serif';g.fillText(u.out?'OUT':u.jam?'JAMMED':`${u.pods} pods`,206,71)}
   else{g.fillStyle=u.out?'#8a929c':'#fff';g.font='700 64px "Chakra Petch",sans-serif';g.fillText(String(u.num),24,50);
     g.fillStyle='#2a2f36';g.fillRect(132,36,164,24);g.fillStyle=u.out?'#5a6068':fr<.25?'#ff5040':tc;g.fillRect(132,36,164*fr,24)}
   d.tagTex.needsUpdate=true;
@@ -1531,8 +1546,8 @@ function makeUnit(team,cfg,i){
   u.mesh=makePlayer(u);fieldGroup.add(u.mesh);drawTag(u);return u;
 }
 function placeAtStart(u){const xs=[-2.2,-1.1,0,1.1,2.2];u.x=xs[u.idx%5];u.z=startZ(u.team)+(u.idx%2?.25:0);u.facing=u.team===BLUE?-Math.PI/2:Math.PI/2;u.mesh.rotation.y=-u.facing}
-const AIR_K=.5;   // in-match shots per tank = rated shots x AIR_K, so a match uses a real share of the tank
-function resetUnit(u){if(u.airMax==null)u.airMax=u.st.air?Math.max(40,Math.round(u.st.air*AIR_K)):null;Object.assign(u,{alive:true,out:false,cover:null,order:{},moving:false,moved:false,acted:false,path:[],speed:0,state:'stand',hopper:u.cap,pods:u.podsMax,air:u.air==null?u.airMax:u.air,airOut:u.air===0,needReload:false,bkDone:false,idleT:1+rnd()*2,standT:0,headYaw:0,headT:0,burstCd:1.5+rnd()*2,burstLeft:0,leanT:0,pc:0,pr:0,pd:0,reloadT:0,supp:false,suppNext:false,owArmed:false,fired:false,hasFlag:false,walkT:0,resolveAt:null,resolved:true});
+const AIR_K=1;   // one shot of air per ball fired; a tank's rating is how many balls it can push   // in-match shots per tank = rated shots x AIR_K, so a match uses a real share of the tank
+function resetUnit(u){u.jam=false;u.jamFix=false;if(u.airMax==null)u.airMax=u.st.air?Math.max(40,Math.round(u.st.air*AIR_K)):null;Object.assign(u,{alive:true,out:false,cover:null,order:{},moving:false,moved:false,acted:false,path:[],speed:0,state:'stand',hopper:u.cap,pods:u.podsMax,air:u.air==null?u.airMax:u.air,airOut:u.air===0,needReload:false,bkDone:false,idleT:1+rnd()*2,standT:0,headYaw:0,headT:0,burstCd:1.5+rnd()*2,burstLeft:0,leanT:0,pc:0,pr:0,pd:0,reloadT:0,supp:false,suppNext:false,owArmed:false,fired:false,hasFlag:false,walkT:0,resolveAt:null,resolved:true});
   const d=u.mesh.userData;d.raise.visible=false;d.ring.visible=true;d.rSp.visible=false;d.gun.rotation.set(0,0,0);d.gun.position.set(.36,.35,.05);d.pods.forEach(p=>p.visible=true);d.flagC.visible=false;d.rpod.visible=false;u.mesh.visible=true;placeAtStart(u);drawTag(u)}
 
 // ---------- shooting model (decisive roll per activation; visuals follow the result)
@@ -1565,7 +1580,7 @@ function openUnit(u){if(!u)return;let el=$('usht');if(!el){el=document.createEle
   const foods=Object.keys(ITEMS).filter(k=>ITEMS[k].cat==='food'&&(S.items[k]|0)>0);
   el.innerHTML=`<div class="ush"><div class="ush-h"><b>#${u.num} ${esc(u.name)}</b><small>${esc(ROLES[u.role]?ROLES[u.role].name:'')}${bk?' · '+esc(bk):''}</small><button data-x aria-label="Close">✕</button></div>
     <div class="ush-g">${bar('MOVE',moveRangeOf(u),30)}${bar('AIM',st.aim,95)}${bar('RANGE',st.range,60)}${bar('RATE',st.rof,15,'#ffe02e')}</div>
-    <div class="ush-s"><span><b>${u.hopper}</b> in hopper</span><span><b>${u.pods}</b> pods</span><span style="color:${ap<25?'#ff6a5a':ap<50?'#ffb03a':'#7fe8ff'}"><b>${ap}%</b> air</span><span style="color:${en<35?'#ff6a5a':en<60?'#ffb03a':'#fff'}"><b>${en}</b> energy</span></div>
+    <div class="ush-s"><span><b>${u.hopper}</b> in hopper</span><span><b>${u.pods}</b> pods</span><span style="color:${ap<25?'#ff6a5a':ap<50?'#ffb03a':'#7fe8ff'}">air for <b>${u.air==null?'—':u.air}</b> shots</span>${u.jam?'<span style="color:#ff9a3a"><b>JAMMED</b> · fixing</span>':''}<span style="color:${en<35?'#ff6a5a':en<60?'#ffb03a':'#fff'}"><b>${en}</b> energy</span></div>
     <div class="ush-t">GEAR</div><div class="ush-l"><span>Marker <b>${esc(gi('marker'))}</b></span><span>Barrel <b>${esc(gi('barrel'))}</b></span><span>Hopper <b>${esc(gi('hopper'))}</b></span><span>Tank <b>${esc(gi('tank'))}</b></span><span>Pods <b>${esc(gi('pods'))}</b></span><span>Mask <b>${esc(gi('mask','maskT'))}</b></span></div>
     <div class="ush-t">SPRAY</div><button class="btn sm ${u.order.spray?'yl':''}" id="ushSp" ${u.acted||state!=='plan'?'disabled':''}>${u.order.spray?'Spray ON this turn':'Spray this turn'}</button><p class="ush-n">Dumps paint fast for one turn: twice the balls, wider shots, two chances to hit, usually pins.</p>
     <div class="ush-t">SNACKS</div>${ranked?'<p class="ush-n">Snacks count in Rec and Story. Ranked games keep everyone equal.</p>':foods.length?`<div class="ush-f">${foods.map(k=>`<button class="btn sm" data-food="${k}">${esc(ITEMS[k].n)} <small>×${S.items[k]}</small></button>`).join('')}</div><p class="ush-n">Each snack: energy up, +1 move and +2 aim for the rest of this match (up to 2).</p>`:'<p class="ush-n">No snacks. Buy them at the snack stand in the staging area.</p>'}</div>`;
@@ -1575,7 +1590,29 @@ function openUnit(u){if(!u)return;let el=$('usht');if(!el){el=document.createEle
 // ---------- first-time help (Unity: OnboardingCoach, Glossary)
 const GLOSS=[['Marker','Your paintball gun. Rate of fire (balls per second) and weight matter.'],['Barrel','Longer barrels shoot farther and tighter.'],['Hopper','Holds the paint on top of the marker. More balls between reloads.'],['Tank','Air that fires the marker. HPA is steady; CO2 is cheap but weak in the cold. It runs down over a match.'],['Pods','Spare paint in tubes on your back. Players reload from them.'],['Bunker','Inflatable cover. Big ones (Can, Temple) protect more; the Snake is low and hard to shoot from.'],['Breakout','The opening run off the start line on turn 1. Everyone sprints to their first bunker.'],['Lane','Aim down a line and shoot anyone who runs through it.'],['Bunkering','Rushing an opponent behind his bunker to shoot him point-blank.'],['Hang the flag','Carry the flag to the other side to win the point.'],['Rec','Casual games at the local park. Your gear and stats count.'],['Tournament','Ranked events. Everyone uses the same standard kit, so it is pure skill.'],['Story','Your team\'s season: cutscenes, a rival and chapters. Gear counts.'],['Pro','The top division. Earn RP in every mode to climb there.']];
 function showGlossary(){modal('Paintball words',h(`<div class="gls">${GLOSS.map(([k,d])=>`<p><b>${k}</b> ${d}</p>`).join('')}</div>`),[['Got it',null,'pri']])}
-const COACH=[['Pick a player','Tap one of your players on the field or in the bottom row.'],['Send him','MOVE is lit. Tap the field where he should run. After turn 1 you can also SHOOT, hold a LANE or BUNKER someone.'],['Go','Set all five, then tap NEXT. They all move at once, then the other team goes.']];
+// Unity: TrainingCoach. Each step waits for the player to actually do it (done()), on the right turn (t: 1 = break, 2 = later turns)
+const COACH=[{t:1,k:'Pick a player',d:'Tap one of your players, on the field or in the bottom row.',done:()=>!!sel},
+  {t:1,k:'Plan his break',d:'MOVE is lit. Tap a bunker on the field and he will sprint there when the point starts.',done:()=>alive(BLUE).some(u=>u.order&&u.order.path)},
+  {t:1,k:'Run, slide or dive',d:'Under his name: RUN shoots on the way, SLIDE is safer and shoots less, DIVE is safest and doesn\'t shoot. Pick one, or keep RUN.',done:()=>alive(BLUE).some(u=>u.order&&u.order.arrive)||COACH._skip},
+  {t:1,k:'Everyone else',d:'Give the other four a run too (or leave some on the line), then tap READY. Both teams break at once.',done:()=>state!=='plan'},
+  {t:2,k:'Shoot',d:'Now tap SHOOT, then an orange player you can see. The number is your chance to hit him.',done:()=>alive(BLUE).some(u=>u.order&&u.order.target)},
+  {t:2,k:'Lanes, bunkering, gear',d:'LANE watches a line and shoots anyone who runs through it. BUNKER rushes a pinned player. UNIT shows his gear, air, snacks and SPRAY.',done:()=>COACH._skip},
+  {t:2,k:'End the turn',d:'Tap NEXT. Your players act, then theirs. Hit all five or hang the flag to win the point. You\'re ready.',done:()=>state!=='plan'}];
+let coachI=0,coachTimer=null;
+function coachOn(){return M&&!M.vs&&(M.train||!(S.opt&&S.opt.coach))}
+function coachStart(){if(!coachOn())return;if(coachTimer)return;coachI=0;coachTimer=setInterval(coachTick,350);coachTick()}
+function coachEnd(){clearInterval(coachTimer);coachTimer=null;S.opt=S.opt||{};S.opt.coach=1;save();const c=$('coach');if(c)c.remove()}
+function coachTick(){if(!M||state==='over'||!coachOn()){if(!M||state==='over'){clearInterval(coachTimer);coachTimer=null;const c=$('coach');if(c)c.remove()}return}
+  if(coachI>=COACH.length)return coachEnd();const st=COACH[coachI],tn=turn===1?1:2;
+  const cEl=$('coach'),seen=cEl&&cEl.dataset.i===String(coachI)&&!cEl.hidden?Date.now()-(+cEl.dataset.t||0):0;
+  if(st.t===tn&&state==='plan'&&(seen>1500||COACH._skip)&&st.done()){COACH._skip=false;coachI++;sfx('pin');return coachTick()}
+  if(st.t<tn){coachI++;return coachTick()}
+  const show=st.t===tn&&state==='plan';let c=$('coach');if(!show){if(c)c.hidden=true;return}
+  if(!c){c=document.createElement('div');c.id='coach';document.body.appendChild(c)}c.hidden=false;
+  if(c.dataset.i!==String(coachI)){c.dataset.i=coachI;c.dataset.t=Date.now();const manual=st.done.toString().includes('_skip');
+    c.innerHTML=`<div class="coachP">CR</div><div class="coachT"><div class="coachK">COACH RAY · TRAINING ${coachI+1}/${COACH.length}</div><b>${st.k}</b><p>${st.d}</p><div class="coachB"><button class="btn sm" data-c="skip">Skip training</button><button class="btn sm" data-c="gl">Glossary</button>${manual?'<button class="btn sm pri" data-c="next">Got it</button>':''}</div></div>`;
+    c.querySelector('[data-c=skip]').onclick=coachEnd;c.querySelector('[data-c=gl]').onclick=showGlossary;const nx=c.querySelector('[data-c=next]');if(nx)nx.onclick=()=>{COACH._skip=true;coachTick()}}}
+function coachStep(i){if(i>=99)return coachEnd();coachStart()}
 function coachStep(i){S.opt=S.opt||{};if(S.opt.coach||i>=COACH.length){S.opt.coach=1;save();const c=$('coach');if(c)c.remove();return}
   let c=$('coach');if(!c){c=document.createElement('div');c.id='coach';document.body.appendChild(c)}
   c.innerHTML=`<div class="coachK">HOW TO PLAY · ${i+1} of ${COACH.length}</div><b>${COACH[i][0]}</b><p>${COACH[i][1]}</p><div class="coachB"><button class="btn sm" data-c="skip">Skip</button><button class="btn sm" data-c="gl">Glossary</button><button class="btn sm pri" data-c="next">${i===COACH.length-1?'Play':'Next'}</button></div>`;
@@ -1595,8 +1632,8 @@ function missBall(sh,tg){
 }
 // pit condition in the match: dirty markers jam, wet or cold paint breaks in the barrel (Unity: MarkerCondition)
 const myKit=(u,k)=>!UNIFORM&&u.team===BLUE&&!(M&&M.vs)&&hasKit(k);
-function jamCheck(u){const c=u.cond||{clean:92};let p=Math.max(0,72-c.clean)/240;if(myKit(u,'orings'))p*=.6;if(myKit(u,'toolkit'))p*=.8;if(myKit(u,'battery')&&!u.st.pump)p*=.85;
-  if(rnd()<p){floatText(u.x,u.z,'JAMMED!','#ff9a3a');shout(u,'jam',true);return true}return false}
+function jamCheck(u){if(u.jam)return true;const c=u.cond||{clean:92};let p=.006+Math.max(0,80-c.clean)/240+(WX==='rain'?.01:0)+(!UNIFORM&&u.team===BLUE&&M&&M.paintG==='field'?.012:0);if(M&&M.train&&u.team===BLUE)p=0;if(myKit(u,'orings'))p*=.6;if(myKit(u,'toolkit'))p*=.8;if(myKit(u,'battery')&&!u.st.pump)p*=.85;
+  if(rnd()<p){u.jam=true;u.jamFix=false;floatText(u.x,u.z,'JAMMED!','#ff9a3a');shout(u,'jam',true);drawTag(u);if(u.team===BLUE)toast(`#${u.num} ${u.name} jammed. He fixes it next turn and can still move.`,'g');return true}return false}
 function breakCheck(u){if(u.broken)return;const c=u.cond||{clean:92},W=WEATHER[WX];let wx=W.brk;if(WX==='rain'&&(myKit(u,'raincover')))wx/=2;if(WX==='rain'&&u.team===BLUE&&M.mods&&M.mods.poncho)wx/=2;if(WX==='snow'&&myKit(u,'warmer'))wx/=2;
   let p=.01+Math.max(0,100-c.clean)/1300+wx;if(u.team===BLUE&&!M.vs&&!UNIFORM)p*=(PAINT_GR[M.paintG]||PAINT_GR.tour).brk;
   if(rnd()<p){u.broken=true;floatText(u.x,u.z,'BALL BREAK','#ffe02e');shout(u,'squeegee',true);const sq=u.team!==BLUE||M.vs||UNIFORM||hasKit('squeegee');if(sq)after(1.6,()=>{if(u.broken&&u.alive){u.broken=false;floatText(u.x,u.z,'SQUEEGEED','#a9fff2')}})}}
@@ -1609,7 +1646,7 @@ function volley(u,t,n,hitCb,sure){
   next();
 }
 // the decisive shot for one activation
-function resolveShot(u,forced,ow){if(turn===1)return;if(!ow&&u.order&&u.order.arrive==='dive'&&u.moved)return;
+function resolveShot(u,forced,ow){if(turn===1)return;if(u.jam){floatText(u.x,u.z,'JAMMED','#ff9a3a');return}if(!ow&&u.order&&u.order.arrive==='dive'&&u.moved)return;
   if(!u.alive||u.reloadT>0&&!ow)return;if(!ow&&u.team!==phase)return;if(M&&M.vs&&phase===RED)return;if(!hasPaint(u)){shout(u,'dry');return}
   const t=forced||pickTarget(u,u.order.target);if(!t)return;const c=chance(u,t,{focus:u.order.target===t,ow:!!ow,inLane:ow==='lane'});if(!c)return;
   const sp=!ow&&u.order&&u.order.spray&&!u.st.pump;if(sp)floatText(u.x,u.z,'SPRAY','#ffe02e');
@@ -1759,7 +1796,8 @@ function startPoint(){
   brkRun=false;brkCleanup();
   after(1.6,()=>{phase=BLUE;startPlan()});
 }
-function startTeamTurn(team){if(state==='pointover'||state==='over')return;phase=team;if(team===BLUE)startPlan();else beginOtherPhase()}
+function startTeamTurn(team){if(state==='pointover'||state==='over')return;phase=team;
+  for(const u of units)if(u.team===team&&u.alive&&u.jam){if(u.jamFix){u.jam=false;u.jamFix=false;floatText(u.x,u.z,'FIXED','#8cff3d')}else{u.jamFix=true;floatText(u.x,u.z,'FIXING JAM','#ff9a3a')}}if(team===BLUE)startPlan();else beginOtherPhase()}
 function awardPoint(team,why){
   if(state==='pointover'||state==='over')return;state='pointover';actQ=[];actCur=null;M.score[team]++;sfx('whistle');sfx('horn');crowdCheer(1.4);voiceOnPoint(team);
   $('sB').textContent=M.score[0];$('sR').textContent=M.score[1];
@@ -1787,7 +1825,7 @@ function selectUnit(u){const ch=sel!==u;sel=u;mode='move';if(ch&&u&&state==='pla
 function phaseLabel(t,col){$('phase').innerHTML=`<b style="color:${col}">${t}</b><span id="turnTxt">Point ${M?M.point:1} · ${turn===1?'Breakout':'Turn '+turn}</span>`}
 
 function startPlan(){
-  if(!(S.opt&&S.opt.coach)&&M&&!M.vs&&turn===1)setTimeout(()=>coachStep(0),600);
+  setTimeout(coachStart,600);
   state='plan';phase=BLUE;cam.follow=null;endingTurn=false;
   for(const u of alive(BLUE)){u.moved=false;u.fired=false;u.acted=false;u.owArmed=false;u.order={};u.supp=u.suppNext;u.suppNext=false;drawTag(u)}
   if(turn>1)mp[BLUE]=Math.min(MP_CAP,mp[BLUE]+income(BLUE));
@@ -1837,7 +1875,7 @@ function updExec(dt){
   if(M.vs&&phase===RED)return;            // opponent's client resolves their turn
   for(const u of units){
     // run-and-gun: once per run a runner who sees someone gets a real shot off
-    if((turn>1||(brkRun&&!M.vs))&&u.moving&&u.rgT!=null&&u.alive){u.rgT-=dt;if(u.rgT<=0){u.rgT=null;const t=pickTarget(u);if(t){const c=chance(u,t,{run:true});if(c&&rnd()*100<c.ch*(brkRun?.55:1)){pending++;volley(u,t,3,l=>{pending--;if(l&&t.alive){eliminate(t,u);floatText(u.x,u.z,'RUN AND GUN!','#ffe02e')}})}}}}
+    if((turn>1||(brkRun&&!M.vs))&&u.moving&&u.rgT!=null&&u.alive){u.rgT-=dt;if(u.rgT<=0){u.rgT=null;const ar=u.order&&u.order.arrive,t=ar==='dive'||u.jam?null:pickTarget(u);if(t){const c=chance(u,t,{run:true});if(c&&rnd()*100<c.ch*(brkRun?.55:1)*(ar==='slide'?.5:1)){pending++;volley(u,t,3,l=>{pending--;if(l&&t.alive){eliminate(t,u);floatText(u.x,u.z,'RUN AND GUN!','#ffe02e')}})}}}}
     if(!u.alive)continue;if(u===actCur)u.actT+=dt;
     if(u.order&&u.order.bunker&&u.moving&&!u.bkDone&&u.order.bunker.alive&&hyp(u.x-u.order.bunker.x,u.z-u.order.bunker.z)<1.9){u.bkDone=true;u.resolved=true;u.resolvedAt=execT;resolveBunker(u,u.order.bunker)}
     if(u.resolveAt!=null&&u.resolveAt!=='wait'&&!u.resolved){if(u.resolveAt==='arrive'){if(!u.moving)u.resolveAt=execT+.25+rnd()*.3}else if(execT>=u.resolveAt){u.resolved=true;u.resolvedAt=execT;if(u.order.bunker)resolveBunker(u,u.order.bunker);else resolveShot(u)}}
@@ -1979,7 +2017,7 @@ function brkCountdown(){
     tick()};
   if(brkRef)brkWalk(brkRef,-HX+3.5,0,start);else start();
 }
-function brkGo(){
+function brkGo(){for(const e of alive(RED)){if(e.order&&e.order.path&&!e.order.arrive){const r=rnd();e.order.arrive=r<.2?'dive':r<.5?'slide':'run'}}
   state='exec';phase=BLUE;brkRun=true;execT=0;phaseT=0;actQ=[];actCur=null;pending=0;endingTurn=true;sel=null;
   phaseLabel('BREAKOUT','#38c8ff');banner('BREAKOUT!','#ff3fa4','Everyone runs. Paint is live.');
   for(const u of alive(BLUE).concat(alive(RED))){const o=u.order||{};if(!o.path||!o.path.length)continue;
@@ -2084,7 +2122,7 @@ $('bSnd').onclick=()=>{initAudio();if(!muted&&!voices){voices=true}else if(voice
 $('bQuit').onclick=()=>{if(!M||state==='over')return;modal('Leave match?',M.vs?'You will forfeit this head-to-head.':'You will forfeit this match.',[['Keep playing',null],['Forfeit',()=>{if(M.vs)netForfeit();M.score[1]=M.race;endMatch(false)},'pri']])};
 $('info').addEventListener('click',e=>{if(e.target.closest('.clr')&&sel&&state==='plan'&&!sel.acted){sel.order={};mode='move';updateUI();drawOrders();return}
   const ab=e.target.closest('[data-arr]');if(ab&&sel&&state==='plan'&&!sel.acted&&sel.order.path){e.stopPropagation();const k=ab.dataset.arr,o=sel.order;o.arrive=k;
-    if(k==='dive'&&o.target){o.target=null;toast(`#${sel.num} dives in: no shot this turn, much harder to hit`,'b')}else toast(k==='slide'?`#${sel.num} slides in: harder to hit on the way, -6 aim if he shoots`:k==='dive'?`#${sel.num} dives in: no shot this turn, much harder to hit`:`#${sel.num} runs in`,'b');sfx('pin');updateUI();drawOrders()}});
+    if(k==='dive'&&o.target){o.target=null;toast(`#${sel.num} dives in: no shot this turn, much harder to hit`,'b')}else toast(k==='slide'?`#${sel.num} slides in: harder to hit, but shoots half as much on the run`:k==='dive'?`#${sel.num} dives in: much harder to hit, no shots on the run or this turn`:`#${sel.num} runs in: full speed, shoots on the run`,'b');sfx('pin');updateUI();drawOrders()}});
 
 // ---------- order previews
 const ordGeo=new THREE.BufferGeometry();ordGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(9000),3));ordGeo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(9000),3));
@@ -2139,7 +2177,7 @@ function updateUI(){
     if(s.acted)inf.innerHTML=`<div><span class="nm">#${s.num} ${esc(s.name)}</span> already went this turn.<br>Pick another player, or END TURN.</div>`;
     else{let ord=o.ow?'holding a lane':o.bunker?`bunkering #${o.bunker.num} (${bunkerOdds(s,o.bunker,o.dest).win}%)`:o.path?`running ${yd(pathLen(s.x,s.z,o.path))} yd${o.flag?' for the flag':''}`:'holding';if(o.target&&!o.bunker)ord+=(o.spray?', spraying #':', shooting #')+o.target.num;else if(o.spray)ord+=', spraying';if(o.path&&o.target&&!o.bunker)ord='run and gun: '+ord;if(o.path&&!o.bunker&&o.arrive&&o.arrive!=='run')ord=ord.replace('running',o.arrive==='slide'?'sliding':'diving');if(o.reload)ord+=', reloading';
       const hint=mode==='lane'?'tap the field where the lane should point':mode==='bunker'?'tap the player to rush their bunker':mode==='target'?'tap near the player to shoot':'tap the field to move (tap the flag to grab it), then GO';
-      inf.innerHTML=`<div><span class="nm">#${s.num} ${esc(s.name)}</span> <b style="color:${s.hopper<s.cap*.25?'#ff6a5a':'#ffe02e'}">${s.hopper} balls · ${s.pods} pods</b>${(a=>a==null?'':` <b style="color:${a<.25?'#ff6a5a':a<.5?'#ffb03a':'#7fe8ff'}">· air ${Math.round(a*100)}%</b>`)(s.air==null?null:s.air/(s.airMax||400))}<br>${ROLES[s.role].name} · ${w.name} · <b>${ord}</b>${bkNote(s)?` · <b style="color:#ffb03a">${bkNote(s)}</b>`:''} · ${hint}${s.order.path&&!s.order.bunker&&!s.acted&&state==='plan'?`<span class="arrv">${['run','slide','dive'].map(k=>`<button data-arr="${k}" class="${(s.order.arrive||'run')===k?'on':''}">${k.toUpperCase()}</button>`).join('')}</span>`:''}</div><button class="clr">Clear</button>`}}
+      inf.innerHTML=`<div><span class="nm">#${s.num} ${esc(s.name)}</span> <b style="color:${s.hopper<s.cap*.25?'#ff6a5a':'#ffe02e'}">${s.hopper} balls · ${s.pods} pods</b>${(a=>a==null?'':` <b style="color:${a<.25?'#ff6a5a':a<.5?'#ffb03a':'#7fe8ff'}">· air for ${s.air} shots</b>`)(s.air==null?null:s.air/(s.airMax||400))}${s.jam?' <b style="color:#ff9a3a">· JAMMED</b>':''}<br>${ROLES[s.role].name} · ${w.name} · <b>${ord}</b>${bkNote(s)?` · <b style="color:#ffb03a">${bkNote(s)}</b>`:''} · ${hint}${s.order.path&&!s.order.bunker&&!s.acted&&state==='plan'?`<span class="arrv">${['run','slide','dive'].map(k=>`<button data-arr="${k}" class="${(s.order.arrive||'run')===k?'on':''}">${k.toUpperCase()}</button>`).join('')}</span>`:''}</div><button class="clr">Clear</button>`}}
   else inf.textContent='Tap a player.';
   for(const r of rosterEls){const u=r.u;r.b.classList.toggle('sel',sel===u);r.b.classList.toggle('out',!u.alive);r.b.classList.toggle('done',u.alive&&u.acted);r.ab.firstChild.style.width=(u.alive?u.hopper/u.cap*100:0)+'%';
     r.st.textContent=!u.alive?'OUT':u.acted?'done':u.order.bunker?'bunker':u.order.ow?'lane':u.order.path?'move':u.order.target?'shoot':u.hasFlag?'FLAG':u.supp?'pinned':'ready'}
@@ -2286,7 +2324,7 @@ function howTo(){modal('HOW TO PLAY',h(`<ul class="how">
   <li data-n="5"><b>The breakout.</b> Both teams set a run for all 5 players in secret, tap READY, and the ref counts down 10 seconds. On the whistle all 10 run at once and paint is live. <b>Movement points.</b> The breakout is free. You start with 20; each move after costs 1 to 5 by distance. You earn 5 a turn, <b>+10 for every elimination</b>, and <b>+10 a minute for each control circle</b> (A, B, C) you hold.</li>
   <li data-n="6"><b>Paint runs out.</b> Players pour pods into their hoppers on their own when they run low. SPRAY dumps paint fast for one turn: wider shots, two chances to hit, and it usually pins. Gear changes speed, range and rate of fire, so customise in TEAM.</li>
   <li data-n="7"><b>Two teams.</b> Your <b>tournament team</b> plays ranked events on sup-air turf. Your <b>rec team</b> plays casual hyperball and woods games with slower markers. Switch in TEAM.</li>
-  <li data-n="8"><b>The pits.</b> Games are called every 5 minutes. Between games, fill tanks, buy paint, clean markers and feed tired players. Dirty markers jam, and wet or cold paint breaks in the barrel.</li></ul>`),[['Glossary',()=>setTimeout(showGlossary,50)],['Replay tutorial',()=>{S.opt=S.opt||{};S.opt.coach=0;save();toast('The tutorial plays at the start of your next match','g')}],['GOT IT',null,'pri']])}
+  <li data-n="8"><b>The pits.</b> Games are called every 5 minutes. Between games, fill tanks, buy paint, clean markers and feed tired players. Dirty markers jam, and wet or cold paint breaks in the barrel.</li></ul>`),[['Glossary',()=>setTimeout(showGlossary,50)],['Replay training',()=>{S.opt=S.opt||{};S.opt.coach=0;S.opt.trained=0;save();toast('Your next Rec game is a training match with Coach Ray','g')}],['GOT IT',null,'pri']])}
 
 // ---------- TEAM
 function hqTeam(B){
@@ -2412,12 +2450,12 @@ function loDraw(){const o=LO.o,el=$('lo'),stg=o.kind==='stage',team=o.kind==='te
     <div class="lo-scroll" id="loScroll"><div class="lo-hero"><div class="lo-stage" id="loStage"></div><div class="lo-side"><div class="lo-id"><b id="loNm"></b><span id="loRole"></span></div><div class="lo-bars" id="loBars"></div></div><div class="lkx" id="loX"></div></div>
       <div class="lo-tabs" id="loTabs"><button data-t="gear">GEAR</button><button data-t="look">LOOK</button></div><div id="loSlots"></div>
       <p class="lo-note">${o.kind==='rec'?'Rec rule: fire rate is capped at 8 balls a second. ':''}Stats come from each player's gear, build, level and role. Starter gear is free for every player. Anything else is one copy per purchase: buy 2 of a barrel and two players can carry it. Tournaments and online play put everyone on the same standard kit.</p></div>
-    <div class="lo-foot"><button class="btn sm" id="loStd">Starter kit</button><button class="btn pri" id="loGo">${team?'DONE':ico('play')+'START MATCH'}</button></div>
+    <div class="lo-foot"><button class="btn sm" id="loStd">Best available</button><button class="btn pri" id="loGo">${team?'DONE':ico('play')+'START MATCH'}</button></div>
     <div class="lo-pick" id="loPick" hidden></div><div class="lo-msg" id="loMsg"></div>`;
   const loDone=()=>{if(stg){try{stageTeam();stRefresh()}catch(e){}}else renderHQ()};
   $('loBack').onclick=()=>{closeLoadout();if(team)loDone();else if(o.onBack)o.onBack()};
   $('loGo').onclick=()=>{closeLoadout();if(team)loDone();else if(o.onGo)o.onGo()};
-  $('loStd').onclick=()=>{const p=LO.sel;for(const c of CATS)p[CATK[c]]=STARTER[c];save();sfx('pin');loMsg(`${p.name} is back on starter gear.`);loUnit();loSlots()};
+  $('loStd').onclick=()=>{const p=LO.sel;let n=0;for(const c of CATS){const k=CATK[c],cur=GEAR[c][p[k]];let best=cur;for(const it of Object.values(GEAR[c]))if((it.id===p[k]||gearFree(c,it.id,p)>0)&&(!best||(it.q||0)>(best.q||0)))best=it;if(best&&best.id!==p[k]){p[k]=best.id;n++}}save();sfx('pin');loMsg(n?`${p.name} now has the best gear you have spare (${n} change${n>1?'s':''}).`:`${p.name} already has the best gear you have spare.`);loUnit();loSlots()};
   $('loTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{LO.tab=b.dataset.t;loSlots()});
   loStrip();loUnit();loSlots()}
 function loStrip(){const st=$('loStrip');st.innerHTML='';const starters=S.lineup||[];
@@ -2498,8 +2536,9 @@ function hqShop(B){
     c.querySelector('button').onclick=()=>modal('Demo purchase',`This would charge ${pk.price}. In this demo it's free: add ${fmt(pk.cr)} credits?`,[['Cancel',null],['ADD CREDITS',()=>{S.credits+=pk.cr;save();sfx('cash');renderHead();toast(`+${fmt(pk.cr)} credits`,'g')},'pri']]);crp.appendChild(c)});
   // gear store (Unity: StoreCatalog view over GearDB, purchases go to the shared inventory)
   const gc=$('gcats'),gg=$('ggrid');CATS.forEach(c=>{const b=document.createElement('button');b.className='chipT'+(shopCat===c?' on':'');b.textContent=CAT_NAME[c];b.onclick=()=>{shopCat=c;gc.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawGear()};gc.appendChild(b)});
-  function drawGear(){gg.innerHTML='';const c=shopCat,dv=divOf(S.rp).i;Object.values(GEAR[c]).sort((a,b)=>(a.gold?1:0)-(b.gold?1:0)||a.req-b.req||a.cost-b.cost).forEach(it=>{const n=gearOwned(c,it.id),fr=n===Infinity,gp=goldPrice(it),lock=!it.gold&&it.req>dv;
-    const b=h(`<div class="it buy shopit qcard ${n>0&&!fr?'own':''} ${lock?'lock':''}">${c==='marker'?`<div class="mk">${markerSVG(it.id)}</div>`:''}<b>${esc(it.name)}</b><small>${esc(itemExtra(c,it))}</small><span class="pr">${fr?'FREE · STARTER GEAR':lock?`${ico('lock')} Unlocks at ${esc(DIVS[it.req].n)}`:n?`You have ${n}`:it.gold?'Gold item':'Not owned'}</span><div class="qrow"></div></div>`).firstChild;
+  function drawGear(){gg.innerHTML='';const c=shopCat,dv=divOf(S.rp).i,bestQ=Math.max(0,...Object.values(GEAR[c]).filter(i=>gearOwned(c,i.id)>0).map(i=>i.q||0));let lastReq=-1;Object.values(GEAR[c]).sort((a,b)=>(a.gold?1:0)-(b.gold?1:0)||a.req-b.req||a.cost-b.cost).forEach(it=>{const n=gearOwned(c,it.id),fr=n===Infinity,gp=goldPrice(it),lock=!it.gold&&it.req>dv;
+    {const key=it.gold?99:it.req;if(key!==lastReq){lastReq=key;gg.append(h(`<div class="tentH">${it.gold?'Gold items':esc(DIVS[it.req]?DIVS[it.req].n:'Division')}${!it.gold&&it.req>dv?' · locked':''}</div>`))}}
+    const b=h(`<div class="it buy shopit qcard ${n>0&&!fr?'own':''} ${lock?'lock':''}">${c==='marker'?`<div class="mk">${markerSVG(it.id)}</div>`:''}<b>${esc(it.name)}</b><small>${esc(itemExtra(c,it))}</small><span class="pr">${fr?'FREE · STARTER GEAR':lock?`${ico('lock')} Unlocks at ${esc(DIVS[it.req].n)}`:n?`You have ${n}`:it.gold?'Gold item':'Not owned'}</span>${fr?'':vsTag((it.q||0)-bestQ).replace('BETTER','BETTER THAN YOURS').replace('WORSE','WORSE THAN YOURS').replace('SAME','SAME AS YOURS')}<div class="qrow"></div></div>`).firstChild;
     const row=b.querySelector('.qrow');
     if(fr){row.remove();b.onclick=()=>toastHQ(`${it.name} is starter gear: free for every player. Assign it in TEAM, LOADOUT.`)}
     else if(lock){const g=h(`<button class="btn sm">${ico('gem')} ${gp} G early</button>`).firstChild;row.append(g);
@@ -2665,8 +2704,10 @@ function launch(kind,opp,str,race,fid,boost,resume,G){
   const on=Object.keys(boost).map(k=>BOOSTS[k].name);if(on.length&&!resume)setTimeout(()=>toast('Boosts on: '+on.join(', '),'g'),3200);
   const tint=resume?resume.tint:G.tint|0,wx=resume?resume.wx:G.wx||'sun';
   const oppT=resume?resume.oppT:{name:opp.name,c1:opp.c1,c2:opp.c2,pat:kind==='rec'?5:Math.floor(rnd()*4),players:kind==='rec'?recRoster(str):aiRoster(str)};
+  if(!UNIFORM&&!resume)mirrorTeam(oppT.players,mine,Math.max(0,(str|0)-1));
+  const train=kind==='rec'&&!resume&&!(S.opt&&S.opt.trained);
   S.live={kind,opp,str,race,fid,boost,tint,wx,oppT,mods,score:resume?resume.score:[0,0]};save();
-  startMatch({mode:kind,paintG:UNIFORM?null:paintLoad(),field:fid,tint,wx,race,mods,aiAdj:UNIFORM?({easy:-8,normal:0,hard:6}[S.diff||'normal']||0)+(kind==='tour'?[3,4,5,6,7,9][clamp(str|0||1,1,6)-1]:0):[-15,-12,-9,-6,-3,0][clamp(str,1,6)-1]+({easy:-7,normal:0,hard:6}[S.diff||'normal']||0),blueAdj:UNIFORM?((S.diff||'normal')==='easy'?6:0):9,easy:!UNIFORM||(S.diff||'normal')==='easy',aiAgg:(str-3)*.08-.12,aiIQ:kind==='tour'?Math.min(.95,.5+.08*(str|0||1)):.35,score:S.live.score,boost,
+  startMatch({mode:kind,paintG:UNIFORM?null:paintLoad(),field:fid,tint,wx,race,mods,train:train,aiAdj:train?-24:UNIFORM?({easy:-8,normal:0,hard:6}[S.diff||'normal']||0)+(kind==='tour'?[3,4,5,6,7,9][clamp(str|0||1,1,6)-1]:0):[-15,-12,-9,-6,-3,0][clamp(str,1,6)-1]+({easy:-7,normal:0,hard:6}[S.diff||'normal']||0),blueAdj:UNIFORM?((S.diff||'normal')==='easy'?6:0):9,easy:!UNIFORM||(S.diff||'normal')==='easy',aiAgg:(str-3)*.08-.12,aiIQ:kind==='tour'?Math.min(.95,.5+.08*(str|0||1)):.35,score:S.live.score,boost,
     teams:[{name:S.team.name,c1:S.team.c1,c2:S.team.c2,pat:S.team.pat,players:mine},oppT],
     onEnd:res=>{S.live=null;afterMatch(kind,res,opp,str,boost)}});
 }
@@ -2679,6 +2720,8 @@ function myCfgs(kind,boost,resume,wx){boost=boost||{};const pg=paintLoad(),gr=PA
     if(!UNIFORM){const tk=GEAR.tank[p.tank]||{};if(tk.gas==='co2'){c.stats.aim-=1;if(wx==='snow'){c.stats.air=Math.round(c.stats.air*.6);c.stats.aim-=3}c.fullAir=c.stats.air}
       c.stats.aim+=gr.acc;c.stats.air=Math.max(20,Math.round((c.stats.air||200)*cd.air));c.cond={clean:cd.clean,energy:cd.energy}}
     const full=c.stats.cap+c.stats.pods*c.stats.podCap;if(!resume&&!UNIFORM&&paint<full){const pods=clamp(Math.floor((paint-c.stats.cap)/c.stats.podCap),0,c.stats.pods);c.stats.pods=pods}paint-=c.stats.cap+c.stats.pods*c.stats.podCap;return c})}
+// equal capability (Unity: MatchBalancer): in Rec and Story the other team plays with your team's stats, plus a small step per level
+function mirrorTeam(their,mine,step){their.forEach((c,i)=>{const m=mine[i%mine.length].stats;c.stats={...m,aim:m.aim+step*2,range:m.range+step,move:m.move+(step>=3?1:0)};c.fullAir=m.air||200})}
 function recRoster(str){if(UNIFORM)return aiRoster(str);return aiRoster(str).map(c=>{c.marker=pick(REC_MARK);c.gear.marker=c.marker;c.gear.jersey=pick(REC_JS);c.stats.rof=Math.min(c.stats.rof,8);c.stats.aim-=2;c.mask=pick(['#2e5b3a','#c0a060','#14171c']);return c})}
 function resumeLive(){const L=S.live;if(!L)return;initAudio();useSquad(L.kind==='rec'?'rec':'tour');launch(L.kind,L.opp,L.str,L.race,L.fid,L.boost,L)}
 function forfeitLive(){const L=S.live;if(!L)return;S.live=null;afterMatch(L.kind,{win:false,score:[L.score[0],L.race],elims:[0,0],hangs:[0,0],players:[],used:0,units:[]},L.opp,L.str,L.boost)}
@@ -2694,6 +2737,7 @@ function afterMatch(kind,res,opp,str,boost){
   for(const r of res.players){const p=byId(r.pid);if(!p)continue;p.st.games++;p.st.elims+=r.elims;const gain=(20+15*r.elims+(res.win?25:0)+(r.hung?20:0))*(boost.xp?2:1);const up=addXP(p,gain);if(up)ups.push(`#${p.num} ${esc(p.name)} reached level ${p.lvl}`)}
   S.stats.elims+=res.elims[0];S.stats.hangs+=res.hangs[0];S.stats.pw+=res.score[0];S.stats.pl+=res.score[1];if(res.win)S.stats.w++;else S.stats.l++;
   if(kind==='rec')wearAfter(res);
+  if(kind==='rec'&&M&&M.train){S.opt=S.opt||{};S.opt.trained=1}
   if(kind==='rec'){const R=recState();R.games++;cr=res.win?40+R.round*12:18;rp=res.win?6+Math.min(6,R.round):1;if(res.win){R.wins++;R.round++;R.best=Math.max(R.best,R.round-1);extra=`On to round ${R.round}: a new team is up next.`}else extra=`Round ${R.round} again. A different team steps up.`;R.next=null;R.nextCall=nextSlot(Date.now());recState()}
   else if(kind==='tour'&&S.ev){const T=evT(),out=evAfter(res);cr=Math.round(T.prize*(res.win?.04:.012));rp=res.win?Math.round(T.rp*.06):-Math.round(T.rp*.03);
     if(out){const pl=placePrize(out.place);extra=out.cutAt?`Finished ${ord(out.place)}. The cut to ${out.cutAt==='prelim'?'semis was 12':'finals was 4'}.`:out.place===1?'You won the event!':`Finished ${ord(out.place)} in the finals.`;title=out.place===1?'CHAMPIONS!':title}
@@ -2933,14 +2977,15 @@ function stRefresh(){const c=$('stCr');if(c)c.textContent=fmt(S.credits);drawStT
 function itemBtn(k,p,onDone){const it=ITEMS[k],own=it.cat==='kit'&&hasKit(k),q=S.items[k]|0,ready=it.cat==='prep'&&S.prep[k];const use=p&&(it.cat==='food'||it.cat==='clean');
   const b=h(`<button class="it buy ${own||ready?'own':''}"><b>${esc(it.n)}</b><small>${esc(it.d)}</small><span class="pr">${own?'OWNED':ready?'READY':use?(q?`Use on ${esc(p.name)} · have ${q}`:`${it.cr} CR · use on ${esc(p.name)}`):it.cr+' CR'+(q?` · have ${q}`:'')}</span></button>`).firstChild;
   b.onclick=()=>{if(own||ready)return;if(use){if(!q&&!buyItem(k))return;useItem(k,p);sfx('pour');toast(`${p.name}: ${it.d}${it.cat==='food'?` · fueled: +${p.fed} move, +${p.fed*2} aim next game`:''}`,'g')}else if(!buyItem(k))return;stRefresh();if(onDone)onDone()};return b}
-function gearGrid(cats,p){const g=document.createElement('div');g.className='itgrid';const div=divOf(S.rp).i;
-  cats.forEach(c=>Object.values(GEAR[c]).filter(it=>!it.gold&&it.req<=div+1).sort((a,b)=>a.req-b.req||a.cost-b.cost).forEach(it=>{const n=gearOwned(c,it.id),fr=n===Infinity,left=gearFree(c,it.id,p),on=p&&p[CATK[c]]===it.id,lock=it.req>div;
-    const b=h(`<div class="it buy qcard ${n>0&&!fr?'own':''} ${lock?'lock':''}"><b>${esc(it.name)}</b><small>${CAT_NAME[c]} · ${esc(itemExtra(c,it))}</small><span class="pr">${on?'ON '+esc(p.name):fr?'FREE · STANDARD':lock?'Unlocks at '+esc(DIVS[it.req].n):`Have ${n} · ${fmt(it.cost)} CR each`}</span><div class="qrow"></div></div>`).firstChild;
+function vsTag(d){return d>.4?'<span class="vs up">▲ BETTER</span>':d<-.4?'<span class="vs dn">▼ WORSE</span>':'<span class="vs eq">= SAME</span>'}
+function gearGrid(cats,p){const g=document.createElement('div');g.className='itgrid';const div=divOf(S.rp).i,base=p?statScore(pStats(p,S.fac)):0;
+  cats.forEach(c=>{if(cats.length>1)g.append(h(`<div class="tentH">${CAT_NAME[c]}</div>`));Object.values(GEAR[c]).filter(it=>!it.gold&&it.req<=div+1).sort((a,b)=>a.req-b.req||a.cost-b.cost).forEach(it=>{const n=gearOwned(c,it.id),fr=n===Infinity,left=gearFree(c,it.id,p),on=p&&p[CATK[c]]===it.id,lock=it.req>div;
+    const b=h(`<div class="it buy qcard ${n>0&&!fr?'own':''} ${lock?'lock':''}"><b>${esc(it.name)}</b><small>${CAT_NAME[c]} · ${esc(itemExtra(c,it))}</small><span class="pr">${on?'ON '+esc(p.name):fr?'FREE · STARTER':lock?'Unlocks at '+esc(DIVS[it.req].n):`Have ${n} · ${fmt(it.cost)} CR each`}</span>${p&&!on?vsTag(statScore(pStats({...p,[CATK[c]]:it.id},S.fac))-base):''}<div class="qrow"></div></div>`).firstChild;
     const row=b.querySelector('.qrow'),put=()=>{p[CATK[c]]=it.id;stageTeam();save();sfx('pin');stRefresh()};
     if(p&&!on&&(fr||left>0)){const pb=h(`<button class="btn sm yl">Put on ${esc(p.name)}</button>`).firstChild;pb.onclick=put;row.append(pb)}
     if(!fr&&!lock){let q=1;const by=h(`<button class="btn sm tl"></button>`).firstChild;row.append(qtyEl(v=>{q=v;by.textContent=`${fmt(it.cost*q)} CR`}),by);
       by.onclick=()=>{const cost=it.cost*q;if(S.credits<cost){needCredits(cost,()=>{stRefresh()});return}S.credits-=cost;for(let i=0;i<q;i++)S.inv[c].push(it.id);sfx('cash');if(p&&!on&&left<=0)p[CATK[c]]=it.id,stageTeam();save();stRefresh()}}
-    if(!row.children.length)row.remove();g.append(b)}));return g}
+    if(!row.children.length)row.remove();g.append(b)})});return g}
 // - 1 + stepper; onQ(q) runs on every change (Unity: QuantityStepper)
 function qtyEl(onQ,max=9){const w=h(`<div class="qty"><button data-d="-1" aria-label="One less">−</button><b>1</b><button data-d="1" aria-label="One more">+</button></div>`).firstChild;let q=1;
   w.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();q=clamp(q+(+b.dataset.d),1,max);w.querySelector('b').textContent=q;onQ(q)});onQ(1);return w}
@@ -3452,8 +3497,8 @@ function startStoryMatch(id,ready){const c=stCh(id),s=ensureStory(),stg=s.stage[
   const fid=rotField('story_'+c.terrain,STORY_FIELDS[c.terrain]||[9]);
   storyEl().hidden=true;initAudio();
   startMatch({mode:'quick',paintG:paintLoad(),field:fid,tint:c.tint|0,wx:c.wx||(c.terrain==='woods_rain'?'rain':c.terrain==='snow'?'snow':'sun'),race:(G&&G.race)||c.race,mods:{},
-    aiAdj:adj,blueAdj:stChem(),easy:diff==='easy'||S.diff==='easy',aiAgg:O.agg||0,aiIQ:Math.min(.9,.35+id*.06),
-    teams:[{name:S.team.name,c1:S.team.c1,c2:S.team.c2,pat:S.team.pat,players:solo?[mine[0]]:mine},{name:O.name,c1:O.c1,c2:O.c2,pat:O.pat|0,players:storyRoster(O,solo)}],
+    aiAdj:adj-(id<=2?8:0),blueAdj:stChem(),easy:diff==='easy'||S.diff==='easy'||id<=2,aiAgg:O.agg||0,aiIQ:Math.min(.9,.35+id*.06),
+    teams:[{name:S.team.name,c1:S.team.c1,c2:S.team.c2,pat:S.team.pat,players:solo?[mine[0]]:mine},{name:O.name,c1:O.c1,c2:O.c2,pat:O.pat|0,players:(r=>{mirrorTeam(r,mine,Math.max(0,Math.floor((id-1)/2)));return r})(storyRoster(O,solo))}],
     story:{id,stage:stg,overshoot:G&&G.overshoot!=null?G.overshoot:(c.overshoot||0),pen:[0,0],flawless:false,fast:false},
     onEnd:res=>storyAfter(id,res)});
   if(c.tips)[[6,'HANK: Snap-shoot','Pop out, shoot, pop back in. Never stand in the open.'],[20,'HANK: Lanes','Set a lane on the break to catch runners.'],[34,'HANK: Bunker','When they\'re pinned, run them down. Bunkering wins points.']].forEach(([t,a,b])=>setTimeout(()=>{if(M&&M.story)banner(a,'#e8e1c8',b)},t*1000))}
