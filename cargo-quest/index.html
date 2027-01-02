@@ -163,7 +163,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .arNote{max-width:290px;font:600 14px/1.45 Nunito,sans-serif;color:#fff;margin-top:6px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 @media (prefers-reduced-motion:reduce){.arGrid,.arT,.arMsg span,.arSub i,.arMopG,.arB{animation:none}.arSub i{opacity:1}}
 </style><style>.duelCard{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin:0 0 10px;padding:14px;border-radius:18px;border:2px solid #7b2fd6;background:linear-gradient(135deg,#2a1450,#3a1a6b);color:#fff;cursor:pointer;font-family:Nunito,sans-serif}.duelCard:active{transform:scale(.98)}.duelCard .de{font-size:34px;width:44px;text-align:center;flex:none}.duelCard b{display:block;font:800 18px 'Baloo 2',Nunito;color:#fff}.duelCard small{display:block;font:600 12px Nunito;color:#cbb8f0;margin-top:2px}</style>
-<style>.fbn textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:10px;padding:8px;font:600 14px Nunito,sans-serif}.fbdone{opacity:.62}.fbdone p{text-decoration:line-through}.fbok{color:#12a37a}#fbPanel .fcats{display:flex;gap:6px}#fbPanel .fcats button{padding:5px 12px;border-radius:99px;background:#eef3f6;font:800 12.5px Nunito,sans-serif}#fbPanel .fcats .on{background:#11102a;color:#3ff2c8}</style></head>
+<style>.fbn textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:10px;padding:8px;font:600 14px Nunito,sans-serif}.fbdone{opacity:.62}.fbdone p{text-decoration:line-through}.fbok{color:#12a37a}#fbPanel .fcats{display:flex;gap:6px}#fbPanel .fcats button{padding:5px 12px;border-radius:99px;background:#eef3f6;font:800 12.5px Nunito,sans-serif}#fbPanel .fcats .on{background:#11102a;color:#3ff2c8}</style><style>#cm .shtop{padding-top:max(14px,calc(env(safe-area-inset-top) + 10px))}#cm .x{width:44px;height:44px;font-size:20px;background:rgba(255,255,255,.2)}.cmFoot{flex:none;padding:8px 14px calc(env(safe-area-inset-bottom) + 10px) 76px;background:linear-gradient(180deg,rgba(13,10,38,0),#0d0a26 35%)}.cmFoot button{width:100%;min-height:50px;border-radius:14px;background:linear-gradient(180deg,#9ff5f5,#19c3c3);color:#06384a;font:800 17px Nunito,sans-serif;box-shadow:0 4px 0 #0d8f94}#cmBody{flex:1;min-height:0;overflow-y:auto}</style><style>body:has(#sheet:not([hidden])) #fbBtn{top:calc(env(safe-area-inset-top) + 10px)!important;bottom:auto!important;left:auto!important;right:calc(env(safe-area-inset-right) + 10px)!important}</style></head>
 <body>
 <div id="app">
 
@@ -332,6 +332,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #dom[hidden]{display:none}
 #pBtns{display:flex;gap:8px;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);min-height:20px}
 #pBtns .btn{flex:1;position:relative;overflow:hidden;touch-action:none}#pBtns .btn.held{background:#e0453a;color:#fff;transform:translateY(3px)}
+#pBtns .btn.pad{font-size:30px;line-height:1;min-height:64px;background:linear-gradient(180deg,#9ff5f5,#19c3c3);color:#06384a}#pBtns .btn.pad.held{background:#11324a;color:#9ff5f5}#pBtns .btn[data-b=brake]{min-height:64px;font-size:17px}
 #pBtns .btn i{position:absolute;left:0;bottom:0;height:5px;background:rgba(0,0,0,.25)}
 </style>
 <div class="ph"><button class="x" id="pExit" aria-label="Leave quest"></button><div><b id="pTitle"></b><span id="pGoal"></span></div><button class="howb" id="pHow" aria-label="How to play"><svg viewBox="0 0 32 32" width="26" height="26"><path d="M8 3v27" stroke="#e9d9b8" stroke-width="2.6" stroke-linecap="round"/><circle cx="8" cy="3.5" r="2" fill="#ffd36b"/><path d="M9 6h17l-5 7 5 7H9z" fill="#fff"/><path d="M9 6h8v14H9z" fill="#2f86ff"/></svg></button><div class="tm" id="pTime"></div></div>
@@ -344,7 +345,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 <div id="shop" hidden><div class="shtop"><button class="x" id="shopX" aria-label="Close shop"></button><div><h2>Harbor Shop</h2><span class="mut2">Prototype · pretend purchases</span></div><div class="wallet" id="shopWallet"></div></div><nav class="stabs" id="shopTabs"></nav><div class="sgrid" id="shopBody"></div></div>
 <div id="xc" hidden><div class="shtop"><button class="x" id="xcX" aria-label="Close the exchange"></button><div><h2>Harbor Exchange</h2><span class="mut2">Prototype · simulated traders</span></div><div class="wallet" id="xcWallet"></div></div><nav class="stabs" id="xcTabs"></nav><div id="xcBody"></div></div>
 <div id="ckout" hidden></div><div id="cut" hidden></div><div id="rankUp" hidden></div><div id="fbPanel" hidden></div><button id="fbBtn" aria-label="Add a prototype note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-5 4v-4a3 3 0 0 1-1-2z" fill="#3ff2c8"/><path d="M8 8h8M8 11.5h5" stroke="#0b1218" stroke-width="2" stroke-linecap="round"/></svg></button><div id="adMock" hidden></div>
-<div id="cm" hidden><div class="shtop"><button class="x" id="cmX" aria-label="Close the market">✕</button><div><h2>Black Market</h2><span class="mut2" id="cmSub"></span></div><span class="chip coinGo" id="cmCoins" role="button" aria-label="Get coins in the Harbor Shop"></span></div><div class="cmtabs"><button data-cmt="auc" class="on">Auctions</button><button data-cmt="sell">Sell</button><button data-cmt="sold">Sold</button><button data-cmt="px">Prices</button><button data-cmt="col">Collectors</button><button data-cmt="cx">Codex</button></div><div id="cmBody"></div></div>
+<div id="cm" hidden><div class="shtop"><button class="x" id="cmX" aria-label="Close the market">✕</button><div><h2>Black Market</h2><span class="mut2" id="cmSub"></span></div><span class="chip coinGo" id="cmCoins" role="button" aria-label="Get coins in the Harbor Shop"></span></div><div class="cmtabs"><button data-cmt="auc" class="on">Auctions</button><button data-cmt="sell">Sell</button><button data-cmt="sold">Sold</button><button data-cmt="px">Prices</button><button data-cmt="col">Collectors</button><button data-cmt="cx">Codex</button></div><div id="cmBody"></div><div class="cmFoot"><button id="cmBack" aria-label="Back to the Harbor">← Back to Harbor</button></div></div>
 <div id="city" hidden><div class="cyhd"><button class="cyb" id="cyBack" aria-label="Back">‹</button><div class="cyt"><b id="cyName"></b><span id="cySub"></span></div><span class="chip coinGo" id="cyCoins" role="button" aria-label="Get coins in the Harbor Shop"></span><span class="chip" id="cyEp"></span></div><div class="cybody"><div id="cyView"></div><div id="cyPanel"></div></div></div>
 <div id="scrim" hidden></div>
 <div id="sheet" hidden></div>
@@ -938,8 +939,8 @@ const QT={
  fakes:{n:'Spot the Fakes',c:'#fff1d6',goal:p=>`Catch the counterfeit wrappers among ${p.n} on the belt`,stars:['Catch 70% of fakes','Catch 85%','Catch every fake, no mistakes']},
  cards:{n:'Hi-Lo Hustle',c:'#dff6ec',goal:p=>`Call ${p.need||6} cards right: will the next card be higher or lower? Three wrong calls and you're out`,stars:['Win with 1 chance left','Win with 2 chances left','Win without a wrong call']},
  dockw:{n:'Dock Wars',c:'#e3e9ff',duel:'dock',unit:v=>'$'+fmt(Math.round(v)),goal:p=>`Duel${p.opp?' '+p.opp:' a rival captain'}: split 6 crew across 3 docks for 7 rounds. Bigger crew takes the lot`,stars:['Win the duel','Win by 12% or more','Win by 35% or more']},
- contra:{n:'Contraband',c:'#fff0e0',duel:'contra',unit:v=>'$'+fmt(Math.round(v)),goal:p=>`Duel${p.opp?' '+p.opp:' a rival captain'}: smuggle and inspect crates for 10 rounds. Most cash wins`,stars:['Win the duel','Win by 12% or more','Win by 35% or more']},
- nmkt:{n:'Night Market',c:'#ffe6f6',duel:'market',unit:v=>'$'+fmt(Math.round(v)),goal:p=>`Duel${p.opp?' '+p.opp:' a rival trader'}: buy low and sell high for 3 minutes. Biggest net worth wins`,stars:['Win the duel','Win by 12% or more','Win by 35% or more']},
+ contra:{n:'Contraband',c:'#fff0e0',duel:'contra',unit:v=>'$'+fmt(Math.round(v)),goal:p=>`Smuggle 10 crates past${p.opp?' '+p.opp+'\'s':' the'} inspector and reach $3,000. Go Hot when Suspicion is low`,stars:['Win the duel','Win by 12% or more','Win by 35% or more']},
+ nmkt:{n:'Night Market',c:'#ffe6f6',duel:'market',unit:v=>'$'+fmt(Math.round(v)),goal:p=>`Race${p.opp?' '+p.opp:' a rival trader'} to $3,000: buy candy when it's CHEAP, sell when it's PRICEY`,stars:['Win the duel','Win by 12% or more','Win by 35% or more']},
  clash:{n:'Crate Clash',c:'#e2fbf4',duel:'clash',unit:v=>fmt(Math.round(v))+' pts',goal:p=>`Duel${p.opp?' '+p.opp:' a rival captain'}: match 3 crates for 3 minutes. Combos bury your rival in junk`,stars:['Win the duel','Win by 12% or more','Win by 35% or more']},
  market:{n:'Trade Run',c:'#e6f7ec',goal:p=>`Turn ${p.purse} coins into ${p.target}+ profit in ${p.days} days`,stars:['Hit the profit target','1.5× the target','2× the target']}};
 const QTYPES=Object.keys(QT).filter(t=>t!=='market');const DUEL_T=QTYPES.filter(t=>QT[t].duel);
@@ -1189,22 +1190,22 @@ $('#branches').addEventListener('click',e=>{const b=e.target.closest('[data-sk]'
 $('#bRespec').onclick=()=>{const spent=Object.values(S.sk).reduce((a,b)=>a+b,0);if(!spent||S.coins<50*S.lvl)return;S.coins-=50*S.lvl;S.sp+=spent;S.sk={};save();toast('Skill points refunded');render()};
 
 /* ═════════ QUEST HOST ═════════ */
-const pc=$('#pc'),cx=pc.getContext('2d');let MG=null,PW=0,PH=0,DPR=1,last=0,hudT=0;
+const pc=$('#pc'),cx=pc.getContext('2d');let MG=null,PW=0,PH=0,DPR=1,last=0,hudT=0;window.__mg=()=>MG;
 function sizeStage(){const r=$('#stage').getBoundingClientRect();DPR=Math.min(2,devicePixelRatio||1);PW=r.width;PH=r.height;pc.width=PW*DPR;pc.height=PH*DPR}
 const HOW={
- haul:[['Steer','Drag anywhere and your boat follows your finger.'],['Pick up','Sail over floating crates to load them. Your hold has a limit.'],['Deliver','Bring the crates to the dock at the bottom before the clock runs out.'],['Watch out','Rocks block you and mines knock crates out of your hold. Helper boats join you at higher tiers.']],
+ haul:[['Steer','Hold the arrow buttons at the bottom to move your boat. Let go to stop.'],['Pick up','Sail over floating crates to load them. Your hold has a limit.'],['Deliver','Bring the crates to the dock at the bottom before the clock runs out.'],['Watch out','Rocks block you and mines knock crates out of your hold. Helper boats join you at higher tiers.']],
  find:[['Ping','Tap a square to send a sonar ping.'],['Read the number','It tells you how far the lost package is from that square.'],['Find it','Use your pings to narrow it down, then tap the right square.']],
- race:[['Switch lanes','Tap the left or right side of the screen to change lanes.'],['Dodge','Avoid the buoys. Hitting one slows you down.'],['Boost','Fill the meter, then tap Boost to pull ahead of the rivals.']],
+ race:[['Switch lanes','Tap the ◀ and ▶ buttons at the bottom to change lanes.'],['Dodge','Avoid the buoys. Hitting one slows you down.'],['Boost','Fill the meter, then tap Boost to pull ahead of the rivals.']],
  stack:[['Drop','Tap to drop the swinging crate.'],['Line it up','Any part hanging over the edge gets cut off, so the stack gets narrower.'],['Perfect drops','Land it right on top to keep the full width. Reach the target height to finish the pier.']],
  battle:[['Auto fire','Your cannons fire on their own.'],['Broadside','Tap Broadside for a big three-shot hit when it is ready.'],['Repair','Tap Repair when your hull gets low.'],['Smoke','When the pirates run out their guns, tap Smoke to block their broadside.']],
- deal:[['The pitch','You are selling a lot of candy. The buyer starts with a low offer.'],['Ask a price','Ask high, then come down. Pushing too hard sours their mood.'],['Read them','Watch the tells: a glance at the door means patience is running out.'],['Close','Take their offer, or walk away and see if they call you back. Beat the street value to win.']],
+ deal:[['The pitch','You are selling a lot of candy. The buyer starts with a low offer.'],['Read them first','The first Read line tells you how high this buyer can go. "Well over street value" means aim for ★★★.'],['Ask a price','Each Ask button shows its % of street value and stars. Start high, then step down. Too high sours their mood.'],['Close','When the offer gets close to your ask, they say Deal. 100% = ★, 120% = ★★, 140% = ★★★.']],
  chop:[['The job','A stolen speedboat is in your garage. Strip the valuable parts and sell them to the fence.'],['Unbolt','Press and hold a part until its ring fills. It flies into the fence crate.'],['Serial numbers','Parts with a red SERIAL # stamp can be traced. Leave them alone or you get heat.'],['Patrol','When the scanner bar turns red, let go until it turns green. Three heat and you are busted.']],
  ndrop:[['Fly','Drag left and right to steer the plane over the circles.'],['Drop','Tap DROP to release a crate. It keeps moving forward and drifts with the wind as it falls.'],['Aim','The dashed line shows where it will land at lower tiers. Hit enough circles to win.']],
  shoot:[['Shoot','Tap a rival boat to fire at it.'],['Reload','You have 8 rounds. Tap Reload between waves.'],['Targets','Jetskis are fast, runners shoot back, gunboats take 6 hits.']],
  kitchen:[['Measure','Hold anywhere to pour the ingredient. Let go when it reaches the red fill line.'],['Cook','Hold to turn up the heat and let go to cool down. Keep the thermometer in the green zone until the timer runs out.'],['Finish','Candy: tap when a mold slides under the nozzle. Brownies: tap Take out when the tray turns golden.']],
- glades:[['Move','Hold anywhere to move forward. Drag to steer.'],['Searchlights','Beams spot you much faster while you are moving. Let go to drift quietly.'],['Escape','Reach the safe house before the spotted meter fills.']],
- heist:[['Lanes','Tap the left side of the screen to move one lane left, the right side to move one lane right. The truck always stays in a lane.'],['Traffic','Cars drive in rows. There is always an open lane, so move early.'],['Speed traps','A SPEED LIMIT sign means a cop with a radar gun is ahead. Hold BRAKE to get under the limit before you pass him.'],['Toll plazas','Line up with a green OPEN booth. A closed booth costs a crate and adds heat.'],['Heat','Three strikes of heat and you get pulled over.']],
- getaway:[['Lanes','Tap the left or right side to switch lanes.'],['Crashes','Every crash lets the patrol close in. If the lead bar empties, you are caught.'],['Cash','Grab cash bags for more stars.']],
+ glades:[['Move','Your boat cruises forward on its own. Hold ◀ or ▶ at the bottom to steer.'],['Searchlights','Beams spot you much faster while you are moving. Hold BRAKE to stop and drift quietly until the beam passes.'],['Escape','Reach the safe house before the spotted meter fills.']],
+ heist:[['Lanes','Tap ◀ or ▶ at the bottom to move one lane left or right. The truck always stays in a lane.'],['Traffic','Cars drive in rows. There is always an open lane, so move early.'],['Speed traps','A SPEED LIMIT sign means a cop with a radar gun is ahead. Hold BRAKE to get under the limit before you pass him.'],['Toll plazas','Line up with a green OPEN booth. A closed booth costs a crate and adds heat.'],['Heat','Three strikes of heat and you get pulled over.']],
+ getaway:[['Lanes','Tap ◀ or ▶ at the bottom to switch lanes.'],['Crashes','Every crash lets the patrol close in. If the lead bar empties, you are caught.'],['Cash','Grab cash bags for more stars.']],
  fakes:[['Memorize','Study the real wrapper at the top.'],['Catch fakes','Tap any wrapper on the belt that is different: color, stripes, symbol or border.'],['Careful','Tapping a real one counts against you.']],
  cards:[['The call','One card is face up. Tap Higher if you think the next card beats it, or Lower if not. A tie is a free pass.'],['The goal','Make enough right calls before you miss three times. The odds show under each button.']]};
 function openHow(t){if(!MG)return;MG.paused=true;const st=HOW[t]||[];const h=$('#howto');h.hidden=false;
@@ -1228,7 +1229,7 @@ function startQuest(q,picks){
  sizeStage();const bk=QBOOST[q.t],bq=bk&&picks.includes(bk)&&bUse(bk);if(bq){q={...q,p:{...q.p}};if(bk==='time')q.p.time=Math.round(q.p.time*1.2);if(bk==='sonar')q.p.base+=2;save();setTimeout(()=>toast(`${BOOSTS.find(x=>x.id===bk).n} active`),300)}
  const st0=stats();if(bq&&bk==='hull')st0.hp=Math.round(st0.hp*1.3);if(q.t==='battle'&&picks.includes('rapid')&&bUse('rapid')){q={...q,p:{...q.p,rapid:1}};save()}
  MG=GAMES[q.t](q,st0);{const rr=rigFor(q.t);if(rr.length)setTimeout(()=>toast('Rigging: '+rr.map(a=>a.n).join(', ')),bq?1700:350)}if(bq&&bk==='nitro'&&'meter' in MG)MG.meter=1;if(bq&&bk==='crane'&&MG.tol)MG.tol*=2;q.orig=orig;MG.q=q;MG.over=false;MG.t=0;$('#dom').hidden=!MG.dom;if(MG.init)MG.init(PW,PH);
- if(MG.btns)$('#pBtns').innerHTML=MG.btns.map(b=>`<button class="btn${b.alt?' alt':''}" data-b="${b.id}">${b.label}<i></i></button>`).join('');hud();$('#howto').hidden=true;
+ if(MG.btns)$('#pBtns').innerHTML=MG.btns.map(b=>`<button class="btn${b.alt?' alt':''}${b.pad?' pad':''}" data-b="${b.id}">${b.label}<i></i></button>`).join('');hud();$('#howto').hidden=true;
  S.seenHow=S.seenHow||{};if(!S.seenHow[q.t]){S.seenHow[q.t]=1;save();openHow(q.t)}}
 $('#pHow').onclick=()=>{if(MG&&!MG.over){SFX.tap();openHow(MG.q.t)}};
 $('#pBtns').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b&&MG&&!MG.over&&MG.btn)MG.btn(b.dataset.b)});
@@ -1313,6 +1314,11 @@ function drawFloats(c,arr,dt){for(const f of arr){f.a+=dt;c.globalAlpha=Math.max
 const rnd=(a,b)=>a+Math.random()*(b-a);
 
 /* ═════════ MINI-GAMES ═════════ */
+/* on-screen control pad: hold or tap buttons in #pBtns instead of touching the play area */
+function padHold(map){setTimeout(()=>{for(const id in map){const b=document.querySelector(`#pBtns [data-b="${id}"]`);if(!b)continue;const f=map[id];
+ const on=e=>{e.preventDefault();e.stopPropagation();b.classList.add('held');f.down&&f.down()},off=()=>{if(!b.classList.contains('held'))return;b.classList.remove('held');f.up&&f.up()};
+ b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off);b.addEventListener('contextmenu',e=>e.preventDefault())}},0)}
+const PADL={id:'L',label:'◀',pad:1},PADR={id:'R',label:'▶',pad:1},PADU={id:'U',label:'▲',pad:1},PADD={id:'D',label:'▼',pad:1};
 const GAMES={
 /* 1 ── Crate Haul: steer by finger, fill the hold, unload at the dock */
 haul(q,s){const p=q.p,g={need:p.need,left:p.time,del:0,cargo:0,cap:Math.max(2,s.cap)+(rig('net')?2:0),hp:100,hits:0,cr:[],rk:[],mn:[],fl:[],spd:80+s.spd*6,tgt:null};
@@ -1323,8 +1329,10 @@ haul(q,s){const p=q.p,g={need:p.need,left:p.time,del:0,cargo:0,cap:Math.max(2,s.
   for(let i=0;i<6+(p.help||0)*2;i++)spawn()};
  g.resize=(W,H)=>{g.W=W;g.H=H;g.dock={x:W/2-75,y:H-58,w:150,h:46}};
  function spawn(){for(let k=0;k<40;k++){const x=rnd(30,g.W-30),y=rnd(40,g.H-170);if(g.rk.every(r=>Math.hypot(r.x-x,r.y-y)>r.r+20)){g.cr.push({x,y,b:Math.random()*6});return}}}
- g.down=g.move=(x,y)=>{g.tgt={x,y}};
+ g.dir={L:0,R:0,U:0,D:0};g.down=g.move=()=>{};g.key=k=>{};
+ g.btns=[PADL,PADU,PADD,PADR];padHold(Object.fromEntries(['L','R','U','D'].map(k=>[k,{down:()=>{g.dir[k]=1},up:()=>{g.dir[k]=0}}])));g.btn=()=>{};
  g.upd=dt=>{g.left-=dt;if(g.left<=0)return finish(false,0,[`Delivered ${g.del} of ${g.need} crates`]);const b=g.b;
+  {const dx=g.dir.R-g.dir.L,dy=g.dir.D-g.dir.U;g.tgt=dx||dy?{x:b.x+dx*60,y:b.y+dy*60}:null}
   if(g.tgt){const dx=g.tgt.x-b.x,dy=g.tgt.y-b.y,d=Math.hypot(dx,dy);if(d>6){const v=Math.min(g.spd,d*4);b.x+=dx/d*v*dt;b.y+=dy/d*v*dt;const ta=Math.atan2(dy,dx);let da=((ta-b.a+Math.PI*3)%(Math.PI*2))-Math.PI;b.a+=da*Math.min(1,dt*8)}}
   b.x=Math.max(16,Math.min(g.W-16,b.x));b.y=Math.max(16,Math.min(g.H-16,b.y));
   for(const r of g.rk){const d=Math.hypot(b.x-r.x,b.y-r.y);if(d<r.r+14){b.x=r.x+(b.x-r.x)/d*(r.r+14);b.y=r.y+(b.y-r.y)/d*(r.r+14)}}
@@ -1347,7 +1355,7 @@ haul(q,s){const p=q.p,g={need:p.need,left:p.time,del:0,cargo:0,cap:Math.max(2,s.
   if(g.tgt){c.strokeStyle='rgba(255,255,255,.6)';c.setLineDash([5,6]);c.beginPath();c.arc(g.tgt.x,g.tgt.y,12,0,7);c.stroke();c.setLineDash([])}
   (g.hl||[]).forEach(h=>{boatTop(c,h.x,h.y,h.a,30,'#19c3c3');for(let i=0;i<h.cargo;i++)crate(c,h.x-(h.cargo-1)*5+i*10,h.y+22,8)});
   boatTop(c,g.b.x,g.b.y,g.b.a,40,myHull());for(let i=0;i<g.cargo;i++)crate(c,g.b.x-(g.cargo-1)*6+i*12,g.b.y+30,9);drawFloats(c,g.fl,dt)};
- g.hud=()=>({time:g.left,bar:`Delivered ${g.del}/${g.need} · Hold ${g.cargo}/${g.cap}${g.hl&&g.hl.length?` · ${g.hl.length} helpers`:''} · Drag to steer`});return g},
+ g.hud=()=>({time:g.left,bar:`Delivered ${g.del}/${g.need} · Hold ${g.cargo}/${g.cap}${g.hl&&g.hl.length?` · ${g.hl.length} helpers`:''} · Hold the arrows to steer`});return g},
 
 /* 2 ── Lost Package: number-based sonar deduction */
 find(q,s){const p=q.p,N=p.n,g={N,pings:p.base+Math.floor(s.rad/2)+sk('sonar')+(rig('glass')?1:0)+(S.story&&S.story.crew&&S.story.crew.dot?1:0),used:0,cells:[],pk:null,fl:[],rip:[],found:false};
@@ -1381,10 +1389,10 @@ race(q,s){if(S.story&&S.story.crew&&S.story.crew.sonny)q={...q,p:{...q.p,rv:q.p.
  g.place=()=>1+g.rv.filter(r=>r.d>g.d).length;
  /* any tap on a side moves one lane that way, from wherever the boat is heading */
  const move=dir=>{const i=dir<0?0:1,nl=Math.max(0,Math.min(2,g.lane+dir));g.flash[i]=.4;if(nl!==g.lane){g.lane=nl;SFX.tap()}};
- g.down=x=>move(x<g.W/2?-1:1);
+ g.down=()=>{};
  g.key=k=>{if(k==='ArrowLeft'||k==='a'||k==='A')move(-1);else if(k==='ArrowRight'||k==='d'||k==='D')move(1);else if(k===' ')g.btn('boost')};
  g.init=g.resize=(W,H)=>{g.W=W;g.H=H};
- g.btns=[{id:'boost',label:'Boost'}];
+ g.btns=[PADL,{id:'boost',label:'Boost'},PADR];padHold({L:{down:()=>move(-1)},R:{down:()=>move(1)}});
  g.btn=id=>{if(id==='boost'&&g.meter>=.33&&g.boostT<=0){g.meter-=.33;g.boostT=2;SFX.pick()}};
  g.upd=dt=>{const v=g.v0*(g.slowT>0?.45:1)*(g.boostT>0?1.55+.1*sk('line'):1);g.d+=v*dt;g.boostT-=dt;g.slowT-=dt;g.shake=Math.max(0,g.shake-dt*3);g.flash=g.flash.map(f=>Math.max(0,f-dt));
   g.lf+=(g.lane-g.lf)*Math.min(1,dt*(rig('wheel')?20:14));
@@ -1409,10 +1417,10 @@ race(q,s){if(S.story&&S.story.crew&&S.story.crew.sonny)q={...q,p:{...q.p,rv:q.p.
   if(g.boostT>0){for(let i=0;i<7;i++){c.fillStyle=`rgba(255,${180+i*10},80,${.55-i*.07})`;c.beginPath();c.ellipse(g.lx(g.lf)+rnd(-5,5),py+26+i*11,6-i*.5,9,0,0,7);c.fill()}}
   boatTop(c,g.lx(g.lf),py,-Math.PI/2+(g.lane-g.lf)*.35,46,myHull());c.restore();
   if(g.flash[0])c.fillStyle=`rgba(255,214,90,${g.flash[0]*.25})`,c.fillRect(0,0,W/2,H);if(g.flash[1])c.fillStyle=`rgba(255,214,90,${g.flash[1]*.25})`,c.fillRect(W/2,0,W/2,H);
-  arrow(c,34,py-10,1,g.flash[0],g.lane>0);arrow(c,W-34,py-10,-1,g.flash[1],g.lane<2);
+  
   const bx0=80,bx1=W-80,by=H-14;c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.roundRect(bx0-4,by-5,bx1-bx0+8,10,5);c.fill();const mk=(d,col,me)=>{const x=bx0+(bx1-bx0)*Math.min(1,d/p.len);c.fillStyle=col;c.beginPath();c.arc(x,by,me?8:6,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke()};g.rv.forEach(r=>mk(r.d,r.col));mk(g.d,'#ff6b4a',1);
   drawFloats(c,g.fl,dt)};
- g.hud=()=>({right:['','1st','2nd','3rd','4th'][g.place()],bar:`${Math.max(0,Math.round((p.len-g.d)/6))} m to go · Tap the left or right side to change lanes`,btns:[{id:'boost',on:g.meter>=.33&&g.boostT<=0,label:`Boost ×${Math.floor(g.meter/.33+1e-6)}`,cd:g.meter}]});return g},
+ g.hud=()=>({right:['','1st','2nd','3rd','4th'][g.place()],bar:`${Math.max(0,Math.round((p.len-g.d)/6))} m to go · Tap ◀ ▶ to change lanes`,btns:[{id:'boost',on:g.meter>=.33&&g.boostT<=0,label:`Boost ×${Math.floor(g.meter/.33+1e-6)}`,cd:g.meter}]});return g},
 
 
 /* 4 ── Pier Builder: crane stacking, tap to drop */
@@ -1445,17 +1453,18 @@ deal(q,s){const p=q.p,m=p.m||0,G=GOODS[p.gi],V=Math.round(p.qty*G.b*1.6);
   {n:'Old Sailor',hi:'mentions his boat is paid off',lo:'starts packing his pipe to leave',ok:'laughs and slaps the table',bad:'mutters something in Spanish'},
   {n:'Rich Kid',hi:'flashes a wallet full of hundreds',lo:'pages his driver',ok:'calls you "my guy"',bad:'rolls his eyes'}];
  const B=p.buyer&&BUYERS[p.buyer]?BUYERS[p.buyer]:p.nicky?{n:'Nicky Neon',hi:'peels a fifty off a money clip as thick as a sandwich',lo:'checks his gold watch and sighs',ok:'laughs and orders you a club soda',bad:'takes his sunglasses off. Not a good sign'}:BUY[Math.floor(Math.random()*BUY.length)];
- const g={dom:true,res:V*(1.12+Math.random()*(.5-.06*Math.min(5,m))),pat:Math.max(3,6-Math.floor(m/2)+Math.floor(Math.random()*2))+(rig('anchor')?2:0)+(p.silver?2:0),mood:p.silver?70:55,offer:Math.round(V*(.6+Math.random()*.12)),ask:null,showed:0,flat:0,log:[],done:false,last:null};
+ const g={dom:true,res:V*(1.2+Math.random()*(.43-.04*Math.min(5,m))),pat:Math.max(3,6-Math.floor(m/2)+Math.floor(Math.random()*2))+(rig('anchor')?2:0)+(p.silver?2:0),mood:p.silver?70:55,offer:Math.round(V*(.6+Math.random()*.12)),ask:null,showed:0,flat:0,log:[],done:false,last:null};
  const say=(who,t)=>g.log.push({who,t});
  const tell=()=>{if(m>=4&&Math.random()<.3)return [B.hi,B.lo,B.ok,B.bad][Math.floor(Math.random()*4)];if(g.mood<30)return B.bad;if(g.pat<=2)return B.lo;if(g.res>V*1.4&&Math.random()<.6)return B.hi;return g.mood>=65?B.ok:''};
  say('them',`${B.n}: "${p.qty} ${G.n}? I'll give you ${fmt(g.offer)}."`);
+ {const lv=g.res>V*1.45?2:g.res>V*1.28?1:0,rl=m>=4&&Math.random()<.4?Math.floor(Math.random()*3):lv;say('tell',`Read: the buyer ${[B.lo,B.ok,B.hi][rl]}. ${['Looks tight with money. Don\'t push far past street value.','Seems willing to go a bit over street value.','Looks ready to pay well over street value. Aim high.'][rl]}`)}
  const close=(price,why)=>{g.done=true;const r=price/V;say('sys',`${why} Sold for ${fmt(price)} (street value ${fmt(V)}).`);draw();setTimeout(()=>r>=1?finish(true,r>=1.4?3:r>=1.2?2:1,[`Sold ${p.qty} ${G.n} for ${fmt(price)}`,`${Math.round(r*100)}% of street value`]):finish(false,0,[`Sold for only ${fmt(price)}`,`Street value was ${fmt(V)}: hold out for more next time`]),900)};
  const leave=t=>{g.done=true;say('them',t);draw();setTimeout(()=>finish(false,0,['The buyer walked out','Watch their mood and patience']),900)};
  const turn=()=>{g.pat--;if(g.mood<=0)return leave(`${B.n}: "I'm done here."`);if(g.pat<=0&&!g.done){g.last=1;say('them',`${B.n}: "Last offer. ${fmt(g.offer)}, take it or leave it."`)}const t=tell();if(t)say('tell',`The buyer ${t}.`)};
  const asks=()=>{const top=g.ask||Math.round(V*1.7);return [1,.88,.76].map(f=>Math.round(Math.max(g.offer*1.04,Math.min(top,V*1.7)*f))).filter((v,i,a)=>a.indexOf(v)===i)};
  function act(k,v){if(g.done)return;SFX.tap();
   if(k==='ask'){g.ask=v;say('you',`"${fmt(v)}. That's the price."`);
-   if(v<=g.res){if(v<=g.offer*1.05)return close(v,`${B.n}: "Deal."`);g.offer=Math.round(g.offer+(Math.min(v,g.res)-g.offer)*(.4+g.mood/250));g.mood-=4;say('them',`${B.n}: "${['Come on.','You\'re killing me.','Meet me halfway.'][Math.floor(Math.random()*3)]} ${fmt(g.offer)}."`)}
+   if(v<=g.res){if(v<=g.offer*1.15)return close(v,`${B.n}: "Deal."`);g.offer=Math.round(g.offer+(Math.min(v,g.res)-g.offer)*(.55+g.mood/250));g.mood-=4;say('them',`${B.n}: "${['Come on.','You\'re killing me.','Meet me halfway.'][Math.floor(Math.random()*3)]} ${fmt(g.offer)}."`)}
    else{const over=v/g.res;g.mood-=Math.round(14*over);g.offer=Math.round(g.offer+(g.res-g.offer)*.12);say('them',`${B.n}: "${over>1.3?'That\'s robbery!':'Too rich for me.'} ${fmt(g.offer)}, best I can do."`)}}
   else if(k==='flat'){g.flat++;g.mood+=Math.max(2,14-g.flat*5);say('you',`"${['Look, you\'ve got taste.','I only bring this to serious people.','You know quality when you see it.'][Math.min(2,g.flat-1)]}"`);say('them',`${B.n}: "${g.flat>2?'Yeah, yeah.':'Heh. Go on.'}"`)}
   else if(k==='show'){g.showed=1;g.res*=1.07;g.mood+=5;say('you','You crack a crate open. The smell of real chocolate fills the room.');say('them',`${B.n}: "...okay, that's the good stuff."`)}
@@ -1467,10 +1476,10 @@ deal(q,s){const p=q.p,m=p.m||0,G=GOODS[p.gi],V=Math.round(p.qty*G.b*1.6);
   $('#dom').innerHTML=`<div class="dl"><div class="card dlh"><div><b class="bal" style="font-size:18px">${B.n}</b><div class="mut" style="font-size:12.5px">Buying ${p.qty} ${G.n} · street value ${fmt(V)}</div></div><div style="text-align:right"><div class="mut" style="font-size:11px;font-weight:800">THEIR OFFER</div><b class="bal" style="font-size:22px">${fmt(g.offer)}</b></div>
   <div class="dlm">${m<2?`<span>Mood: <b>${mood}</b></span><div class="bar"><i style="width:${g.mood}%;background:${g.mood>=40?'var(--kelp)':'var(--coral)'}"></i></div>`:'<span>Read the buyer: mood is hidden at this tier</span>'}<span>Patience ${'●'.repeat(Math.max(0,g.pat))}${'○'.repeat(Math.max(0,6-g.pat))}</span></div></div>
   <div class="dlog">${g.log.slice(-7).map(l=>`<div class="dl-${l.who}">${l.t}</div>`).join('')}</div>
-  ${g.done?'':`<div class="dact">${g.last?'':asks().map(v=>`<button class="btn sm" data-ask="${v}">Ask ${fmt(v)}</button>`).join('')}<button class="btn sm alt" data-k="take">Take ${fmt(g.offer)}</button>${g.last?'':`<button class="btn sm alt" data-k="flat">Flatter</button>${g.showed?'':'<button class="btn sm alt" data-k="show">Show the goods</button>'}<button class="btn sm alt" data-k="bluff">Mention other buyers</button>`}<button class="btn sm red" data-k="walk">Walk away</button></div>`}</div>`;
+  ${g.done?'':`<div class="dact">${g.last?'':asks().map(v=>{const r=v/V;return `<button class="btn sm" data-ask="${v}">Ask ${fmt(v)}<small style="display:block;font-size:11px;opacity:.85">${Math.round(r*100)}% ${r>=1.4?'★★★':r>=1.2?'★★':r>=1?'★':''}</small></button>`}).join('')}<button class="btn sm alt" data-k="take">Take ${fmt(g.offer)}</button>${g.last?'':`<button class="btn sm alt" data-k="flat">Flatter</button>${g.showed?'':'<button class="btn sm alt" data-k="show">Show the goods</button>'}<button class="btn sm alt" data-k="bluff">Mention other buyers</button>`}<button class="btn sm red" data-k="walk">Walk away</button></div>`}</div>`;
   const lg=$('#dom .dlog');if(lg)lg.scrollTop=lg.scrollHeight}
  g.init=()=>{draw();$('#dom').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||MG.over)return;if(b.dataset.ask)act('ask',+b.dataset.ask);else act(b.dataset.k)}};
- g.hud=()=>{$('#pBar').textContent='Get more than street value. Push too hard and they walk.';$('#pTime').textContent=''};return g},
+ g.hud=()=>{$('#pBar').textContent='Beat street value for ★. 120% = ★★, 140% = ★★★. Push too hard and they walk.';$('#pTime').textContent=''};return g},
 
 /* 7 ── Chop Shop: a stolen speedboat is in your garage. Hold a part to unbolt it and sell it to the fence.
    Parts stamped with a red serial number can be traced: leave them. When the scanner turns red, let go until the patrol passes */
@@ -1648,15 +1657,17 @@ kitchen(q,s){const p=q.p,RC=KREC[p.r]||KREC.lolly,span=RC.tgt-70,zw=p.zw/230,fin
   drawFloats(T,g.fl,dt)};
  g.hud=()=>{const ph=['Measure','Cook',fin==='oven'?'Bake':'Mold'][g.ph];return{time:g.left,bar:`${RC.n} · Step ${g.ph+1} of 3: ${ph}${g.ph===0?` · ${Math.min(g.ii,g.ing.length)}/${g.ing.length} measured`:''}`,btns:fin==='oven'?[{id:'take',on:g.ph===2&&g.ovI<g.trays,label:'Take out'}]:[]}};return g},
 
-/* 11 ── Glades Run: hold to move, drag to steer. Searchlights hurt more while your engine is running */
+/* 11 ── Glades Run: cruises on its own; ◀ ▶ steer, hold BRAKE to stop. Searchlights hurt more while your engine is running */
 glades(q,s){if(S.story&&S.story.crew&&S.story.crew.rosa)q={...q,p:{...q.p,sweep:q.p.sweep*.9}};const p=q.p,m=p.m||0,g={d:0,x:0,sp:0,fl:[],lit:[],mg:[],hold:false,tx:null,max:0};
  g.init=(W,H)=>{g.W=W;g.H=H;g.x=W/2;for(let i=0;i<p.lights;i++)g.lit.push({d:500+i*(p.len-700)/Math.max(1,p.lights-1),side:i%2?1:-1,ph:Math.random()*6,spd:(.7+Math.random()*.4)*p.sweep,len:Math.min(W*.9,320)});
   for(let d=300;d<p.len-150;d+=rnd(160,260))g.mg.push({d,x:rnd(W*.2,W*.8),r:rnd(18,30)})};
  g.resize=(W,H)=>{g.W=W;g.H=H};
- g.down=(x,y)=>{g.hold=true;g.tx=x};g.move=(x,y)=>{g.tx=x};g.up=()=>{g.hold=false;g.tx=null};
+ g.steer=0;g.brk=false;g.down=g.move=g.up=()=>{};
+ g.btns=[PADL,{id:'brake',label:'BRAKE'},PADR];padHold({L:{down:()=>{g.steer=-1},up:()=>{if(g.steer<0)g.steer=0}},R:{down:()=>{g.steer=1},up:()=>{if(g.steer>0)g.steer=0}},brake:{down:()=>{g.brk=true},up:()=>{g.brk=false}}});g.btn=()=>{};
+ g.key=k=>{if(k==='ArrowLeft')g.steer=-1;else if(k==='ArrowRight')g.steer=1;else if(k===' '||k==='ArrowDown')g.brk=!g.brk};
  const py=()=>g.H*.75,Y=d=>py()-(d-g.d);
  const inBeam=L=>{const ly=Y(L.d),lx=L.side<0?g.W*.04:g.W*.96,a=(L.side<0?0:Math.PI)+Math.sin(g.t*L.spd+L.ph)*.75,dx=g.x-lx,dy=py()-ly,dist=Math.hypot(dx,dy);if(dist>L.len)return false;let da=Math.atan2(dy,dx)-a;da=Math.atan2(Math.sin(da),Math.cos(da));return Math.abs(da)<.2};
- g.upd=dt=>{g.sp+=((g.hold?150+s.spd*4:0)-g.sp)*Math.min(1,dt*3);g.d+=g.sp*dt;if(g.tx!=null)g.x+=Math.max(-220,Math.min(220,(g.tx-g.x)*4))*dt;g.x=Math.max(g.W*.12,Math.min(g.W*.88,g.x));
+ g.upd=dt=>{g.hold=!g.brk;g.sp+=((g.hold?150+s.spd*4:0)-g.sp)*Math.min(1,dt*3);g.d+=g.sp*dt;if(g.steer)g.x+=g.steer*200*dt;g.x=Math.max(g.W*.12,Math.min(g.W*.88,g.x));
   for(const o of g.mg){const oy=Y(o.d);if(Math.hypot(g.x-o.x,py()-oy)<o.r+14){g.x+=(g.x>o.x?1:-1)*60*dt*3;g.sp*=.6}}
   const seen=g.lit.some(inBeam);if(seen){g.spot=Math.min(1,(g.spot||0)+dt*(g.sp>40?.55:.12)*(rig('oars')?.75:1))}else g.spot=Math.max(0,(g.spot||0)-dt*.05);g.max=Math.max(g.max,g.spot||0);
   if(g.spot>=1)return finish(false,0,['Spotted by the patrol',`Made it ${Math.round(g.d/p.len*100)}% of the way`]);
@@ -1669,7 +1680,7 @@ glades(q,s){if(S.story&&S.story.crew&&S.story.crew.rosa)q={...q,p:{...q.p,sweep:
   const fy=Y(p.len);if(fy>-20){c.fillStyle='#ffd36b';c.fillRect(W*.08,fy-4,W*.84,8);c.font='800 14px Nunito,sans-serif';c.textAlign='center';c.fillText('SAFE HOUSE',W/2,fy-12)}
   boatTop(c,g.x,py(),-Math.PI/2,40,myHull());if(g.sp>40){c.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<4;i++){c.beginPath();c.ellipse(g.x+rnd(-4,4),py()+26+i*9,4,6,0,0,7);c.fill()}}
   c.fillStyle='rgba(0,0,0,.5)';c.fillRect(14,14,W-28,10);c.fillStyle=g.spot>.6?'#e0453a':'#ffd36b';c.fillRect(14,14,(W-28)*(g.spot||0),10);drawFloats(c,g.fl,dt)};
- g.hud=()=>({right:`${Math.round(Math.min(1,g.d/p.len)*100)}%`,bar:`Hold to move, drag to steer · Stop inside a beam: lights notice moving boats much faster · Spotted ${Math.round((g.spot||0)*100)}%`});return g},
+ g.hud=()=>({right:`${Math.round(Math.min(1,g.d/p.len)*100)}%`,bar:`◀ ▶ to steer · Hold BRAKE inside a beam: lights notice moving boats much faster · Spotted ${Math.round((g.spot||0)*100)}%`});return g},
 
 /* 12 ── Turnpike Run: drive a box truck of contraband up the turnpike. Steer through traffic, hold BRAKE for speed traps, pick an open toll lane */
 heist(q,s){const p=q.p,m=p.m||0,LIMIT=180,TRAF=90,A={straps:rig('straps'),radar:rig('cb')};
@@ -1686,11 +1697,11 @@ heist(q,s){const p=q.p,m=p.m||0,LIMIT=180,TRAF=90,A={straps:rig('straps'),radar:
  g.init=g.resize=(W,H)=>{g.W=W;g.H=H;g.lw=Math.min(W*.25,H*(W>H?.2:.16),120);g.rw=g.lw*3;g.x0=W/2-g.rw/2;g.py=H*(W>H?.82:.76)};
  g.lx=l=>g.W/2+(l-1)*g.lw;
  const move=dir=>{const nl=Math.max(0,Math.min(2,g.lane+dir));if(dir<0)g.tapL=.25;else g.tapR=.25;if(nl!==g.lane){g.lane=nl;SFX.tap()}};
- g.btns=[{id:'brake',label:'BRAKE (hold)'}];
+ g.btns=[PADL,{id:'brake',label:'BRAKE'},PADR];padHold({L:{down:()=>move(-1)},R:{down:()=>move(1)}});
  setTimeout(()=>{const b=document.querySelector('[data-b=brake]');if(!b)return;const on=e=>{e.preventDefault();e.stopPropagation();g.brake=true;b.classList.add('held')},off=()=>{g.brake=false;b.classList.remove('held')};b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off)},0);
  g.btn=()=>{};
- /* tap the left or right half of the road to change lanes. It reacts on touch-down, not on release */
- g.down=x=>move(x<g.W/2?-1:1);
+ /* lanes change with the ◀ ▶ buttons (or arrow keys); taps on the road do nothing */
+ g.down=()=>{};
  g.key=k=>{if(k==='ArrowLeft'||k==='a')move(-1);if(k==='ArrowRight'||k==='d')move(1);if(k===' '||k==='ArrowDown'||k==='s')g.brakeT=.45};
  const crash=(why,heat)=>{if(g.inv>0)return;g.inv=1.2;g.v*=.45;g.flash=.4;SFX.boom();
   if(g.strap>0){g.strap--;floater(g.fl,g.lx(g.lf),g.py-50,'Straps held the cargo','#7dffb0')}else{g.cargo--;floater(g.fl,g.lx(g.lf),g.py-50,why,'#ff8a70')}
@@ -1724,18 +1735,19 @@ heist(q,s){const p=q.p,m=p.m||0,LIMIT=180,TRAF=90,A={straps:rig('straps'),radar:
   if(g.strap>0){c.strokeStyle='#ffb21e';c.lineWidth=2.5;[.45,.75].forEach(f=>{c.beginPath();c.moveTo(-TW/2,-TL/2+TL*f);c.lineTo(TW/2,-TL/2+TL*f);c.stroke()})}
   if(g.brake||g.brakeT>0){c.fillStyle='#ff3b3b';c.fillRect(-TW/2,TL/2-4,8,4);c.fillRect(TW/2-8,TL/2-4,8,4)}c.restore();
   /* tap zones: a chevron on each side lights up when you tap it */
-  [[-1,g.tapL],[1,g.tapR]].forEach(([d,t])=>{const cx=d<0?Math.max(30,(x0-14)/2):Math.min(W-30,W-(x0-14)/2),cy=H-38,on=t>0;c.fillStyle=on?'rgba(255,255,255,.55)':'rgba(255,255,255,.14)';c.beginPath();c.arc(cx,cy,22,0,7);c.fill();c.strokeStyle=on?'#11324a':'rgba(255,255,255,.75)';c.lineWidth=4;c.lineCap='round';c.beginPath();c.moveTo(cx+d*-5,cy-9);c.lineTo(cx+d*5,cy);c.lineTo(cx+d*-5,cy+9);c.stroke()});
+  
   const mph=Math.round(g.v/4),over=g.v>LIMIT;c.fillStyle='rgba(0,0,0,.55)';c.beginPath();c.roundRect(10,10,118,54,12);c.fill();c.fillStyle=over?'#ff8a70':'#7dffb0';c.font='800 28px "Baloo 2",sans-serif';c.textAlign='left';c.fillText(mph,20,46);c.font='800 11px Nunito,sans-serif';c.fillText('MPH',68,30);c.fillStyle='#fff';c.fillText(`limit ${Math.round(LIMIT/4)}`,68,46);
   c.fillStyle='rgba(0,0,0,.55)';c.beginPath();c.roundRect(W-128,10,118,54,12);c.fill();c.fillStyle='#fff';c.font='800 11px Nunito,sans-serif';c.textAlign='center';c.fillText('HEAT',W-69,28);c.font='800 20px Nunito,sans-serif';c.fillStyle='#ff5a5a';c.fillText('★'.repeat(Math.min(3,g.heat))+'☆'.repeat(Math.max(0,3-g.heat)),W-69,52);
   if(g.flash>0){c.fillStyle=`rgba(255,80,80,${g.flash*.6})`;c.fillRect(0,0,W,H)}drawFloats(c,g.fl,dt)};
- g.hud=()=>({right:`${Math.round(Math.min(1,g.d/p.len)*100)}%`,bar:`Cargo ${g.cargo}/${p.cargo} · Tap left or right to change lanes · Hold BRAKE before speed traps · Open toll lanes only`,btns:[{id:'brake',on:true,label:g.brake?'BRAKING':'BRAKE (hold)'}]});return g},
+ g.hud=()=>({right:`${Math.round(Math.min(1,g.d/p.len)*100)}%`,bar:`Cargo ${g.cargo}/${p.cargo} · ◀ ▶ change lanes · Hold BRAKE before speed traps · Open toll lanes only`,btns:[{id:'brake',on:true,label:g.brake?'BRAKING':'BRAKE'}]});return g},
 
 
 /* 13 ── Getaway: outrun the patrol down the canals. Every bump lets them close in */
 getaway(q,s){const p=q.p,m=p.m||0,g={lane:1,lf:1,d:0,v:210+s.spd*5,gap:100,ob:[],bag:[],fl:[],cash:0,slow:0};
  let x=300;while(x<p.len-100){const l=Math.floor(Math.random()*3);g.ob.push({d:x,l});if(Math.random()<.25+.07*(p.dens||0))g.ob.push({d:x,l:(l+1+Math.floor(Math.random()*2))%3});if(Math.random()<.5)g.bag.push({d:x+rnd(60,110),l:Math.floor(Math.random()*3)});x+=rnd(130,200)*(1-.06*(p.dens||0))}
  const move=dir=>{const nl=Math.max(0,Math.min(2,g.lane+dir));if(nl!==g.lane){g.lane=nl;SFX.tap()}};
- g.down=x=>move(x<g.W/2?-1:1);g.key=k=>{if(k==='ArrowLeft')move(-1);if(k==='ArrowRight')move(1)};
+ g.down=()=>{};g.key=k=>{if(k==='ArrowLeft')move(-1);if(k==='ArrowRight')move(1)};
+ g.btns=[PADL,PADR];padHold({L:{down:()=>move(-1)},R:{down:()=>move(1)}});g.btn=()=>{};
  g.init=g.resize=(W,H)=>{g.W=W;g.H=H};
  g.lx=l=>g.W/2+(l-1)*Math.min(g.W*.26,160);
  g.upd=dt=>{const v=g.v*(g.slow>0?.55:1);g.d+=v*dt;g.slow-=dt;g.lf+=(g.lane-g.lf)*Math.min(1,dt*(rig('wheel')?20:14));g.gap=Math.min(100,g.gap+dt*(3-.3*m));
@@ -1752,7 +1764,7 @@ getaway(q,s){const p=q.p,m=p.m||0,g={lane:1,lf:1,d:0,v:210+s.spd*5,gap:100,ob:[]
   boatTop(c,g.lx(g.lf),py,-Math.PI/2,46,myHull());
   const cy=py+30+g.gap*1.4;if(cy<H+40){boatTop(c,W/2,cy,-Math.PI/2,50,'#f4f4f4');c.fillStyle=g.t%0.4<.2?'#e0453a':'#3aa0ff';c.beginPath();c.arc(W/2,cy-4,6,0,7);c.fill()}
   c.fillStyle='rgba(0,0,0,.5)';c.fillRect(14,14,W-28,10);c.fillStyle=g.gap<35?'#e0453a':'#8ff7f7';c.fillRect(14,14,(W-28)*g.gap/100,10);drawFloats(c,g.fl,dt)};
- g.hud=()=>({right:`${Math.round(Math.min(1,g.d/p.len)*100)}%`,bar:`Lead ${Math.round(g.gap)} · Cash ${g.cash} · Tap left or right to switch lanes`});return g},
+ g.hud=()=>({right:`${Math.round(Math.min(1,g.d/p.len)*100)}%`,bar:`Lead ${Math.round(g.gap)} · Cash ${g.cash} · ◀ ▶ switch lanes`});return g},
 
 /* 14 ── Spot the Fakes: tap the counterfeit wrappers on the belt. Leave the real ones alone */
 fakes(q,s){if(S.story&&S.story.crew&&S.story.crew.nicky)q={...q,p:{...q.p,spd:q.p.spd*.9}};const p=q.p,m=p.m||0;
@@ -2941,13 +2953,14 @@ const cxBots=()=>BOTS.slice(0,8).map(b=>({n:b.n,c:Math.min(45,6+Math.floor(mulbe
 
 /* ── the market screen ── */
 const CM={tab:'auc',f:'all',sort:'end'};
-function cmOpen(tab){cvRecheck();bmS();bmSettle();if(tab)CM.tab=tab;$('#cm').hidden=false;cmRender();nbLoad()}
+function cmOpen(tab){cvRecheck();bmS();bmSettle();if(tab)CM.tab=tab;if($('#cm').hidden){try{history.pushState({cm:1},'')}catch(e){}}$('#cm').hidden=false;cmRender();nbLoad()}
 function cvRecheck(){if(!S.mk)cvInstall();const M=S.mk;if(M.ls&&M.ls.length){M.ls.forEach(L=>cvAdd(L.v,L.q));M.ls=[]}}
-function cmClose(){$('#cm').hidden=true;save();nbPublish();render();renderTop()}
+function cmClose(fromPop){if($('#cm').hidden)return;$('#cm').hidden=true;if(!fromPop&&history.state&&history.state.cm){try{history.back()}catch(e){}}save();nbPublish();render();renderTop()}
 const bmLeft=ms=>{ms=Math.max(0,ms);const m=Math.floor(ms/6e4),s=Math.floor(ms%6e4/1e3);return m>=60?`${Math.floor(m/60)}h ${m%60}m`:m?`${m}m ${String(s).padStart(2,'0')}s`:`${s}s`};
 function lotCard(o){const L=o.L,v=CVB[L.v],st=lotState(L,o.uid),mb=bmS().bids[L.id],lead=st.top&&st.top.me;
  return `<button class="bml${o.mine?' mine':''}${lead?' lead':''}" data-lot="${hx(o.uid)}|${hx(L.id)}">${cvSvg(v)}<span class="bmlt"><b>${L.q} × ${v.n}</b><small>${gBadge(L.g)} <span style="color:${RCOL[v.r]};font-weight:800">${CRAR[v.r]}</span> · ${o.mine?'Your lot':hx(o.n)}</small>
   <small>${st.cur?`Bid ${I.coin}${fmt(st.cur)} · ${st.n} bid${st.n===1?'':'s'}`:`Starts at ${I.coin}${fmt(L.sb)}`}${L.bn?` · Buy now ${fmt(L.bn)}`:''}${lead?' · <em class="up">You lead</em>':mb&&mb.out?' · <em class="dn">Outbid</em>':''}</small></span><span class="bmleft" data-left="${st.endEff}">${bmLeft(st.endEff-Date.now())}</span></button>`}
+window.addEventListener('popstate',()=>{if(!$('#cm').hidden)cmClose(true)});
 function cmRender(){if($('#cm').hidden)return;const B=bmS(),G=bmGuide(),tk=tickAt(Date.now()),cg=GOODS.find(x=>x.id===crave()),live=bmLiveLots();
  $('#cmCoins').innerHTML=`${I.coin}${fmt(S.coins)}<i class="plus" aria-hidden="true">+</i>`;$('#cmSub').innerHTML=`${live.length} live auction${live.length===1?'':'s'} · prices update in <span data-left="${tk.en}">${bmLeft(tk.en-Date.now())}</span> · Miami craves ${cg?cg.n:'candy'}`;
  document.querySelectorAll('#cm [data-cmt]').forEach(b=>b.classList.toggle('on',b.dataset.cmt===CM.tab));let h='';
@@ -3058,7 +3071,7 @@ function soldHtml(){const D=soldS(),k=CM.sp||'d7',P=SOLDP.find(x=>x[0]===k)||SOL
 {const _cmR=cmRender;cmRender=function(){if(CM.tab!=='sold')return _cmR.apply(this,arguments);CM.tab='sell';try{_cmR.apply(this,arguments)}finally{CM.tab='sold'}if($('#cm').hidden)return;$('#cmBody').innerHTML=soldHtml();document.querySelectorAll('#cm [data-cmt]').forEach(b=>b.classList.toggle('on',b.dataset.cmt==='sold'))}}
 $('#cm').addEventListener('click',e=>{const b=e.target.closest('[data-sdp]');if(b){SFX.tap();CM.sp=b.dataset.sdp;cmRender()}});
 $('#cm').addEventListener('click',e=>{let b;
- if((b=e.target.closest('#cmX'))){SFX.tap();cmClose();return}
+ if((b=e.target.closest('#cmX,#cmBack'))){SFX.tap();cmClose();return}
  if((b=e.target.closest('[data-cmt]'))){SFX.tap();CM.tab=b.dataset.cmt;if(CM.tab==='px'&&CM.sort==='end')CM.sort='hot';if(CM.tab==='auc'&&!['end','new','rare'].includes(CM.sort))CM.sort='end';cmRender();$('#cmBody').scrollTop=0;return}
  if((b=e.target.closest('[data-cmf]'))){SFX.tap();CM.f=b.dataset.cmf;cmRender();return}
  if((b=e.target.closest('[data-cms]'))){SFX.tap();CM.sort=b.dataset.cms;cmRender();return}

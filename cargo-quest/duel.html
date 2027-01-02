@@ -127,8 +127,8 @@ const AIS=[['Rita Rush','Gold II'],['Capt. Sprinkle','Silver I'],['Don Gumdrop',
 const SN=n=>{let w=String(n).split(' ');if(/^(the|mr\.|capt\.)$/i.test(w[0])&&w[1])w=w.slice(1);return w.length<=2?w.join(' '):w[0]};const LV=Math.max(0,Math.min(4,CFG.lvl|0)),QM=!!(CFG.story||CFG.qd);const MODES={};let cur=null,opp=null,inGame=false;
 const GUIDE={
 dock:{goal:'<b>GOAL:</b> Put MORE crew on a lot than your rival to win its money.',steps:[['⚓','Your goal','Each round has 3 lots with money on them. Win a lot by sending more crew there than your rival.'],['👆','What you do','You have 6 crew. Tap + and − to place them on the lots, then tap Lock in. Your rival does the same in secret.'],['🏆','Who wins','Both sides reveal at the same time. Biggest crew takes the lot. After 7 rounds, the most money wins.']]},
-contra:{goal:'<b>GOAL:</b> End with more cash than your rival after 10 rounds.',steps:[['📦','Your goal','Make more cash than your rival over 10 rounds. You swap jobs every round.'],['🚢','When you ship','Pick Clean crate (safe, small money) or Hot crate (big money, but you lose cash if the inspector checks it).'],['🔍','When you inspect','Check the crate (costs $100) or wave it through. A nervous-looking rival may be hiding a hot crate.']]},
-market:{goal:'<b>GOAL:</b> Buy low, sell high. Reach $3,000 net worth first.',steps:[['🍬','Your goal','You and a rival trade candy on the same price board for 3 minutes. Whoever has more money (cash plus candy) wins.'],['👆','What you do','Tap Buy on a candy when its price is low. Tap Sell when it is high. Watch the little price line and the news at the bottom.'],['🏆','Who wins','First to $3,000 net worth wins right away. Otherwise the bigger net worth when the 3 minutes end.']]},
+contra:{goal:'<b>GOAL:</b> Reach $3,000 cash by the 10th crate.',steps:[['📦','Your goal','Ship 10 crates and reach $3,000. The inspector is trying to catch you.'],['👆','What you do','For each crate tap Clean ($200, always safe) or Hot ($600). If a Hot crate gets checked, it is seized and you lose $250.'],['📊','Watch Suspicion','The meter shows the chance the next crate gets checked. Hot crates raise it, Clean crates cool it down. Go Hot when it is low.']]},
+market:{goal:'<b>GOAL:</b> Buy when CHEAP, sell when PRICEY. First to $3,000 wins.',steps:[['🍬','Your goal','You and a rival trade 2 candies for 3 minutes. First to $3,000 worth (cash plus candy) wins.'],['🏷️','Read the tags','Each candy is tagged CHEAP, FAIR or PRICEY. Prices swing up and down all the time.'],['👆','What you do','Tap Buy 5 when a candy is CHEAP. Tap Sell all when it turns PRICEY. Repeat.']]},
 clash:{goal:'<b>GOAL:</b> Match 3 or more. Most points in 3 minutes wins.',steps:[['🧩','Your goal','Match 3 or more of the same crate in a row. Earn the most points before the 3 minutes end.'],['👆','What you do','Tap one crate, then tap the crate next to it to swap them. Only swaps that make a match are allowed.'],['💥','Junk','Big combos send gray junk crates to your rival, and theirs land on you. Match next to junk to clear it. 16 junk on your board loses the game.']]}};
 function showGuide(id,done){
  const g=GUIDE[id];if(!g){done&&done();return}let i=0;const m=document.createElement('div');m.className='gd';document.body.appendChild(m);
@@ -162,12 +162,12 @@ function countdown(){
  const iv=I(()=>{n--;if(n<=0){clearInterval(iv);startGame();return}stage.innerHTML=`<div class="cd">${n}</div>`},900)}
 function startGame(){inGame=true;const gl=$('#goal');gl.hidden=false;gl.innerHTML=GUIDE[cur].goal;stage.innerHTML="";stage.onclick=null;MODES[cur].run(stage,finish,opp)}
 function finish(r){
- inGame=false;$('#goal').hidden=true;clearAll();const win=r.you>r.opp,f=r.f||fmt,margin=r.opp>0?(r.you-r.opp)/r.opp:1;
+ inGame=false;$('#goal').hidden=true;clearAll();const win=r.ge?r.you>=r.opp:r.you>r.opp,f=r.f||fmt,margin=r.opp>0?(r.you-r.opp)/r.opp:1;
  const stars=win?(margin>=.35?3:margin>=.12?2:1):0;
  window.__last={win,you:r.you,opp:r.opp};
  stage.innerHTML=`<div class="res ${win?'win':'lose'}"><div class="kick">${MODES[cur].n.toUpperCase()}</div><div class="big">${win?'You win':'You lose'}</div>
- <div class="score"><div class="me"><small>You</small><b>${f(r.you)}</b></div><div class="op"><small>${opp.name}</small><b>${f(r.opp)}</b></div></div>
- <div class="lines"><div style="color:#ffc23d">${win?'Why you won: you finished with more '+(cur==='clash'?'points':cur==='dock'||cur==='contra'?'cash':'net worth')+' than your rival.':'Why you lost: your rival finished with more '+(cur==='clash'?'points':cur==='dock'||cur==='contra'?'cash':'net worth')+'.'}</div>${(r.lines||[]).map(l=>`<div>${l}</div>`).join('')}</div>
+ <div class="score"><div class="me"><small>You</small><b>${f(r.you)}</b></div><div class="op"><small>${r.oppLabel||opp.name}</small><b>${f(r.opp)}</b></div></div>
+ <div class="lines"><div style="color:#ffc23d">${cur==='contra'?(win?'Why you won: you reached the $3,000 target.':'Why you lost: you finished short of the $3,000 target. Go Hot when Suspicion is low.'):win?'Why you won: you finished with more '+(cur==='clash'?'points':cur==='dock'?'cash':'net worth')+' than your rival.':'Why you lost: your rival finished with more '+(cur==='clash'?'points':cur==='dock'?'cash':'net worth')+'.'}</div>${(r.lines||[]).map(l=>`<div>${l}</div>`).join('')}</div>
  <button class="btn" id="bDone">${QM?'Continue':'Collect and leave'}</button>
  ${QM?'':'<button class="btn alt" id="bAgain">Rematch</button>'}</div>`;
  $('#bDone').onclick=()=>{post({kind:'duel',mode:cur,win,place:win?1:2,earned:Math.round(r.you),stars,score:r.you,oppScore:r.opp,lines:(r.lines||[]).map(String)});if(!EMB)showMatch(cur)};
@@ -181,7 +181,7 @@ $('#back').onclick=leave;
 MODES.dock={n:'Dock Wars',tag:'Split your crew across three docks. The bigger crew takes the lot.',
  how:['7 rounds. Each round, split 6 crew across 3 lots.','Both sides reveal at once. More crew on a lot wins its candy money.','Most money after 7 rounds wins.'],
  run(root,end,opp){
- const ROUNDS=7,CREW=6,AICREW=6+(CFG.hard||LV>=3?1:0),RN=['Common','Uncommon','Rare','Epic'];
+ const ROUNDS=7,CREW=6,AICREW=6,RN=['Common','Uncommon','Rare','Epic'];
  const CARDS=[{id:'nap',n:'Napalm',d:'Halves their crew at 1 dock'},{id:'boost',n:'Reinforce',d:'+3 crew at 1 dock'},{id:'raid',n:'Patrol Raid',d:'Halves BOTH crews at 1 dock'},{id:'jack',n:'Jackpot',d:'Your lot pays double if you win it'}];
  let rd=0,sc=[0,0],used=[{},{}],lots,plan,tleft,sel,phase,sweeps=0,wonDocks=0,cardsPlayed=0,iv=null;
  const rar=v=>v>=1000?3:v>=600?2:v>=350?1:0;
@@ -209,7 +209,7 @@ MODES.dock={n:'Dock Wars',tag:'Split your crew across three docks. The bigger cr
   else if(a==='tg'){if(plan.target===i){plan.card=plan.target=null;sel=null}else if(sel){plan.card=sel;plan.target=i;sel=null}}
   render()};
  function aiPlan(){
-  const w=lots.map(v=>Math.pow(v,1.4)*R(.6,1.4));if(Math.random()<.3-.05*LV){const lo=w.indexOf(Math.min(...w));w[lo]*=.15}
+  const ex=.85+.07*LV+(CFG.hard?.1:0),w=lots.map(v=>Math.pow(v,ex)*R(.65,1.35));
   const sum=w.reduce((a,b)=>a+b,0),raw=w.map(x=>x/sum*AICREW),crew=raw.map(Math.floor);let rem=AICREW-crew.reduce((a,b)=>a+b,0);
   raw.map((x,i)=>[x-Math.floor(x),i]).sort((a,b)=>b[0]-a[0]).slice(0,rem).forEach(x=>crew[x[1]]++);
   const p={crew,card:null,target:null},avail=CARDS.filter(c=>!used[1][c.id]);
@@ -235,103 +235,75 @@ MODES.dock={n:'Dock Wars',tag:'Split your crew across three docks. The bigger cr
  function done(){clearInterval(iv);end({you:sc[0],opp:sc[1],lines:[`Docks won: ${wonDocks} of ${ROUNDS*3}`,`Sweeps: ${sweeps}`,`Cards played: ${cardsPlayed}`]})}
  window.__dock={get plan(){return plan},get lots(){return lots},get phase(){return phase},lock};
  newRound()}};
-MODES.contra={n:'Contraband',tag:'A bluffing duel. Smuggle sugar past the inspector, or catch the smuggler.',
- how:['10 rounds. You swap roles each round: Smuggler, then Inspector.','Smuggler: ship a clean candy crate ($200, safe) or a hot crate with banned sugar ($600, risky).','Inspector: check the crate for $100, or wave it through. Watch the nerves meter.','Most cash after 10 rounds wins.'],
+MODES.contra={n:'Contraband',tag:'Smuggle crates past the inspector. Reach the cash target in 10 crates.',
+ how:['10 crates. For each one, ship a Clean crate ($200, always safe) or a Hot crate ($600).','The inspector checks crates at the chance shown on the Suspicion meter.','A Hot crate that gets checked is seized: you lose $250. Every Hot crate raises suspicion, every Clean one lowers it.','Reach $3,000 by the last crate to win.'],
  run(root,end,opp){
- const ROUNDS=10;let cr=null,rd=0,cash=[1000,1000],masks=3,phase,tleft,iv,smug,hist={hot:0,n:0,insp:0,insN:0},caught=0,slipped=0,foiled=0;
- const nerve=(hot,masked)=>masked?.5:clamp((hot?.65:.35)+R(-.22,.22),0,1);
- function newRound(){
-  rd++;smug=rd%2===1?0:1;phase='pick';tleft=12;cr=null;
-  if(smug===1){const insRate=hist.insN?hist.insp/hist.insN:.5,p=clamp(.65-.5*insRate+R(-.1,.1),.12,.7);cr={hot:Math.random()<p};cr.tell=nerve(cr.hot,false)}
-  render();clearInterval(iv);
-  iv=I(()=>{if(phase!=='pick')return;tleft-=.1;const b=$('#tb');if(b)b.style.width=Math.max(0,tleft/12*100)+'%';if(tleft<=0)(smug===0?()=>ship(Math.random()<.5,false):()=>inspect(Math.random()<.5))()},100);
-  }
- const bars=v=>[0,1,2,3,4].map(i=>`<i class="${i<Math.round(v*5)?'on':''}"></i>`).join('');
- const crateSvg=`<svg class="crate" viewBox="0 0 150 110" aria-hidden="true"><rect x="12" y="24" width="126" height="76" rx="8" fill="#8a5a2b" stroke="#3b230e" stroke-width="4"/><path d="M12 48h126M12 76h126" stroke="#3b230e" stroke-width="3"/><rect x="58" y="40" width="34" height="22" rx="4" fill="#ffd1e6"/><text x="75" y="56" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="14" fill="#7a1747">?</text></svg>`;
- function head(){return `<div class="score"><div class="me"><small>You</small><b>${fmt(cash[0])}</b></div><div class="panel" style="flex:.7;text-align:center;padding:4px"><small style="font:800 11px Nunito;color:#bfa8e8">ROUND</small><b style="display:block;font:800 22px 'Baloo 2'">${rd}/${ROUNDS}</b></div><div class="op"><small>${SN(opp.name)}</small><b>${fmt(cash[1])}</b></div></div><div class="bar"><i id="tb" style="width:${tleft/12*100}%"></i></div>`}
- function render(msg){
-  if(smug===0){root.innerHTML=`${head()}<div class="panel" style="text-align:center"><div class="kick">YOU ARE THE SMUGGLER</div>${crateSvg}<p class="tag">${SN(opp.name)} is the inspector. Choose what goes in the crate.</p></div>
-   ${msg?`<div class="ledger">${msg}</div>`:`<div class="two"><button class="btn alt opt" id="bClean">Clean crate<small>Candy. +$200 safe</small></button><button class="btn opt" id="bHot">Hot crate<small>Sugar. +$600 if missed, −$400 if caught</small></button></div>
-   <button class="btn ghost" id="bMask" ${masks?'':'disabled'}>Hide my nerves (${masks} left)</button>`}`;
-   if(!msg){let masked=false;const mk=$('#bMask');mk.onclick=()=>{masked=!masked;mk.textContent=masked?'Nerves hidden ✓':`Hide my nerves (${masks} left)`;mk.classList.toggle('alt',masked)};
-    $('#bClean').onclick=()=>ship(false,masked);$('#bHot').onclick=()=>ship(true,masked)}}
-  else{root.innerHTML=`${head()}<div class="panel" style="text-align:center"><div class="kick">YOU ARE THE INSPECTOR</div>${crateSvg}<div class="nerv" aria-label="Smuggler nerves">${bars(cr.tell)}</div><p class="tag">${cr.tell>.6?'They are sweating.':cr.tell<.4?'They look calm.':'Hard to read.'} Check costs $100.</p></div>
-   ${msg?`<div class="ledger">${msg}</div>`:`<div class="two"><button class="btn alt opt" id="bIns">Inspect<small>Pay $100 fee</small></button><button class="btn opt" id="bWave">Wave through<small>Trust them</small></button></div>`}
-   <div class="ledger">Hot crates caught so far: ${caught}</div>`;
-   if(!msg){$('#bIns').onclick=()=>inspect(true);$('#bWave').onclick=()=>inspect(false)}}}
- function settle(hot,insp,youSmug){
-  let s=0,i=0,t;
-  if(hot&&!insp){s=600;t='Slipped through!'}else if(hot&&insp){s=-400;i=400;t='Busted! Sugar found.'}else if(!hot&&!insp){s=200;t='Clean delivery.'}else{s=350;i=-250;t='False alarm. Inspector pays up.'}
-  if(insp)i-=100;cash[youSmug?0:1]+=s;cash[youSmug?1:0]+=i;
-  return t}
- function ship(hot,masked){
-  if(phase!=='pick'||smug!==0)return;phase='res';if(masked&&masks>0)masks--;
-  const tell=nerve(hot,masked),insRate=hist.n?hist.hot/hist.n:.4,p=clamp(.22+.55*(insRate-.4)+(.9+.1*LV)*(tell-.5),.08,.9),insp=Math.random()<p;
-  hist.n++;hist.hot+=hot?1:0;const t=settle(hot,insp,true);if(hot&&!insp)slipped++;if(hot&&insp)caught++;
-  render(`${hot?'You shipped sugar.':'You shipped candy.'} ${SN(opp.name)} ${insp?'inspected':'waved it through'}. ${t}`);after()}
- function inspect(doIt){
-  if(phase!=='pick'||smug!==1)return;phase='res';hist.insN++;hist.insp+=doIt?1:0;
-  const t=settle(cr.hot,doIt,false);if(cr.hot&&doIt)foiled++;
-  render(`The crate held ${cr.hot?'sugar':'candy'}. ${t}`);after()}
- function after(){clearInterval(iv);T(()=>{if(rd>=ROUNDS)end({you:cash[0],opp:cash[1],lines:[`Smuggler runs that slipped by: ${slipped}`,`Smugglers you caught: ${foiled}`,`Your crates caught: ${caught}`]});else newRound()},2400)}
- window.__contra={get phase(){return phase},get smug(){return smug},get cr(){return cr}};
+ const ROUNDS=10,TARGET=3000,INC=15+LV,DEC=15;let rd=0,cash=0,sus=20,phase,tleft,iv,slipped=0,seized=0,cleanN=0,lastMsg='';
+ const crateSvg=hot=>`<svg class="crate" viewBox="0 0 150 110" aria-hidden="true"><rect x="12" y="24" width="126" height="76" rx="8" fill="${hot?'#9a3b2b':'#8a5a2b'}" stroke="#3b230e" stroke-width="4"/><path d="M12 48h126M12 76h126" stroke="#3b230e" stroke-width="3"/><rect x="50" y="40" width="50" height="22" rx="4" fill="${hot?'#ffc23d':'#ffd1e6'}"/><text x="75" y="56" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="13" fill="#3b0a26">${hot?'SUGAR':'CANDY'}</text></svg>`;
+ const inspector=()=>CFG.story?SN(opp.name):'Inspector';
+ function head(){const need=Math.max(0,TARGET-cash),pct=clamp(cash/TARGET,0,1)*100;
+  return `<div class="score"><div class="me"><small>Your cash</small><b>${fmt(cash)}</b></div><div class="panel" style="flex:.7;text-align:center;padding:4px"><small style="font:800 11px Nunito;color:#bfa8e8">CRATE</small><b style="display:block;font:800 22px 'Baloo 2'">${Math.min(rd,ROUNDS)}/${ROUNDS}</b></div><div class="op"><small>Target</small><b>${fmt(TARGET)}</b></div></div>
+  <div class="bar" style="margin:8px 0 2px"><i style="width:${pct}%"></i></div><div style="text-align:center;font:800 12px Nunito;color:#bfa8e8">${need?`${fmt(need)} to go · ${ROUNDS-rd+ (phase==='pick'?1:0)} crates left`:'Target reached! Keep it up.'}</div>`}
+ function susMeter(){const c=sus>=55?'#ff2e88':sus>=35?'#ffc23d':'#6dffa8';
+  return `<div class="panel" style="text-align:center;padding:10px 12px"><div style="font:800 12px Nunito;letter-spacing:.14em;color:#bfa8e8">SUSPICION · CHANCE THE NEXT CRATE GETS CHECKED</div>
+  <div style="font:800 40px/1.1 'Baloo 2';color:${c}">${Math.round(sus)}%</div><div class="bar" style="height:14px"><i style="width:${sus}%;background:${c}"></i></div>
+  <div style="font:700 12px Nunito;color:#cbb8f0;margin-top:6px">Hot crate: suspicion +${INC}% · Clean crate: suspicion −${DEC}%</div></div>`}
+ function render(res){
+  root.innerHTML=`${head()}${susMeter()}
+  ${res?`<div class="panel" style="text-align:center">${crateSvg(res.hot)}<div style="font:800 20px 'Baloo 2';color:${res.col}">${res.t}</div><div class="tag" style="margin:2px 0 0">${res.d}</div></div>`
+  :`<div class="panel" style="text-align:center;padding:10px"><div class="kick">CRATE ${rd} · WHAT DO YOU SHIP?</div>${lastMsg?`<div class="tag" style="margin:0 0 6px">${lastMsg}</div>`:''}<div class="bar" style="height:6px"><i id="tb" style="width:100%;background:#ffc23d"></i></div></div>
+   <div class="two"><button class="btn alt opt" id="bClean">Clean crate<small>+$200 · always safe</small></button><button class="btn opt" id="bHot">Hot crate<small>+$600 · or −$250 if checked (${Math.round(sus)}%)</small></button></div>`}`;
+  if(!res){$('#bClean').onclick=()=>ship(false);$('#bHot').onclick=()=>ship(true)}}
+ function newRound(){rd++;phase='pick';tleft=15;render();clearInterval(iv);
+  iv=I(()=>{if(phase!=='pick')return;tleft-=.1;const b=$('#tb');if(b)b.style.width=Math.max(0,tleft/15*100)+'%';if(tleft<=0)ship(false)},100)}
+ function ship(hot){
+  if(phase!=='pick')return;phase='res';clearInterval(iv);
+  const checked=Math.random()*100<sus;let res;
+  if(!hot){cash+=200;cleanN++;res={hot,col:'#9ff5f5',t:checked?'Checked. All clean. +$200':'Clean delivery. +$200',d:`${inspector()} ${checked?'opened it and found only candy.':'waved it through.'}`};sus=Math.max(5,sus-DEC)}
+  else if(checked){cash-=250;seized++;res={hot,col:'#ff7a8a',t:'Seized! −$250',d:`${inspector()} checked it and found the sugar.`};sus=Math.min(90,sus+INC)}
+  else{cash+=600;slipped++;res={hot,col:'#6dffa8',t:'Slipped through! +$600',d:`${inspector()} waved it through. Suspicion goes up.`};sus=Math.min(90,sus+INC)}
+  lastMsg=`Last crate: ${res.t}`;render(res);
+  T(()=>{if(rd>=ROUNDS)end({you:cash,opp:TARGET,ge:1,oppLabel:'Target',lines:[`Target: ${fmt(TARGET)}`,`Hot crates that slipped through: ${slipped}`,`Hot crates seized: ${seized}`,`Clean crates: ${cleanN}`]});else newRound()},1900)}
+ window.__contra={get phase(){return phase},get sus(){return sus},get cash(){return cash},ship};
  newRound()}};
-MODES.market={n:'Night Market Duel',tag:'One shared price board. Buy low, sell high, and wreck your rival\'s plans.',
- how:['3 minutes on a live price board. Start with $1,000.','Every trade moves the price for both of you.','Tap Buy and Sell on a candy. Buy when the price is low, sell when it is high.','First to $3,000 net worth wins. Otherwise the biggest net worth at the bell.'],
+MODES.market={n:'Night Market Duel',tag:'Two candies, one price board. Buy when it says CHEAP, sell when it says PRICEY.',
+ how:['3 minutes. You and a rival each start with $1,000.','Prices swing up and down. Each candy is tagged CHEAP, FAIR or PRICEY.','Tap Buy 5 when a candy is CHEAP. Tap Sell all when it turns PRICEY.','First to $3,000 net worth (cash plus candy) wins. Otherwise the richer trader at the bell.'],
  run(root,end,opp){
- const DUR=180,GOAL=3000,CAP=40;
- const C=[{id:'g',n:'Gummies',base:60},{id:'t',n:'Taffy',base:110},{id:'l',n:'Lollies',base:170},{id:'r',n:'Truffles',base:260}].map(c=>({...c,price:c.base,ema:c.base,mod:0,hist:Array(14).fill(c.base)}));
- const cash=[1000,1000],stash=[[0,0,0,0],[0,0,0,0]];let t=0,qty=1,selCard=null,cdUntil=[0,0,0],log='The doors are open. Trade!',over=false,aiNext=3;
- const CARDS=[{id:'rumor',n:'Rumor',d:'+25% price'},{id:'flood',n:'Flood',d:'−25% price'},{id:'raid',n:'Raid',d:'Rival loses 4'}];
- const tot=s=>s.reduce((a,b)=>a+b,0),net=p=>cash[p]+C.reduce((a,c,i)=>a+stash[p][i]*c.price,0);
- const spark=c=>{const mn=Math.min(...c.hist),mx=Math.max(...c.hist),r=mx-mn||1;return `<svg viewBox="0 0 70 22" width="70" height="22" aria-hidden="true"><polyline fill="none" stroke="#9ff5f5" stroke-width="2" points="${c.hist.map((v,i)=>`${i*70/13},${20-(v-mn)/r*18}`).join(' ')}"/></svg>`};
- function trade(p,i,q,buy){const c=C[i];
-  if(buy){q=Math.min(q,CAP-tot(stash[p]),Math.floor(cash[p]/c.price));if(q<=0)return 0;cash[p]-=q*c.price;stash[p][i]+=q;c.price*=1+.012*q}
-  else{q=Math.min(q,stash[p][i]);if(q<=0)return 0;cash[p]+=q*c.price;stash[p][i]-=q;c.price=Math.max(c.base*.35,c.price*(1-.012*q))}
+ const DUR=180,GOAL=3000,AIQ=3+(LV>=2?1:0),AILO=.9,AIHI=1.1;
+ const C=[{n:'Gummies',base:80,e:'🍬'},{n:'Truffles',base:300,e:'🍫'}].map(c=>({...c,per:R(38,52),ph:R(0,6.28),price:c.base,hist:Array(20).fill(c.base)}));
+ const cash=[1000,1000],stash=[[0,0],[0,0]],paid=[[0,0],[0,0]];let t=0,over=false,log='Market is open. Watch the tags.',best=0;
+ const net=p=>cash[p]+C.reduce((a,c,i)=>a+stash[p][i]*c.price,0);
+ const tag=c=>{const r=c.price/c.base;return r<.9?['CHEAP','#6dffa8','Good time to buy']:r>1.1?['PRICEY','#ff7aa8','Good time to sell']:['FAIR','#ffc23d','Wait for a better price']};
+ const spark=c=>{const mn=c.base*.6,mx=c.base*1.4,y=v=>26-clamp((v-mn)/(mx-mn),0,1)*24;
+  return `<svg viewBox="0 0 120 28" width="100%" height="34" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="${y(c.base*1.1)}" width="120" height="${y(c.base*.9)-y(c.base*1.1)}" fill="rgba(255,194,61,.12)"/><line x1="0" x2="120" y1="${y(c.base)}" y2="${y(c.base)}" stroke="#ffffff55" stroke-dasharray="3 3"/><polyline fill="none" stroke="#9ff5f5" stroke-width="2.2" points="${c.hist.map((v,i)=>`${i*120/19},${y(v)}`).join(' ')}"/></svg>`};
+ function trade(p,i,buy,q){const c=C[i];
+  if(buy){q=Math.min(q,Math.floor(cash[p]/c.price));if(q<=0)return 0;cash[p]-=q*c.price;paid[p][i]+=q*c.price;stash[p][i]+=q;c.price*=1+.01*q}
+  else{q=stash[p][i];if(q<=0)return 0;cash[p]+=q*c.price;stash[p][i]=0;paid[p][i]=0;c.price*=1-.008*q}
   return q}
- function tick(){
-  C.forEach(c=>{c.price+=(c.base*(1+c.mod)-c.price)*.12+c.base*R(-.035,.035);c.price=clamp(c.price,c.base*.3,c.base*3);c.mod*=.85;c.ema+=(c.price-c.ema)*.08;c.hist.push(c.price);c.hist.shift()});
-  if(t>0&&t%22===0){const c=pick(C),up=Math.random()<.5;c.mod=up?.32:-.32;log=up?`${c.n} are in demand!`:`${c.n} flooded the docks.`;toast(log)}}
- function render(){
-  const n0=net(0),n1=net(1);
-  root.innerHTML=`<div class="score"><div class="me"><small>You · net</small><b>${fmt(n0)}</b></div><div class="panel" style="flex:.6;text-align:center;padding:4px"><small style="font:800 11px Nunito;color:#bfa8e8">TIME</small><b style="display:block;font:800 22px 'Baloo 2'" id="tm">${Math.max(0,DUR-t)}s</b></div><div class="op"><small>${SN(opp.name)} · net</small><b>${fmt(n1)}</b></div></div>
-  <div class="nw" aria-label="Net worth toward $3000"><i class="y" style="width:${Math.min(100,n0/GOAL*100)}%"></i><i class="o" style="width:${Math.min(100,n1/GOAL*100)}%"></i></div>
-  <div class="row" style="justify-content:space-between"><span class="cn" style="font:800 12px Nunito;color:#bfa8e8">Cash ${fmt(cash[0])} · Stash ${tot(stash[0])}/${CAP}</span><span class="cn" style="font:800 12px Nunito;color:#bfa8e8">Rival stash ${tot(stash[1])}</span></div>
-  ${C.map((c,i)=>{const d=c.price-c.hist[c.hist.length-2];return `<div class="panel mk" data-i="${i}"><div><b style="font:800 15px 'Baloo 2'">${c.n}</b><div class="cn">You ${stash[0][i]} · Rival ${stash[1][i]}</div></div><div><span class="pr ${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${fmt(c.price)}</span> ${spark(c)}</div><div class="bt"><button class="b" data-a="b">Buy</button><button class="s" data-a="s">Sell</button></div></div>`}).join('')}
-  <div class="qty">${[1,5,10].map(q=>`<button data-q="${q}" class="${qty===q?'on':''}">×${q}</button>`).join('')}</div>
-  <div class="cards3">${CARDS.map((c,i)=>{const w=cdUntil[i]>t;return `<button class="cd3${w?' wait':''}${selCard===i?' on':''}" data-c="${i}" style="${selCard===i?'border-color:#ffc23d':''}"><b>${c.n}</b>${w?Math.ceil(cdUntil[i]-t)+'s':c.d}<i class="cool" style="width:${w?(cdUntil[i]-t)/18*100:0}%"></i></button>`}).join('')}</div>
-  <div class="log" id="lg">${selCard!=null?'Tap a candy to use '+CARDS[selCard].n:log}</div>`}
- root.onclick=e=>{if(over)return;const q=e.target.dataset.q,c=e.target.closest('[data-c]'),row=e.target.closest('.mk'),a=e.target.dataset.a;
-  if(q){qty=+q;render();return}
-  if(c){const i=+c.dataset.c;selCard=selCard===i?null:i;render();return}
-  if(!row)return;const i=+row.dataset.i;
-  if(selCard!=null&&a==null){useCard(0,selCard,i);selCard=null;render();return}
-  if(a==='b'){const k=trade(0,i,qty,true);log=k?`Bought ${k} ${C[i].n}`:'Can\'t buy: cash or stash full'}
-  else if(a==='s'){const k=trade(0,i,qty,false);log=k?`Sold ${k} ${C[i].n}`:'Nothing to sell'}
+ function tick(){C.forEach(c=>{const tgt=c.base*(1+.32*Math.sin(2*Math.PI*t/c.per+c.ph));c.price+=(tgt-c.price)*.5+c.base*R(-.03,.03);c.price=clamp(c.price,c.base*.45,c.base*1.7);c.hist.push(c.price);c.hist.shift()})}
+ function render(){const n0=net(0),n1=net(1);
+  const bar=(v,col)=>`<div class="bar" style="height:12px"><i style="width:${clamp(v/GOAL,0,1)*100}%;background:${col}"></i></div>`;
+  root.innerHTML=`<div class="score"><div class="me"><small>You · worth</small><b>${fmt(n0)}</b></div><div class="panel" style="flex:.6;text-align:center;padding:4px"><small style="font:800 11px Nunito;color:#bfa8e8">TIME</small><b style="display:block;font:800 22px 'Baloo 2'">${Math.max(0,DUR-t)}s</b></div><div class="op"><small>${SN(opp.name)} · worth</small><b>${fmt(n1)}</b></div></div>
+  <div class="panel" style="padding:8px 12px"><div class="row" style="justify-content:space-between;font:800 11px Nunito;color:#bfa8e8;letter-spacing:.08em"><span>RACE TO ${fmt(GOAL)}</span><span>Cash ${fmt(cash[0])}</span></div>
+   <div style="display:grid;grid-template-columns:44px 1fr;gap:4px 8px;align-items:center;margin-top:4px;font:800 11px Nunito"><span style="color:#9ff5f5">You</span>${bar(n0,'#19e3e3')}<span style="color:#ffb0d6">${SN(opp.name).split(' ')[0]}</span>${bar(n1,'#ff4fa3')}</div></div>
+  ${C.map((c,i)=>{const [tg,col,hint]=tag(c),own=stash[0][i],avg=own?paid[0][i]/own:0;return `<div class="panel" style="padding:10px 12px;border-color:${col}66">
+   <div class="row" style="justify-content:space-between"><b style="font:800 17px 'Baloo 2'">${c.e} ${c.n}</b><span style="font:800 12px Nunito;color:#06121c;background:${col};border-radius:99px;padding:3px 10px">${tg}</span></div>
+   <div class="row" style="justify-content:space-between;align-items:flex-end"><div><b style="font:800 26px/1 'Baloo 2'">${fmt(c.price)}</b><div style="font:700 11px Nunito;color:#bfa8e8">usual price ${fmt(c.base)} · ${hint}</div></div><div style="font:800 12px Nunito;color:#cbb8f0;text-align:right">You hold ${own}${own?`<br>paid ${fmt(avg)} each`:''}</div></div>
+   ${spark(c)}
+   <div class="two"><button class="btn alt" style="min-height:44px" data-b="${i}">Buy 5</button><button class="btn" style="min-height:44px" data-s="${i}" ${own?'':'disabled'}>Sell all${own?` (${own})`:''}</button></div></div>`}).join('')}
+  <div class="log">${log}</div>`}
+ root.onclick=e=>{if(over)return;const b=e.target.closest('[data-b],[data-s]');if(!b)return;
+  if(b.dataset.b!=null){const i=+b.dataset.b,k=trade(0,i,true,5);log=k?`Bought ${k} ${C[i].n} at ${fmt(C[i].price)}`:'Not enough cash for that'}
+  else{const i=+b.dataset.s,before=cash[0],k=trade(0,i,false);const gain=cash[0]-before;log=k?`Sold ${k} ${C[i].n} for ${fmt(gain)}`:'Nothing to sell'}
   render();check()};
- function useCard(p,ci,i){const c=C[i];cdUntil[ci]=t+18;
-  if(p===1){/* AI cooldowns tracked separately */}
-  if(ci===0){c.price*=1.25;log=`${p?SN(opp.name):'You'} spread a rumor: ${c.n} up`}
-  else if(ci===1){c.price=Math.max(c.base*.35,c.price*.75);log=`${p?SN(opp.name):'You'} flooded ${c.n}`}
-  else{const o=p?0:1,k=Math.min(4,stash[o][i]);stash[o][i]-=k;log=`${p?SN(opp.name):'You'} raided ${k} ${c.n}!`}
-  toast(log)}
- const aiCd=[0,0,0];
- function ai(){
-  if(over)return;
-  let acted=false;
-  C.forEach((c,i)=>{if(acted)return;const dev=(c.price-c.ema)/c.ema,own=stash[1][i];
-   if(own>0&&dev>.07&&Math.random()<.8){trade(1,i,Math.min(own,RI(2,5)),false);acted=true}
-   else if(dev<-.05&&tot(stash[1])<CAP&&Math.random()<.8){trade(1,i,RI(2,5),true);acted=true}});
-  if(!acted&&Math.random()<.4){const i=RI(0,3);if(stash[1][i]>3&&C[i].price>C[i].base)trade(1,i,2,false);else if(cash[1]>C[i].price*2&&C[i].price<C[i].base*.95)trade(1,i,2,true)}
-  if(false&&t>=aiNext){aiNext=t+RI(18,28);const mine=stash[0].indexOf(Math.max(...stash[0])),mineN=stash[0][mine];
-   if(mineN>=4&&Math.random()<.6){const p=0;void p;const k=Math.min(4,stash[0][mine]);stash[0][mine]-=k;log=`${SN(opp.name)} raided ${k} of your ${C[mine].n}!`;toast(log)}
-   else{const own=stash[1].indexOf(Math.max(...stash[1]));if(Math.random()<.5){C[own].price*=1.25;log=`${SN(opp.name)} spread a rumor: ${C[own].n} up`}else{C[mine].price=Math.max(C[mine].base*.35,C[mine].price*.75);log=`${SN(opp.name)} flooded ${C[mine].n}`}toast(log)}}
-  T(ai,RI(1400,2300)-LV*150)}
+ function ai(){if(over)return;
+  C.forEach((c,i)=>{const r=c.price/c.base;if(r<AILO)trade(1,i,true,AIQ);else if(r>AIHI&&stash[1][i])trade(1,i,false)});
+  T(ai,R(2500,4000)-LV*250)}
  function check(){if(over)return;const a=net(0),b=net(1);
   if(a>=GOAL||b>=GOAL||t>=DUR){over=true;clearAll();const hit=a>=GOAL||b>=GOAL;
-   end({you:a,opp:b,lines:[hit?(a>=b?'You reached $3,000 first.':'They reached $3,000 first.'):'The bell rang.',`Your stash at close: ${tot(stash[0])} candy`,`Cash on hand: ${fmt(cash[0])}`]})}}
+   end({you:a,opp:b,lines:[hit?(a>=b?`You reached ${fmt(GOAL)} first.`:`${SN(opp.name)} reached ${fmt(GOAL)} first.`):'The bell rang.',`Candy still held at the end: ${stash[0][0]+stash[0][1]}`,`Cash on hand: ${fmt(cash[0])}`]})}}
  I(()=>{t++;tick();render();check()},1000);
- T(ai,2500);render();
+ T(ai,3000);render();
  window.__mk={C,cash,stash,trade,get t(){return t}}}};
 MODES.clash={n:'Crate Clash',tag:'Match crates on your board. Big combos dump Sugar Patrol junk on your rival.',
  how:['3 minutes. Tap a crate, then a neighbor, to swap. Make rows of 3 or more.','Chains and long rows send gray junk crates to your rival. Junk blocks their board.','Junk clears when a match touches it.','Most points wins. If 16 or more junk crates pile up on a board, that player loses.'],
