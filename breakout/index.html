@@ -51,7 +51,9 @@ input::placeholder{color:#5f8487}
 #cps{position:fixed;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:6px;pointer-events:none}
 #cps i{font-style:normal;width:30px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:700;background:linear-gradient(180deg,#0e3236,#06161a);border:1.5px solid #d9e8e8;color:#d9e8e8;box-shadow:0 3px 0 rgba(0,0,0,.5)}
 #rail{position:fixed;right:8px;z-index:6;display:flex;flex-direction:column;gap:8px}
-#coach[hidden]{display:none}#coach .coachP{flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ffe02e,#ff9a3a);color:#2a2400;display:grid;place-items:center;font:700 16px "Chakra Petch",sans-serif}#coach .coachT{flex:1;min-width:0}
+#coach[hidden],#tourc[hidden],#tourRing[hidden]{display:none}
+#tourc{display:flex;gap:10px;align-items:flex-start;position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 70px);z-index:45;max-width:460px;margin:0 auto;background:rgba(6,22,26,.97);border:2px solid #12d1bd;border-radius:14px;padding:12px 14px;box-shadow:0 14px 40px rgba(0,0,0,.6)}#tourc b{font-size:17px}#tourc p{font-size:13px;line-height:1.4;margin:4px 0 10px;color:#dfe}#tourc .coachP{flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#12d1bd,#1d8cff);color:#03141a;display:grid;place-items:center;font:700 18px "Chakra Petch",sans-serif}#tourc .coachT{flex:1;min-width:0}#tourc .coachK{color:#12d1bd}
+#tourRing{position:fixed;z-index:44;pointer-events:none;border:3px solid #ffe02e;border-radius:14px;box-shadow:0 0 0 4px rgba(255,224,46,.25),0 0 24px rgba(255,224,46,.6);animation:tourP 1.1s ease-in-out infinite}@keyframes tourP{50%{transform:scale(1.04);opacity:.75}}#coach .coachP{flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ffe02e,#ff9a3a);color:#2a2400;display:grid;place-items:center;font:700 16px "Chakra Petch",sans-serif}#coach .coachT{flex:1;min-width:0}
 #coach{display:flex;gap:10px;align-items:flex-start;position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 70px);z-index:30;max-width:460px;margin:0 auto;background:rgba(6,22,26,.97);border:2px solid #ffe02e;border-radius:14px;padding:12px 14px;box-shadow:0 14px 40px rgba(0,0,0,.6)}#coach b{font-size:17px}#coach p{font-size:13px;line-height:1.4;margin:4px 0 10px;color:#dfe}.coachK{font-size:10px;letter-spacing:2px;color:#ffe02e}.coachB{display:flex;gap:6px;justify-content:flex-end}
 .gls p{font-size:13px;line-height:1.4;margin:0 0 8px;text-align:left}.gls b{color:#12d1bd;display:block;font-size:13.5px}
 #usht{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}#usht[hidden]{display:none}
@@ -240,6 +242,9 @@ textarea.code{width:100%;font:12px/1.35 ui-monospace,monospace;background:#04121
 .itgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .it{position:relative;text-align:left;padding:9px 10px 26px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(170deg,#16393d,#0a1f22);box-shadow:0 3px 0 #041013;font-size:12.5px;line-height:1.2}
 .it b{display:block}.it small{display:block;color:var(--dim);font-size:10.5px;margin-top:3px}.it .pr{position:absolute;left:10px;bottom:7px;font-size:10.5px;font-weight:700;color:#a9fff2}.it.own{opacity:.75}.it.own .pr{color:var(--yel)}.it.qcard{padding:9px 10px 10px;display:flex;flex-direction:column;gap:3px}.it.qcard .pr{position:static;margin-top:2px}.it.qcard.own{opacity:1}.it.lock{opacity:.7}.it .pr .ic{width:12px;height:12px;vertical-align:-2px}
+.ipop{text-align:left}.ip-t{font:700 11px "Chakra Petch",sans-serif;letter-spacing:1.5px;color:#12d1bd;text-transform:uppercase}.ip-d{font-size:12.5px;color:var(--dim);margin:4px 0 8px}.ip-v{font-size:12.5px;line-height:1.5;margin-bottom:8px}
+.ip-tb{width:100%;border-collapse:collapse;font-size:13px}.ip-tb th{font-size:10px;letter-spacing:1px;color:var(--dim);text-align:left;padding:2px 4px}.ip-tb td{padding:5px 4px;border-top:1px solid rgba(255,255,255,.07)}.ip-tb td:first-child{color:var(--dim)}.ip-tb td.up{color:#8cff3d;font-weight:700}.ip-tb td.dn{color:#ff7a6a;font-weight:700}
+.qcard{cursor:pointer}.qcard .tap{font-size:10px;color:#12d1bd;letter-spacing:.5px;margin-top:2px}
 .vs{display:inline-block;align-self:flex-start;font:700 10px "Chakra Petch",sans-serif;letter-spacing:.5px;padding:2px 7px;border-radius:6px;margin-top:3px}.vs.up{background:rgba(140,255,61,.16);color:#8cff3d}.vs.dn{background:rgba(255,90,80,.16);color:#ff7a6a}.vs.eq{background:rgba(255,255,255,.08);color:#9fb6c3}
 .tentH{grid-column:1/-1;font:700 11px "Chakra Petch",sans-serif;letter-spacing:2px;color:#12d1bd;text-transform:uppercase;margin:10px 2px 2px;padding-bottom:4px;border-bottom:1px solid rgba(18,209,189,.25)}
 .qrow{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}.qrow .btn{flex:1;min-width:0;height:32px;padding:0 4px;font-size:11.5px;justify-content:center;white-space:nowrap}
@@ -695,6 +700,7 @@ mkItems('marker',[
  ['onyx','Onyx Poppet','Hybrid',8,40,13,1.1,3,1150],['pulse','Pulse X','Electro',7,38,15,1.02,3,1250],['phantom','Phantom Stock','Stock class',16,40,2,.75,4,1300],['storm','Storm LX2','Electro',8,39,15,.95,3,1400],
  ['titan','Titan Mag Elite','Magfed',12,47,13,1.65,4,1500],['zephyr','Zephyr Air','Ultralight electro',7,37,15,.75,4,1600],['apex','Apex Spool','Electro',9,40,15,.9,4,1700],['helix','Helix Pump Carbon','Pump',20,46,3,.8,5,1900],
  ['umbra','Umbra GT','Pro electro',10,41,15,.93,5,2000],['vector','Vector Pro','Pro electro',11,40,15,.88,5,2200],['sentinel','Sentinel Mag','Magfed',14,48,14,1.5,5,2300],['aurora','Aurora Pro LE','Pro edition',12,42,15,.86,6,2800],
+ ['spark','Spark E0','Entry electro',-1,33,11,1.1,0,0],
  ['halo','Halo Pro','Pro edition',10,40,15,.9,4,0,180],['monarch','Monarch Gold','Pro edition',13,43,15,.9,6,0,320],
 ],([id,name,type,acc,dist,rof,wt,req,cost,gold])=>({id,name,type,acc,dist,range:dist,rof,wt,req,cost,gold,desc:`${type} · ${rof} balls/s`}));
 // barrels: [id,name,len(in),kit,material]
@@ -816,13 +822,21 @@ const TIER_FX={marker:{acc:1.6,dist:.9},barrel:{acc:1.1,dist:.8},hopper:{comf:.5
   head:{comf:.8,acc:.2},jersey:{comf:.9,spd:.1},gloves:{comf:.6,acc:.3},pads:{comf:.8},shoes:{comf:.5,spd:.2},pods:{cap:4},harness:{}};
 const PRICE_K={marker:28,barrel:34,hopper:36,tank:30,mask:40,head:26,jersey:26,gloves:26,pads:26,shoes:28,pods:24,harness:24};
 const statScore=x=>x.aim*1+x.range*.8+x.move*2+x.rof*1.4+x.comf*.2+x.cap*.03+(x.pods*x.podCap)*.008+(x.air||0)*.015;
-function tierGear(){if(GEAR._tiered)return;GEAR._tiered=1;for(const t of Object.values(GEAR.tank)){t.shots=Math.round(t.shots*2.6/10)*10;t.desc=`~${t.shots} shots per fill`}const hs=t=>{let v=0;for(const ch of t)v=(v*31+ch.charCodeAt(0))%997;return v/997};
+// Unity: GearLine. Rec line = accurate (mechanical, pump, magfed), Tournament line = fast (electronic). Other gear is shared.
+const REC_TYPES=['Mechanical','Pump','Stock class','Magfed','Heavy magfed','Hybrid'];
+const LINE_STARTER={rec:'viper',tour:'spark'},LINE_NAME={rec:'Rec line',tour:'Tourney line'};
+function lineOf(p){const main=S.squad||'tour';return(S.roster||[]).includes(p)?main:main==='rec'?'tour':'rec'}
+const itLine=(c,id)=>{const it=GEAR[c]&&GEAR[c][id];return it&&it.line};
+const canUse=(p,c,id)=>{const l=itLine(c,id);return!l||l===lineOf(p)};
+function fixLines(){for(const p of allMine()){if(!canUse(p,'marker',p.marker))p.marker=LINE_STARTER[lineOf(p)]}}
+function tierGear(){if(GEAR._tiered)return;GEAR._tiered=1;
+  for(const m of Object.values(GEAR.marker)){m.line=REC_TYPES.includes(m.type)?'rec':'tour';if(m.line==='rec'){m.acc=(+m.acc||0)+3}else{m.rof=Math.min(16,m.rof+1);m.acc=(+m.acc||0)-2}m.desc=`${m.type} · ${m.rof} balls/s · ${LINE_NAME[m.line]}`}for(const t of Object.values(GEAR.tank)){t.shots=Math.round(t.shots*2.6/10)*10;t.desc=`~${t.shots} shots per fill`}const hs=t=>{let v=0;for(const ch of t)v=(v*31+ch.charCodeAt(0))%997;return v/997};
   for(const c of CATS)for(const it of Object.values(GEAR[c])){if(it.gold||!it.req)continue;for(const [k,v] of Object.entries(TIER_FX[c]||{}))it[k]=(+it[k]||0)+v*it.req;if(k_round(c))it.feed=Math.round(it.feed)}
   const base=statScore(pStats({...STD_PLAYER,...kitIds(STARTER)},{}));
   for(const c of CATS)for(const it of Object.values(GEAR[c])){it.q=Math.round((statScore(pStats({...STD_PLAYER,...kitIds(STARTER),[CATK[c]]:it.id},{}))-base)*10)/10;
     if(it.gold||!it.cost)continue;it.cost=Math.max(30,Math.round((60+Math.max(0,it.q)*PRICE_K[c])*(1+.3*it.req)*(.85+.3*hs(it.id))/10)*10)}}
 function k_round(c){return c==='hopper'}
-function migrate(s){tierGear();s.inv=s.inv||{};for(const c of CATS){s.inv[c]=s.inv[c]||[];if(!s.inv[c].includes(STARTER[c]))s.inv[c].push(STARTER[c]);for(const it of Object.values(GEAR[c]))if(!it.cost&&!it.gold&&!it.req&&!s.inv[c].includes(it.id))s.inv[c].push(it.id)}
+function migrate(s){tierGear();s.lineV1=1;s.inv=s.inv||{};for(const c of CATS){s.inv[c]=s.inv[c]||[];if(!s.inv[c].includes(STARTER[c]))s.inv[c].push(STARTER[c]);for(const it of Object.values(GEAR[c]))if(!it.cost&&!it.gold&&!it.req&&!s.inv[c].includes(it.id))s.inv[c].push(it.id)}
   const old={marker:'markers',barrel:'barrels',hopper:'hoppers',harness:'harness'};for(const [c,k] of Object.entries(old))(s.owned&&s.owned[k]||[]).forEach(id=>{if(GEAR[c][id]&&!s.inv[c].includes(id))s.inv[c].push(id)});
   const fix=p=>{for(const c of CATS){const k=CATK[c];if(!GEAR[c][p[k]])p[k]=STARTER[c]}if(!p.phys){let h=0;for(const ch of p.id)h=(h*31+ch.charCodeAt(0))|0;seed=h;p.phys=rollPhys(srnd)}};
   (s.roster||[]).forEach(fix);(s.fa||[]).forEach(fix);if(s.alt)(s.alt.roster||[]).forEach(fix);
@@ -1250,6 +1264,8 @@ FIELDS.push(
   {id:14,terrain:'woods',name:'The Outpost',center:'fort',trees:22,seed:29,half:[{k:'shack',x:-12,z:18},{k:'shack',x:12,z:18},{k:'sandbag',x:-6,z:9},{k:'sandbag',x:6,z:9},{k:'log',x:0,z:24,len:7,rx:1},{k:'rock',x:-19,z:6},{k:'rock',x:19,z:6},{k:'bush',x:-4,z:14},{k:'bush',x:4,z:14},{k:'stump',x:-15,z:27},{k:'stump',x:15,z:27}]},
   {id:15,terrain:'woods',name:'Creek Bed',center:'rock',trees:30,seed:41,half:[{k:'log',x:-16,z:6,len:8},{k:'log',x:-6,z:4,len:6,rx:1},{k:'log',x:12,z:11,len:9},{k:'rock',x:4,z:16},{k:'rock',x:-12,z:19},{k:'fort',x:16,z:24},{k:'bush',x:-2,z:9},{k:'bush',x:-19,z:26},{k:'sandbag',x:7,z:27},{k:'stump',x:20,z:4}]},
   {id:16,terrain:'woods',name:'Deadfall',center:'log',centerLen:8,trees:34,seed:57,half:[{k:'log',x:-10,z:8,len:7,rx:1},{k:'log',x:10,z:8,len:7,rx:1},{k:'log',x:-18,z:16,len:9},{k:'log',x:18,z:16,len:9},{k:'shack',x:0,z:22},{k:'rock',x:-6,z:16},{k:'rock',x:6,z:16},{k:'bush',x:-13,z:26},{k:'bush',x:13,z:26},{k:'stump',x:0,z:5}]},
+  {id:17,terrain:'dirt',name:'Junkyard Dash',center:'car',half:[{k:'car',x:-13,z:8},{k:'drums',x:-15,z:17},{k:'crate',x:-6,z:5},{k:'spool',x:-7,z:14},{k:'pipe',x:2,z:9,len:7},{k:'tires',x:9,z:5},{k:'hut',x:12,z:15},{k:'pallet',x:4,z:20},{k:'drums',x:15,z:22},{k:'tires',x:-3,z:21}]},
+  {id:18,terrain:'woods',name:'Hollow Ridge',center:'shack',trees:24,seed:71,half:[{k:'fort',x:0,z:24},{k:'rock',x:-15,z:8},{k:'rock',x:15,z:12},{k:'log',x:-7,z:15,len:6,rx:1},{k:'log',x:8,z:6,len:5,rx:1},{k:'sandbag',x:-18,z:20},{k:'sandbag',x:12,z:21},{k:'bush',x:-3,z:7},{k:'stump',x:19,z:27},{k:'bush',x:-11,z:26}]},
 );
 // Rec layouts were drawn on older, bigger grounds: fit them to the new size, drop the scattered trees,
 // and give every half the same number of cover pieces as a tournament half (12).
@@ -1588,7 +1604,7 @@ function openUnit(u){if(!u)return;let el=$('usht');if(!el){el=document.createEle
   el.querySelectorAll('[data-food]').forEach(b=>b.onclick=()=>{const k=b.dataset.food,it=ITEMS[k];if((S.items[k]|0)<=0)return;if((u._snk|0)>=2){toast(`${u.name} is full. Two snacks per match.`,'g');return}S.items[k]--;u._snk=(u._snk|0)+1;u.cond=u.cond||{clean:90,energy:90};u.cond.energy=clamp(u.cond.energy+((it.fx&&it.fx.energy)||10),0,100);st.move+=1;st.aim+=2;save();sfx('pour');floatText(u.x,u.z,'+1 MOVE +2 AIM','#8cff3d');updateUI();drawOrders();openUnit(u)});
   el.hidden=false}
 // ---------- first-time help (Unity: OnboardingCoach, Glossary)
-const GLOSS=[['Marker','Your paintball gun. Rate of fire (balls per second) and weight matter.'],['Barrel','Longer barrels shoot farther and tighter.'],['Hopper','Holds the paint on top of the marker. More balls between reloads.'],['Tank','Air that fires the marker. HPA is steady; CO2 is cheap but weak in the cold. It runs down over a match.'],['Pods','Spare paint in tubes on your back. Players reload from them.'],['Bunker','Inflatable cover. Big ones (Can, Temple) protect more; the Snake is low and hard to shoot from.'],['Breakout','The opening run off the start line on turn 1. Everyone sprints to their first bunker.'],['Lane','Aim down a line and shoot anyone who runs through it.'],['Bunkering','Rushing an opponent behind his bunker to shoot him point-blank.'],['Hang the flag','Carry the flag to the other side to win the point.'],['Rec','Casual games at the local park. Your gear and stats count.'],['Tournament','Ranked events. Everyone uses the same standard kit, so it is pure skill.'],['Story','Your team\'s season: cutscenes, a rival and chapters. Gear counts.'],['Pro','The top division. Earn RP in every mode to climb there.']];
+const GLOSS=[['Marker','Your paintball gun. Rate of fire (balls per second) and weight matter.'],['Barrel','Longer barrels shoot farther and tighter.'],['Hopper','Holds the paint on top of the marker. More balls between reloads.'],['Tank','Air that fires the marker. HPA is steady; CO2 is cheap but weak in the cold. It runs down over a match.'],['Pods','Spare paint in tubes on your back. Players reload from them.'],['Bunker','Inflatable cover. Big ones (Can, Temple) protect more; the Snake is low and hard to shoot from.'],['Breakout','The opening run off the start line on turn 1. Everyone sprints to their first bunker.'],['Lane','Aim down a line and shoot anyone who runs through it.'],['Bunkering','Rushing an opponent behind his bunker to shoot him point-blank.'],['Hang the flag','Carry the flag to the other side to win the point.'],['Rec','Casual woods and hyperball games with your rec squad and the accurate rec line of markers.'],['Tournament','Ranked events for your tourney squad, with the fast tourney line of markers. Start basic and earn better gear.'],['Story','Your team\'s season: cutscenes, a rival and chapters. Gear counts.'],['Pro','The top division. Earn RP in every mode to climb there.']];
 function showGlossary(){modal('Paintball words',h(`<div class="gls">${GLOSS.map(([k,d])=>`<p><b>${k}</b> ${d}</p>`).join('')}</div>`),[['Got it',null,'pri']])}
 // Unity: TrainingCoach. Each step waits for the player to actually do it (done()), on the right turn (t: 1 = break, 2 = later turns)
 const COACH=[{t:1,k:'Pick a player',d:'Tap one of your players, on the field or in the bottom row.',done:()=>!!sel},
@@ -1598,6 +1614,33 @@ const COACH=[{t:1,k:'Pick a player',d:'Tap one of your players, on the field or 
   {t:2,k:'Shoot',d:'Now tap SHOOT, then an orange player you can see. The number is your chance to hit him.',done:()=>alive(BLUE).some(u=>u.order&&u.order.target)},
   {t:2,k:'Lanes, bunkering, gear',d:'LANE watches a line and shoots anyone who runs through it. BUNKER rushes a pinned player. UNIT shows his gear, air, snacks and SPRAY.',done:()=>COACH._skip},
   {t:2,k:'End the turn',d:'Tap NEXT. Your players act, then theirs. Hit all five or hang the flag to win the point. You\'re ready.',done:()=>state!=='plan'}];
+// ---------- guided tour (Unity: GuidedTour): Ray, the field owner, walks a new player from HQ through the staging area,
+// buying, the loadout and a practice game. Each step knows its screen, an element to point at, and when it is done.
+const scrNow=()=>{const vis=id=>{const e=$(id);return e&&!e.hidden};if(vis('lo'))return'lo';if(vis('stage'))return'stage';if(vis('hq'))return'hq';if(M&&!vis('hq'))return'match';return''};
+const TOUR=[
+ {scr:'hq',el:'#goR',k:'Welcome to the field!',d:'I\'m Ray, I run this place. This is HQ: your team, the shop and events all live here. Your first stop is the staging area. Tap STAGING AREA.',done:()=>scrNow()==='stage'},
+ {scr:'stage',k:'The staging area',d:'This is where your squad waits between games. Those are your players by your tent. Tap one of them.',done:()=>!!stSel},
+ {scr:'stage',k:'Visit a stall',d:'Now tap a stall and he walks over. The gear tent sells markers and gear; the others sell paint, air, snacks and tech.',done:()=>!!(stVendor&&stVendor.k)},
+ {scr:'stage',k:'Check before you buy',d:'In the gear tent, tap any item. A card shows exactly what it changes for that player: rate of fire, accuracy, range and more.',done:()=>(window._ipOpened||0)>TOUR._t0,manual:'Skip this'},
+ {scr:'stage',el:'#stGo:not([hidden]),#stSkip:not([hidden])',k:'Call your game',d:'Buy something if you like. Each copy goes on one player. When you\'re ready, tap Call the ref now (or ACCEPT GAME once the ref is here), then accept your starting five.',done:()=>scrNow()==='lo'||scrNow()==='match'},
+ {scr:'lo',k:'Your loadout',d:'Every game starts here. Each slot is a piece of gear: tap one to swap it. LOOK is apparel. BEST AVAILABLE puts your best spare gear on.',done:()=>!!($('loPick')&&!$('loPick').hidden),manual:'Got it'},
+ {scr:'lo',el:'#loGo',k:'Practice game',d:'Tap START MATCH. It\'s a practice game against my house team, and I\'ll coach you through every button.',done:()=>scrNow()==='match'},
+ {scr:'hq|stage',k:'That\'s the basics',d:'After every game you\'re back in the staging area. Rec games use your rec squad and the accurate rec markers. Tournaments (See events on the Play tab) use your tourney squad and the fast tourney markers. Go get \'em.',done:()=>false,manual:'Let\'s play'}];
+let tourI=0,tourTimer=null;
+function tourStart(force){S.opt=S.opt||{};if(S.opt.toured&&!force)return;if(tourTimer)return;tourI=S.opt.tourI|0;if(!tourI){S.opt.trained=0;S.opt.coach=0;save()}TOUR._t0=Date.now();tourTimer=setInterval(tourTick,350);tourTick()}
+function tourEnd(){clearInterval(tourTimer);tourTimer=null;S.opt=S.opt||{};S.opt.toured=1;S.opt.tourI=0;save();['tourc','tourRing'].forEach(i=>{const e=$(i);if(e)e.remove()})}
+function tourTick(){if(tourI>=TOUR.length)return tourEnd();const st=TOUR[tourI],scr=scrNow();let c=$('tourc'),r=$('tourRing');
+  if(st.done()){tourI++;S.opt.tourI=tourI;save();TOUR._t0=Date.now();sfx('pin');return tourTick()}
+  // step 7 waits until the practice match is over
+  if(tourI===TOUR.length-1&&!S.opt.trained){if(c)c.hidden=true;if(r)r.hidden=true;return}
+  const show=st.scr.split('|').includes(scr)&&($('modal').hidden||tourI===4);if(!show){if(c)c.hidden=true;if(r)r.hidden=true;return}
+  if(!c){c=document.createElement('div');c.id='tourc';document.body.appendChild(c)}c.hidden=false;
+  if(c.dataset.i!==String(tourI)){c.dataset.i=tourI;c.innerHTML=`<div class="coachP">R</div><div class="coachT"><div class="coachK">RAY · FIELD OWNER · ${tourI+1}/${TOUR.length}</div><b>${st.k}</b><p>${st.d}</p><div class="coachB"><button class="btn sm" data-c="skip">Skip tour</button>${st.manual?`<button class="btn sm pri" data-c="next">${st.manual}</button>`:''}</div></div>`;
+    c.querySelector('[data-c=skip]').onclick=()=>{tourEnd();S.opt.trained=1;S.opt.coach=1;save()};const nx=c.querySelector('[data-c=next]');if(nx)nx.onclick=()=>{tourI++;S.opt.tourI=tourI;save();TOUR._t0=Date.now();tourTick()}}
+  const t=st.el&&document.querySelector(st.el);if(t&&t.offsetParent&&c.dataset.sc!==String(tourI)){c.dataset.sc=tourI;try{t.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}
+  if(t&&t.offsetParent){const b=t.getBoundingClientRect();if(!r){r=document.createElement('div');r.id='tourRing';document.body.appendChild(r)}r.hidden=false;Object.assign(r.style,{left:(b.left-6)+'px',top:(b.top-6)+'px',width:(b.width+12)+'px',height:(b.height+12)+'px'});
+    // keep the card away from the target
+    c.style.top=b.top>innerHeight*.5?'calc(env(safe-area-inset-top) + 70px)':'auto';c.style.bottom=b.top>innerHeight*.5?'auto':'calc(env(safe-area-inset-bottom) + 20px)'}else{if(r)r.hidden=true;c.style.top='calc(env(safe-area-inset-top) + 70px)';c.style.bottom='auto'}}
 let coachI=0,coachTimer=null;
 function coachOn(){return M&&!M.vs&&(M.train||!(S.opt&&S.opt.coach))}
 function coachStart(){if(!coachOn())return;if(coachTimer)return;coachI=0;coachTimer=setInterval(coachTick,350);coachTick()}
@@ -2296,7 +2339,7 @@ function modal(title,body,btns){const b=$('modalBox');b.innerHTML=`<h1></h1><div
   const acts=b.querySelector('.acts');(btns||[['OK',null,'pri']]).forEach(([l,fn,cls])=>{const x=document.createElement('button');x.className='btn '+(cls||'');x.textContent=l;x.onclick=()=>{$('modal').hidden=true;if(fn)fn()};acts.appendChild(x)});$('modal').hidden=false;b.scrollTop=0}
 const h=(html)=>{const d=document.createElement('div');d.innerHTML=html;return d};
 const A=(i)=>`class="anim" style="--i:${i}"`;
-function firstGloss(){S.opt=S.opt||{};if(S.opt.gloss)return;S.opt.gloss=1;save();setTimeout(()=>{if($('modal')&&$('modal').hidden)showGlossary()},900)}
+function firstGloss(){S.opt=S.opt||{};if(!S.opt.toured){hqTab='play';setTimeout(()=>{renderHQ();tourStart()},400);return}if(S.opt.gloss)return;S.opt.gloss=1;save();setTimeout(()=>{if($('modal')&&$('modal').hidden)showGlossary()},900)}
 function showHQ(tab){if(tab)hqTab=tab;if(state==='over'||state==='pointover')backdrop();state='hq';M=null;document.body.classList.add('menu');$('hq').hidden=false;
   if(!$('deco1').innerHTML){$('deco1').innerHTML=splatSVG('#ff3fa4',7);$('deco2').innerHTML=splatSVG('#12d1bd',3)}resize();renderHQ();if(S.onboarded)firstGloss()}
 function renderHead(){const d=divOf(S.rp);$('hqBadge').innerHTML=crestSVG(S.team.tag,S.team.c1,S.team.c2);
@@ -2312,9 +2355,10 @@ function needCredits(cost,then){const short=cost-S.credits,pk=CR_PACKS.find(p=>p
 const gearIds=p=>{const g={};for(const c of CATS)g[CATK[c]]=p[CATK[c]];return g};
 function cfgFrom(p,fac){const q=UNIFORM?{...p,...kitIds(UNIFORM_KIT)}:p;return{id:p.id,name:p.name,num:p.num,role:p.role,marker:q.marker,mask:p.mask,gear:gearIds(q),phys:p.phys,stats:UNIFORM?stdStats():pStats(q,fac),cond:UNIFORM?{clean:100,energy:100}:undefined}}
 // AI kit: best affordable gear for the team's strength
-function aiKit(p,str){if(UNIFORM)return applyKit(p);for(const c of CATS){const pool=Object.values(GEAR[c]).filter(it=>it.req<=clamp(str,0,6)&&!it.gold);pool.sort((a,b)=>b.req-a.req);const top=pool.slice(0,Math.max(3,Math.ceil(pool.length/2)));p[CATK[c]]=pick(top).id}return p}
+let GEARLINE='tour';
+function aiKit(p,str){if(UNIFORM)return applyKit(p);for(const c of CATS){const pool=Object.values(GEAR[c]).filter(it=>it.req<=clamp(str,0,6)&&!it.gold&&(!it.line||it.line===GEARLINE));pool.sort((a,b)=>b.req-a.req);const top=pool.slice(0,Math.max(3,Math.ceil(pool.length/2)));p[CATK[c]]=pick(top).id}return p}
 function aiRoster(str){const roles=['front','runner','mid','laner','back'];const mk=str>=6?['halo','vanta']:str>=5?['vanta','rhino']:str>=4?['vanta','kestrel','bastion']:str>=3?['kestrel','rhino']:str>=2?['viper','kestrel']:['viper'];
-  return roles.map((r,i)=>{const p=mkPlayer(pick(NAMES),1+Math.floor(rnd()*98),r,clamp(Math.round(str*1.3+rnd()-1.2),1,10));aiKit(p,str-2);if(str<=2)p.marker=pick(mk);
+  return roles.map((r,i)=>{const p=mkPlayer(pick(NAMES),1+Math.floor(rnd()*98),r,clamp(Math.round(str*1.3+rnd()-1.2),1,10));aiKit(p,str-2);if(str<=2)p.marker=pick(mk);if(GEAR.marker[p.marker]&&GEAR.marker[p.marker].line&&GEAR.marker[p.marker].line!==GEARLINE){const pool=Object.values(GEAR.marker).filter(m=>m.line===GEARLINE&&!m.gold&&m.req<=Math.max(0,str-2));p.marker=pool.length?pick(pool).id:LINE_STARTER[GEARLINE]}
     return cfgFrom(p,{airsmith:Math.floor(str/2),gym:Math.floor(str/3)})})}
 function howTo(){modal('HOW TO PLAY',h(`<ul class="how">
   <li data-n="1"><b>5 on 5, one hit and you're out.</b> Hit players raise a hand and walk off. Eliminate all five or <b>hang the flag</b>: grab it from the center and carry it to their start box.</li>
@@ -2324,7 +2368,7 @@ function howTo(){modal('HOW TO PLAY',h(`<ul class="how">
   <li data-n="5"><b>The breakout.</b> Both teams set a run for all 5 players in secret, tap READY, and the ref counts down 10 seconds. On the whistle all 10 run at once and paint is live. <b>Movement points.</b> The breakout is free. You start with 20; each move after costs 1 to 5 by distance. You earn 5 a turn, <b>+10 for every elimination</b>, and <b>+10 a minute for each control circle</b> (A, B, C) you hold.</li>
   <li data-n="6"><b>Paint runs out.</b> Players pour pods into their hoppers on their own when they run low. SPRAY dumps paint fast for one turn: wider shots, two chances to hit, and it usually pins. Gear changes speed, range and rate of fire, so customise in TEAM.</li>
   <li data-n="7"><b>Two teams.</b> Your <b>tournament team</b> plays ranked events on sup-air turf. Your <b>rec team</b> plays casual hyperball and woods games with slower markers. Switch in TEAM.</li>
-  <li data-n="8"><b>The pits.</b> Games are called every 5 minutes. Between games, fill tanks, buy paint, clean markers and feed tired players. Dirty markers jam, and wet or cold paint breaks in the barrel.</li></ul>`),[['Glossary',()=>setTimeout(showGlossary,50)],['Replay training',()=>{S.opt=S.opt||{};S.opt.coach=0;S.opt.trained=0;save();toast('Your next Rec game is a training match with Coach Ray','g')}],['GOT IT',null,'pri']])}
+  <li data-n="8"><b>The pits.</b> Games are called every 5 minutes. Between games, fill tanks, buy paint, clean markers and feed tired players. Dirty markers jam, and wet or cold paint breaks in the barrel.</li></ul>`),[['Glossary',()=>setTimeout(showGlossary,50)],['Replay training',()=>{S.opt=S.opt||{};S.opt.coach=0;S.opt.trained=0;S.opt.toured=0;S.opt.tourI=0;save();toast('Ray will walk you through it again, starting now','g');setTimeout(()=>{hqTab='play';renderHQ();tourStart(true)},600)}],['GOT IT',null,'pri']])}
 
 // ---------- TEAM
 function hqTeam(B){
@@ -2436,7 +2480,7 @@ const LO_LOOK=[['jersey'],['gloves'],['pads'],['shoes'],['head']];
 const LO_ABBR={barrel:'BRL',hopper:'HOP',tank:'AIR',pods:'POD',harness:'POD',mask:'MSK',jersey:'JSY',gloves:'GLV',pads:'PAD',shoes:'SHO',head:'HAT'};
 const LO={};
 function teamOrder(){const L=lineupPlayers();return[...L,...S.roster.filter(p=>!L.includes(p))]}
-function openLoadout(o){LO.o=o;LO.list=(o.list||[]).filter(Boolean);LO.sel=(o.sel&&LO.list.find(p=>p.id===o.sel))||LO.list[0];LO.tab='gear';LO.prev=null;
+function openLoadout(o){try{fixLines()}catch(e){}LO.o=o;LO.list=(o.list||[]).filter(Boolean);LO.sel=(o.sel&&LO.list.find(p=>p.id===o.sel))||LO.list[0];LO.tab='gear';LO.prev=null;
   let el=$('lo');if(!el){el=document.createElement('div');el.id='lo';document.body.appendChild(el);
     // ghost-tap guard: ignore taps that land right after the screen or the picker opens
     el.addEventListener('click',e=>{if(Date.now()-(LO.t||0)<450){e.stopPropagation();e.preventDefault()}},true)}
@@ -2444,18 +2488,18 @@ function openLoadout(o){LO.o=o;LO.list=(o.list||[]).filter(Boolean);LO.sel=(o.se
 function closeLoadout(){const el=$('lo');if(el)el.hidden=true;loPickClose()}
 function loMsg(t){const m=$('loMsg');if(!m)return;m.textContent=t;m.classList.add('show');clearTimeout(LO.mt);LO.mt=setTimeout(()=>m.classList.remove('show'),2600)}
 function loDraw(){const o=LO.o,el=$('lo'),stg=o.kind==='stage',team=o.kind==='team'||stg;
-  const sub=stg?(stageKind==='tour'?'Tournament uses the standard kit · gear counts in Rec and Story':'Your gear counts in Rec'):team?'Your gear counts in Rec and Story':o.kind==='rec'?'Rec match · your gear counts':'Story match · your gear counts';
+  const sub=stg?(stageKind==='tour'?'Tourney squad · tourney line markers':'Rec squad · rec line markers'):team?'Your gear counts in Rec, Story and tournaments':o.kind==='rec'?'Rec match · your gear counts':o.kind==='tour'?'Tournament match · your tourney gear':'Story match · your gear counts';
   el.innerHTML=`<div class="lo-top"><button class="btn sm" id="loBack">${ico('back')}${stg?'Staging':team?'Team':'Back'}</button><div class="lo-tt"><b>LOADOUT</b><small>${sub}</small></div></div>
     <div class="lo-strip" id="loStrip"></div>
     <div class="lo-scroll" id="loScroll"><div class="lo-hero"><div class="lo-stage" id="loStage"></div><div class="lo-side"><div class="lo-id"><b id="loNm"></b><span id="loRole"></span></div><div class="lo-bars" id="loBars"></div></div><div class="lkx" id="loX"></div></div>
       <div class="lo-tabs" id="loTabs"><button data-t="gear">GEAR</button><button data-t="look">LOOK</button></div><div id="loSlots"></div>
-      <p class="lo-note">${o.kind==='rec'?'Rec rule: fire rate is capped at 8 balls a second. ':''}Stats come from each player's gear, build, level and role. Starter gear is free for every player. Anything else is one copy per purchase: buy 2 of a barrel and two players can carry it. Tournaments and online play put everyone on the same standard kit.</p></div>
+      <p class="lo-note">${o.kind==='rec'?'Rec rule: fire rate is capped at 8 balls a second. ':''}Stats come from each player's gear, build, level and role. Starter gear is free for every player. Anything else is one copy per purchase: buy 2 of a barrel and two players can carry it. Rec and Story use the accurate rec line of markers; tournaments use the fast tourney line. Online head-to-head puts everyone on the same kit.</p></div>
     <div class="lo-foot"><button class="btn sm" id="loStd">Best available</button><button class="btn pri" id="loGo">${team?'DONE':ico('play')+'START MATCH'}</button></div>
     <div class="lo-pick" id="loPick" hidden></div><div class="lo-msg" id="loMsg"></div>`;
   const loDone=()=>{if(stg){try{stageTeam();stRefresh()}catch(e){}}else renderHQ()};
   $('loBack').onclick=()=>{closeLoadout();if(team)loDone();else if(o.onBack)o.onBack()};
   $('loGo').onclick=()=>{closeLoadout();if(team)loDone();else if(o.onGo)o.onGo()};
-  $('loStd').onclick=()=>{const p=LO.sel;let n=0;for(const c of CATS){const k=CATK[c],cur=GEAR[c][p[k]];let best=cur;for(const it of Object.values(GEAR[c]))if((it.id===p[k]||gearFree(c,it.id,p)>0)&&(!best||(it.q||0)>(best.q||0)))best=it;if(best&&best.id!==p[k]){p[k]=best.id;n++}}save();sfx('pin');loMsg(n?`${p.name} now has the best gear you have spare (${n} change${n>1?'s':''}).`:`${p.name} already has the best gear you have spare.`);loUnit();loSlots()};
+  $('loStd').onclick=()=>{const p=LO.sel;let n=0;for(const c of CATS){const k=CATK[c],cur=GEAR[c][p[k]];let best=cur;for(const it of Object.values(GEAR[c]))if(canUse(p,c,it.id)&&(it.id===p[k]||gearFree(c,it.id,p)>0)&&(!best||(it.q||0)>(best.q||0)))best=it;if(best&&best.id!==p[k]){p[k]=best.id;n++}}save();sfx('pin');loMsg(n?`${p.name} now has the best gear you have spare (${n} change${n>1?'s':''}).`:`${p.name} already has the best gear you have spare.`);loUnit();loSlots()};
   $('loTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{LO.tab=b.dataset.t;loSlots()});
   loStrip();loUnit();loSlots()}
 function loStrip(){const st=$('loStrip');st.innerHTML='';const starters=S.lineup||[];
@@ -2481,7 +2525,7 @@ function loSlots(){const p=LO.sel,box=$('loSlots');box.innerHTML='';
   if(LO.tab==='look'){const w=h(`<div class="lo-sl" style="margin:10px 2px 6px"><i>Mask colour</i></div>`).firstChild;box.appendChild(w);const sw=document.createElement('div');sw.className='sw';
     PALETTE.forEach(col=>{const b=document.createElement('button');b.style.background=col;b.setAttribute('aria-label','Mask colour '+col);if(p.mask===col)b.className='on';b.onclick=()=>{p.mask=col;save();lkModel(p);loSlots()};sw.appendChild(b)});box.appendChild(sw)}}
 function loPick(cs,c){const P=$('loPick'),p=LO.sel,key=CATK[c],base=pStats(p,S.fac);LO.t=Date.now();
-  const all=Object.values(GEAR[c]),items=all.filter(it=>gearOwned(c,it.id)>0||p[key]===it.id).sort((a,b)=>((b.id===p[key])-(a.id===p[key]))||(a.req-b.req)||(a.cost-b.cost)),more=all.length-items.length;
+  const all=Object.values(GEAR[c]).filter(it=>canUse(p,c,it.id)),items=all.filter(it=>gearOwned(c,it.id)>0||p[key]===it.id).sort((a,b)=>((b.id===p[key])-(a.id===p[key]))||(a.req-b.req)||(a.cost-b.cost)),more=all.length-items.length;
   P.innerHTML=`<div class="lo-ph"><b>${CAT_NAME[c]}</b><small>#${p.num} </small><button class="lo-px" id="loPx" aria-label="Close">✕</button></div>
     ${cs.length>1?`<div class="lo-seg">${cs.map(k=>`<button data-c="${k}" class="${k===c?'on':''}">${CAT_NAME[k]}</button>`).join('')}</div>`:''}<div class="lo-pl" id="loPl"></div>
     <p class="lo-note">${more?`${more} more in the Shop and the staging gear tent.`:'You own every option here.'}</p>`;
@@ -2536,11 +2580,14 @@ function hqShop(B){
     c.querySelector('button').onclick=()=>modal('Demo purchase',`This would charge ${pk.price}. In this demo it's free: add ${fmt(pk.cr)} credits?`,[['Cancel',null],['ADD CREDITS',()=>{S.credits+=pk.cr;save();sfx('cash');renderHead();toast(`+${fmt(pk.cr)} credits`,'g')},'pri']]);crp.appendChild(c)});
   // gear store (Unity: StoreCatalog view over GearDB, purchases go to the shared inventory)
   const gc=$('gcats'),gg=$('ggrid');CATS.forEach(c=>{const b=document.createElement('button');b.className='chipT'+(shopCat===c?' on':'');b.textContent=CAT_NAME[c];b.onclick=()=>{shopCat=c;gc.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawGear()};gc.appendChild(b)});
-  function drawGear(){gg.innerHTML='';const c=shopCat,dv=divOf(S.rp).i,bestQ=Math.max(0,...Object.values(GEAR[c]).filter(i=>gearOwned(c,i.id)>0).map(i=>i.q||0));let lastReq=-1;Object.values(GEAR[c]).sort((a,b)=>(a.gold?1:0)-(b.gold?1:0)||a.req-b.req||a.cost-b.cost).forEach(it=>{const n=gearOwned(c,it.id),fr=n===Infinity,gp=goldPrice(it),lock=!it.gold&&it.req>dv;
+  function drawGear(){gg.innerHTML='';const c=shopCat,dv=divOf(S.rp).i;let lastReq=-1,lastLine='';Object.values(GEAR[c]).sort((a,b)=>(a.line||'').localeCompare(b.line||'')||(a.gold?1:0)-(b.gold?1:0)||a.req-b.req||a.cost-b.cost).forEach(it=>{const bestQ=Math.max(0,...Object.values(GEAR[c]).filter(i=>(i.line||'')===(it.line||'')&&gearOwned(c,i.id)>0).map(i=>i.q||0));
+    if(it.line&&it.line!==lastLine){lastLine=it.line;lastReq=-1;gg.append(h(`<div class="tentH" style="color:#ffe02e">${it.line==='rec'?'REC LINE · accurate, for Rec and Story':'TOURNEY LINE · fast, for tournaments'}</div>`))}const n=gearOwned(c,it.id),fr=n===Infinity,gp=goldPrice(it),lock=!it.gold&&it.req>dv;
     {const key=it.gold?99:it.req;if(key!==lastReq){lastReq=key;gg.append(h(`<div class="tentH">${it.gold?'Gold items':esc(DIVS[it.req]?DIVS[it.req].n:'Division')}${!it.gold&&it.req>dv?' · locked':''}</div>`))}}
     const b=h(`<div class="it buy shopit qcard ${n>0&&!fr?'own':''} ${lock?'lock':''}">${c==='marker'?`<div class="mk">${markerSVG(it.id)}</div>`:''}<b>${esc(it.name)}</b><small>${esc(itemExtra(c,it))}</small><span class="pr">${fr?'FREE · STARTER GEAR':lock?`${ico('lock')} Unlocks at ${esc(DIVS[it.req].n)}`:n?`You have ${n}`:it.gold?'Gold item':'Not owned'}</span>${fr?'':vsTag((it.q||0)-bestQ).replace('BETTER','BETTER THAN YOURS').replace('WORSE','WORSE THAN YOURS').replace('SAME','SAME AS YOURS')}<div class="qrow"></div></div>`).firstChild;
-    const row=b.querySelector('.qrow');
-    if(fr){row.remove();b.onclick=()=>toastHQ(`${it.name} is starter gear: free for every player. Assign it in TEAM, LOADOUT.`)}
+    const row=b.querySelector('.qrow');b.insertAdjacentHTML('beforeend','<div class="tap">Tap to compare ›</div>');
+    const who=(()=>{const L=lineupPlayers(),mine=L.find(q=>canUse(q,c,it.id));if(mine)return mine;ensureRec();const o=(S.alt.lineup||[]).map(id=>S.alt.roster.find(q=>q.id===id)).filter(Boolean);return o[0]||L[0]})();
+    b.addEventListener('click',e=>{if(e.target.closest('.qrow')||!who)return;itemPop(c,it,who,fr||lock?[]:[[it.gold?`Buy · ${gp} G`:`Buy · ${fmt(it.cost)} CR`,()=>{const q=row.querySelector('.qty b');row.querySelector('.btn:last-child').click()},'pri']])});
+    if(fr){row.remove()}
     else if(lock){const g=h(`<button class="btn sm">${ico('gem')} ${gp} G early</button>`).firstChild;row.append(g);
       g.onclick=()=>modal(`Unlock ${it.name} early?`,`It opens at ${esc(DIVS[it.req].n)} (${DIVS[it.req].rp} RP). You can buy one copy now for ${gp} gold.`,[['Cancel',null],[`${gp} GOLD`,()=>{if(S.gold<gp){toastHQ('Not enough gold.');return}S.gold-=gp;S.inv[c].push(it.id);save();sfx('cash');renderHead();drawGear();toast(`${it.name} added. Assign it in LOADOUT.`,'g')},'pri']])}
     else{let q=1;const by=h(`<button class="btn sm ${it.gold?'tl':'pri'}"></button>`).firstChild;const lab=()=>by.innerHTML=it.gold?`${ico('gem')} ${gp*q} G`:`${fmt(it.cost*q)} CR`;
@@ -2606,13 +2653,13 @@ function ensureRec(){if(S.alt)return;const names=['MOOSE','GUNNY','SARGE','DOC',
   const roster=names.map((n,i)=>{const p=mkPlayer(n,[4,12,31,8,45,19][i],roles[i]);if(REC_STYLE){p.marker=REC_MARK[i%REC_MARK.length];p.jersey=REC_JS[i%3];const hd=REC_HD.filter(id=>GEAR.head[id]);if(hd.length)p.head=hd[i%hd.length]}p.mask='#2e5b3a';return p});
   for(const p of roster)for(const c of CATS){const id=p[CATK[c]];if(!S.inv[c].includes(id))S.inv[c].push(id)}
   S.alt={team:{name:'Weekend Warriors',tag:'WW',c1:'#4b5a32',c2:'#c0a060',pat:5},roster,lineup:roster.slice(0,5).map(p=>p.id)}}
-function useSquad(k){if((S.squad||'tour')===k)return;ensureRec();const cur={team:S.team,roster:S.roster,lineup:S.lineup};S.team=S.alt.team;S.roster=S.alt.roster;S.lineup=S.alt.lineup;S.alt=cur;S.squad=k;save()}
+function useSquad(k){try{fixLines()}catch(e){}if((S.squad||'tour')===k)return;ensureRec();const cur={team:S.team,roster:S.roster,lineup:S.lineup};S.team=S.alt.team;S.roster=S.alt.roster;S.lineup=S.alt.lineup;S.alt=cur;S.squad=k;save()}
 const squadTeam=k=>(S.squad||'tour')===k?S.team:(ensureRec(),S.alt.team);
 
 // ---------- rec ladder (casual, unranked)
 const REC_STYLE=false;   // rec team now starts on the standard kit like everyone else
 function recState(){if(!S.rec)S.rec={round:1,best:0,wins:0,games:0,seed:Math.floor(rnd()*1e6)};const R=S.rec;
-  if(!R.next){const str=clamp(1+Math.floor((R.round-1)/2),1,6),t=teamPool(1,R.seed+R.games*97,str,str,true)[0];const f=rotField('rec',[...fieldsOf('dirt'),...fieldsOf('woods')]);
+  if(!R.next){const str=clamp(1+Math.floor((R.round-1)/2),1,6),t=teamPool(1,R.seed+R.games*97,str,str,true)[0];const f=rotField('rec',REC_ROT.map(id=>FIELDS.find(x=>x.id===id)).filter(Boolean));
     R.next={opp:t,str,fid:f.id,wx:rollWeather('rec')};R.nextCall=R.nextCall||Date.now()+30000;save()}return R}
 // ---------- tournaments
 const evT=()=>S.ev&&TOURS.find(t=>t.id===S.ev.id);
@@ -2623,7 +2670,7 @@ function rankPhase(list){return list.slice().sort((a,b)=>{const A=S.ev.teams[a],
 function evPair(){const E=S.ev,order=rankPhase(E.active),used=new Set(),pairs=[];
   for(const a of order){if(used.has(a))continue;used.add(a);let b=order.find(x=>!used.has(x)&&!E.teams[a].faced.includes(x));if(b==null)b=order.find(x=>!used.has(x));if(b==null)break;used.add(b);pairs.push([a,b])}
   E.pairs=pairs;const mine=pairs.find(p=>p.includes(0));E.opp=mine?(mine[0]===0?mine[1]:mine[0]):null;
-  const T=evT(),f=rotField('tour',fieldsOf('turf'));E.next={fid:f.id,wx:rollWeather('tour'),tint:E.phase==='final'?2:Math.floor(rnd()*2)}}
+  const T=evT(),f=rotField('tour',TOUR_ROT.map(id=>FIELDS.find(x=>x.id===id)).filter(Boolean));E.next={fid:f.id,wx:rollWeather('tour'),tint:E.phase==='final'?2:Math.floor(rnd()*2)}}
 function simGame(a,b,race){const E=S.ev,A=E.teams[a],B=E.teams[b],p=1/(1+Math.exp(-(A.r-B.r)*1.1)),aw=rnd()<p,ls=Math.floor(rnd()*race);recordGame(a,b,aw?[race,ls]:[ls,race])}
 function recordGame(a,b,s){const E=S.ev,A=E.teams[a],B=E.teams[b];A.faced.push(b);B.faced.push(a);const aw=s[0]>s[1];
   A.w+=aw;A.l+=!aw;B.w+=!aw;B.l+=aw;A.pw+=aw;B.pw+=!aw;A.ppd+=s[0]-s[1];B.ppd+=s[1]-s[0];A.pd+=s[0]-s[1];B.pd+=s[1]-s[0]}
@@ -2692,13 +2739,15 @@ function preMatch(kind){
     r.querySelector('.nm').textContent=p.name;r.onclick=()=>{if(on)sel5.delete(p.id);else if(sel5.size<5)sel5.add(p.id);draw()};lu.appendChild(r)});
     const need=[...sel5].map(byId).filter(Boolean).reduce((a,p)=>{const s=pStats(p,S.fac);return a+s.cap+s.pods*s.podCap},0),low=[...sel5].map(byId).filter(p=>p&&cond(p).air<.35);
     box.querySelector('#warn').innerHTML=(S.sup.paint<need?`<div class="warnb">${ico('info')} Paint is short: ${fmt(S.sup.paint)} of ${fmt(need)} balls for full pods. Players start with fewer pods.</div>`:'')+(low.length?`<div class="warnb">${ico('info')} ${low.map(p=>esc(p.name)).join(', ')} ${low.length>1?'have':'has'} low air. Fill tanks in the staging area.</div>`:'')};draw();
-  modal('STARTING FIVE',box,[['Back',null],['ACCEPT GAME',()=>{if(sel5.size!==5){toastHQ('Pick exactly 5 starters');preMatch(kind);return}S.lineup=[...sel5];S.armed=[...armed];save();const go=()=>{const boost={};for(const k of armed){if((S.boosts[k]|0)>0){S.boosts[k]--;boost[k]=1}}save();launch(kind,opp,str,race,fid,boost,null,G)};if(kind==='rec')openLoadout({kind,list:lineupPlayers(),onGo:go,onBack:()=>preMatch(kind)});else go()},'pri']]);
+  modal('STARTING FIVE',box,[['Back',null],['ACCEPT GAME',()=>{if(sel5.size!==5){toastHQ('Pick exactly 5 starters');preMatch(kind);return}S.lineup=[...sel5];S.armed=[...armed];save();const go=()=>{const boost={};for(const k of armed){if((S.boosts[k]|0)>0){S.boosts[k]--;boost[k]=1}}save();launch(kind,opp,str,race,fid,boost,null,G)};openLoadout({kind,list:lineupPlayers(),onGo:go,onBack:()=>preMatch(kind)})},'pri']]);
 }
 // ---------- launch + live save
 // field rotation (Unity: FieldRotation): next layout in the list each time, per mode
+// 5 sup-air layouts for tournaments; Rec alternates 5 hyperball (dirt) and 5 woods fields
+const TOUR_ROT=[1,2,3,4,5],REC_ROT=[9,13,10,14,11,15,12,16,17,18];
 function rotField(key,list){if(!list||!list.length)return null;S.rot=S.rot||{};const i=(S.rot[key]|0)%list.length;S.rot[key]=i+1;return list[i]}
 function launch(kind,opp,str,race,fid,boost,resume,G){
-  boost=boost||{};G=G||{};UNIFORM=kind!=='rec';
+  boost=boost||{};G=G||{};UNIFORM=false;GEARLINE=kind==='rec'?'rec':'tour';try{fixLines()}catch(e){}
   const mine=myCfgs(kind,boost,resume,resume?resume.wx:G.wx||'sun');
   const mods=resume?resume.mods||{}:{...S.prep};if(!resume)S.prep={};if(mods.ecooler)mine.forEach(c=>c.cond.energy=Math.min(100,c.cond.energy+12));
   const on=Object.keys(boost).map(k=>BOOSTS[k].name);if(on.length&&!resume)setTimeout(()=>toast('Boosts on: '+on.join(', '),'g'),3200);
@@ -2707,7 +2756,7 @@ function launch(kind,opp,str,race,fid,boost,resume,G){
   if(!UNIFORM&&!resume)mirrorTeam(oppT.players,mine,Math.max(0,(str|0)-1));
   const train=kind==='rec'&&!resume&&!(S.opt&&S.opt.trained);
   S.live={kind,opp,str,race,fid,boost,tint,wx,oppT,mods,score:resume?resume.score:[0,0]};save();
-  startMatch({mode:kind,paintG:UNIFORM?null:paintLoad(),field:fid,tint,wx,race,mods,train:train,aiAdj:train?-24:UNIFORM?({easy:-8,normal:0,hard:6}[S.diff||'normal']||0)+(kind==='tour'?[3,4,5,6,7,9][clamp(str|0||1,1,6)-1]:0):[-15,-12,-9,-6,-3,0][clamp(str,1,6)-1]+({easy:-7,normal:0,hard:6}[S.diff||'normal']||0),blueAdj:UNIFORM?((S.diff||'normal')==='easy'?6:0):9,easy:!UNIFORM||(S.diff||'normal')==='easy',aiAgg:(str-3)*.08-.12,aiIQ:kind==='tour'?Math.min(.95,.5+.08*(str|0||1)):.35,score:S.live.score,boost,
+  startMatch({mode:kind,paintG:UNIFORM?null:paintLoad(),field:fid,tint,wx,race,mods,train:train,aiAdj:train?-24:kind==='tour'?({easy:-8,normal:0,hard:6}[S.diff||'normal']||0)+[-4,-2,0,2,4,6][clamp(str|0||1,1,6)-1]:[-15,-12,-9,-6,-3,0][clamp(str,1,6)-1]+({easy:-7,normal:0,hard:6}[S.diff||'normal']||0),blueAdj:UNIFORM?((S.diff||'normal')==='easy'?6:0):9,easy:!UNIFORM||(S.diff||'normal')==='easy',aiAgg:(str-3)*.08-.12,aiIQ:kind==='tour'?Math.min(.95,.5+.08*(str|0||1)):.35,score:S.live.score,boost,
     teams:[{name:S.team.name,c1:S.team.c1,c2:S.team.c2,pat:S.team.pat,players:mine},oppT],
     onEnd:res=>{S.live=null;afterMatch(kind,res,opp,str,boost)}});
 }
@@ -2736,7 +2785,7 @@ function afterMatch(kind,res,opp,str,boost){
   boost=boost||{};const ups=[];let cr=0,rp=0,title=res.win?'VICTORY':'DEFEAT',extra='';
   for(const r of res.players){const p=byId(r.pid);if(!p)continue;p.st.games++;p.st.elims+=r.elims;const gain=(20+15*r.elims+(res.win?25:0)+(r.hung?20:0))*(boost.xp?2:1);const up=addXP(p,gain);if(up)ups.push(`#${p.num} ${esc(p.name)} reached level ${p.lvl}`)}
   S.stats.elims+=res.elims[0];S.stats.hangs+=res.hangs[0];S.stats.pw+=res.score[0];S.stats.pl+=res.score[1];if(res.win)S.stats.w++;else S.stats.l++;
-  if(kind==='rec')wearAfter(res);
+  wearAfter(res);
   if(kind==='rec'&&M&&M.train){S.opt=S.opt||{};S.opt.trained=1}
   if(kind==='rec'){const R=recState();R.games++;cr=res.win?40+R.round*12:18;rp=res.win?6+Math.min(6,R.round):1;if(res.win){R.wins++;R.round++;R.best=Math.max(R.best,R.round-1);extra=`On to round ${R.round}: a new team is up next.`}else extra=`Round ${R.round} again. A different team steps up.`;R.next=null;R.nextCall=nextSlot(Date.now());recState()}
   else if(kind==='tour'&&S.ev){const T=evT(),out=evAfter(res);cr=Math.round(T.prize*(res.win?.04:.012));rp=res.win?Math.round(T.rp*.06):-Math.round(T.rp*.03);
@@ -2927,7 +2976,7 @@ function stageTap(cx,cy){const r=cv.getBoundingClientRect(),ray=new THREE.Raycas
 // ---------- staging UI
 let stTab='crew',stTimer=null,stOpen=false,refArrived=false;
 const toastS=t=>toast(t,'');
-function showStaging(kind){stageKind=kind;useSquad(kind==='rec'?'rec':'tour');dailyRest();
+function showStaging(kind){stageKind=kind;if(S.opt&&!S.opt.toured)setTimeout(()=>tourStart(),500);useSquad(kind==='rec'?'rec':'tour');dailyRest();
   if(kind==='tour'&&(!S.ev||S.ev.phase==='done')){showHQ('play');return}
   const G=nextGameInfo(kind);M=null;state='staging';$('hq').hidden=true;$('modal').hidden=true;document.body.classList.add('menu');
   applyWeather(G.wx,0);stageTeam();sfx('whistle');refArrived=false;if(refRun){goRefPost(refRun);refRun=null}
@@ -2949,7 +2998,7 @@ function speakPA(kind,G){const t=`On deck, field two: ${S.team.name} versus ${G.
 function acceptPopup(){if(state!=='staging')return;const G=nextGameInfo(stageKind),F=FIELDS.find(f=>f.id===G.fid);
   modal('GAME READY',h(`<div class="vsrow"><div>${crestSVG(S.team.tag,S.team.c1,S.team.c2)}</div><div class="vs">VS</div><div>${crestSVG(G.opp.name.slice(0,2).toUpperCase(),G.opp.c1,G.opp.c2)}</div></div><p style="text-align:center"><b></b><br>${esc(F.name)} · ${TERRAIN[F.terrain].name} · ${WEATHER[G.wx].name}</p>`),
     [['Lineup',()=>{clearInterval(stTimer);preMatchFrom(stageKind)}],['Not yet',()=>tickStaging()],['ACCEPT GAME',()=>{initAudio();startFromStaging(stageKind)},'pri']]);$('modalBox').querySelector('p b').textContent=G.opp.name}
-function startFromStaging(kind,ready){clearInterval(stTimer);if(kind==='rec'&&!ready){openLoadout({kind,list:lineupPlayers(),onGo:()=>startFromStaging(kind,true),onBack:()=>showStaging(kind)});return}const G=nextGameInfo(kind);lineupPlayers();const boost={};for(const k of (S.armed||[]))if((S.boosts[k]|0)>0){S.boosts[k]--;boost[k]=1}save();$('stage').hidden=true;state='hq';launch(kind,G.opp,G.str,G.race,G.fid,boost,null,G)}
+function startFromStaging(kind,ready){clearInterval(stTimer);if(!ready){openLoadout({kind,list:lineupPlayers(),onGo:()=>startFromStaging(kind,true),onBack:()=>showStaging(kind)});return}const G=nextGameInfo(kind);lineupPlayers();const boost={};for(const k of (S.armed||[]))if((S.boosts[k]|0)>0){S.boosts[k]--;boost[k]=1}save();$('stage').hidden=true;state='hq';launch(kind,G.opp,G.str,G.race,G.fid,boost,null,G)}
 function stHint(t){const e=$('stHint');if(!e)return;e.textContent=t||(stSel?`#${stSel.p.num} ${stSel.p.name} selected. Tap a stall to send him, or tap the ground.`:'Tap one of your players, then a stall: air, paint, markers, gear, tech or snacks.')}
 function stDealUI(){const e=$('stDeal');if(e)e.hidden=Date.now()>paintDeal}
 function renderStaging(){const el=$('stage'),kind=stageKind,G=nextGameInfo(kind),F=FIELDS.find(f=>f.id===G.fid);
@@ -2977,11 +3026,23 @@ function stRefresh(){const c=$('stCr');if(c)c.textContent=fmt(S.credits);drawStT
 function itemBtn(k,p,onDone){const it=ITEMS[k],own=it.cat==='kit'&&hasKit(k),q=S.items[k]|0,ready=it.cat==='prep'&&S.prep[k];const use=p&&(it.cat==='food'||it.cat==='clean');
   const b=h(`<button class="it buy ${own||ready?'own':''}"><b>${esc(it.n)}</b><small>${esc(it.d)}</small><span class="pr">${own?'OWNED':ready?'READY':use?(q?`Use on ${esc(p.name)} · have ${q}`:`${it.cr} CR · use on ${esc(p.name)}`):it.cr+' CR'+(q?` · have ${q}`:'')}</span></button>`).firstChild;
   b.onclick=()=>{if(own||ready)return;if(use){if(!q&&!buyItem(k))return;useItem(k,p);sfx('pour');toast(`${p.name}: ${it.d}${it.cat==='food'?` · fueled: +${p.fed} move, +${p.fed*2} aim next game`:''}`,'g')}else if(!buyItem(k))return;stRefresh();if(onDone)onDone()};return b}
+// ---------- item popup (Unity: ItemInspector): what this item changes versus the player's current setup
+const IP_ROWS=[['rof','Rate of fire',' bps',1],['aim','Accuracy','',1],['range','Range',' yd',1,yd],['move','Speed',' yd/turn',1,yd],['comf','Comfort','',1],['cap','Hopper',' balls',1],['pods','Pods carried','',1],['air','Air',' shots',1],['reload','Reload time',' s',-1],['wt','Weight',' lb',-1,lb]];
+function itemPop(c,it,p,onBuy){const cur=pStats(p,S.fac),nw=pStats({...p,[CATK[c]]:it.id},S.fac),same=p[CATK[c]]===it.id,now=GEAR[c][p[CATK[c]]];
+  const rows=IP_ROWS.map(([k,l,u,dir,f])=>{const a=cur[k],b=nw[k];if(a==null)return'';const d=Math.round((b-a)*10)/10,good=d*dir>0,fa=f?f(a):a,fb=f?f(b):b;if(!d&&!['rof','aim','range','move'].includes(k))return'';
+    return`<tr><td>${l}</td><td>${fa}${u}</td><td>${d?(good?'▲':'▼'):'·'}</td><td class="${d?(good?'up':'dn'):''}">${fb}${u}</td></tr>`}).join('');
+  const verdict=same?'<span class="vs eq">YOU HAVE THIS ON</span>':vsTag(statScore(nw)-statScore(cur));
+  const body=h(`<div class="ipop"><div class="ip-t">${esc(CAT_NAME[c])}${it.line?' · '+LINE_NAME[it.line]:''}${it.req?' · '+esc(DIVS[it.req].n):''}</div><p class="ip-d">${esc(itemExtra(c,it))}</p>
+    <div class="ip-v">Compared with <b>#${p.num} ${esc(p.name)}</b>'s ${esc(CAT_NAME[c].toLowerCase())} now: <b>${esc(now?now.name:'none')}</b> ${verdict}</div>
+    <table class="ip-tb"><tr><th></th><th>Now</th><th></th><th>With this</th></tr>${rows}</table></div>`).firstChild;
+  const btns=[['Close',null]];if(onBuy)btns.push(...onBuy);modal(it.name,body,btns);window._ipOpened=Date.now()}
 function vsTag(d){return d>.4?'<span class="vs up">▲ BETTER</span>':d<-.4?'<span class="vs dn">▼ WORSE</span>':'<span class="vs eq">= SAME</span>'}
 function gearGrid(cats,p){const g=document.createElement('div');g.className='itgrid';const div=divOf(S.rp).i,base=p?statScore(pStats(p,S.fac)):0;
-  cats.forEach(c=>{if(cats.length>1)g.append(h(`<div class="tentH">${CAT_NAME[c]}</div>`));Object.values(GEAR[c]).filter(it=>!it.gold&&it.req<=div+1).sort((a,b)=>a.req-b.req||a.cost-b.cost).forEach(it=>{const n=gearOwned(c,it.id),fr=n===Infinity,left=gearFree(c,it.id,p),on=p&&p[CATK[c]]===it.id,lock=it.req>div;
+  cats.forEach(c=>{if(cats.length>1)g.append(h(`<div class="tentH">${CAT_NAME[c]}${c==='marker'?' · '+LINE_NAME[stageKind==='rec'?'rec':'tour']:''}</div>`));Object.values(GEAR[c]).filter(it=>!it.gold&&it.req<=div+1&&(!it.line||it.line===(stageKind==='rec'?'rec':'tour'))).sort((a,b)=>a.req-b.req||a.cost-b.cost).forEach(it=>{const n=gearOwned(c,it.id),fr=n===Infinity,left=gearFree(c,it.id,p),on=p&&p[CATK[c]]===it.id,lock=it.req>div;
     const b=h(`<div class="it buy qcard ${n>0&&!fr?'own':''} ${lock?'lock':''}"><b>${esc(it.name)}</b><small>${CAT_NAME[c]} · ${esc(itemExtra(c,it))}</small><span class="pr">${on?'ON '+esc(p.name):fr?'FREE · STARTER':lock?'Unlocks at '+esc(DIVS[it.req].n):`Have ${n} · ${fmt(it.cost)} CR each`}</span>${p&&!on?vsTag(statScore(pStats({...p,[CATK[c]]:it.id},S.fac))-base):''}<div class="qrow"></div></div>`).firstChild;
     const row=b.querySelector('.qrow'),put=()=>{p[CATK[c]]=it.id;stageTeam();save();sfx('pin');stRefresh()};
+    b.insertAdjacentHTML('beforeend','<div class="tap">Tap to compare ›</div>');
+    b.onclick=e=>{if(e.target.closest('.qrow'))return;const who=p||lineupPlayers()[0];if(!who)return;const acts=[];if(p&&!on&&(fr||left>0))acts.push([`Put on ${p.name}`,put,'yl']);if(!fr&&!lock)acts.push([`Buy · ${fmt(it.cost)} CR`,()=>{if(S.credits<it.cost){needCredits(it.cost,()=>stRefresh());return}S.credits-=it.cost;S.inv[c].push(it.id);sfx('cash');if(p&&!on&&left<=0){p[CATK[c]]=it.id;stageTeam()}save();stRefresh()},'pri']);itemPop(c,it,who,acts)};
     if(p&&!on&&(fr||left>0)){const pb=h(`<button class="btn sm yl">Put on ${esc(p.name)}</button>`).firstChild;pb.onclick=put;row.append(pb)}
     if(!fr&&!lock){let q=1;const by=h(`<button class="btn sm tl"></button>`).firstChild;row.append(qtyEl(v=>{q=v;by.textContent=`${fmt(it.cost*q)} CR`}),by);
       by.onclick=()=>{const cost=it.cost*q;if(S.credits<cost){needCredits(cost,()=>{stRefresh()});return}S.credits-=cost;for(let i=0;i<q;i++)S.inv[c].push(it.id);sfx('cash');if(p&&!on&&left<=0)p[CATK[c]]=it.id,stageTeam();save();stRefresh()}}
